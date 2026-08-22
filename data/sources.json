@@ -1,0 +1,17 @@
+[
+  { "name": "INE - Índice de Precios de Vivienda (IPV)", "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736152838", "used": "Price index 2015-2025, regional price growth paths", "cadence": "Quarterly", "kind": "official" },
+  { "name": "INE - Estadística de Transmisiones de Derechos de la Propiedad", "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736169438", "used": "Transaction counts, national and regional", "cadence": "Monthly", "kind": "official" },
+  { "name": "INE - Estadística de Hipotecas", "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736170236", "used": "New mortgage counts and average loan size", "cadence": "Monthly", "kind": "official" },
+  { "name": "INE - Índice de referencia para la actualización de alquileres (IRAV)", "url": "https://www.ine.es/", "used": "Rent update index replacing CPI from 2025", "cadence": "Monthly", "kind": "official" },
+  { "name": "Ministerio de Vivienda y Agenda Urbana", "url": "https://www.mivau.gob.es/vivienda/estadisticas", "used": "Appraised values, completions, state reference rent index", "cadence": "Quarterly", "kind": "official" },
+  { "name": "Colegio de Registradores - Estadística Registral Inmobiliaria", "url": "https://www.registradores.org/", "used": "Foreign buyer shares and nationality mix", "cadence": "Quarterly", "kind": "official" },
+  { "name": "Consejo General del Notariado", "url": "https://www.notariado.org/portal/estadisticas", "used": "Transaction prices at deed level", "cadence": "Monthly", "kind": "official" },
+  { "name": "Banco de España - Informe Anual", "url": "https://www.bde.es/", "used": "Housing shortfall estimates, credit conditions", "cadence": "Annual", "kind": "official" },
+  { "name": "Sede Electrónica del Catastro", "url": "https://www.sedecatastro.gob.es/", "used": "Cadastral values and references for IBI and imputed income", "cadence": "Continuous", "kind": "official" },
+  { "name": "BOE - Boletín Oficial del Estado", "url": "https://www.boe.es/", "used": "Legal texts for every instrument in the timeline", "cadence": "Daily", "kind": "official" },
+  { "name": "Agencia Tributaria", "url": "https://sede.agenciatributaria.gob.es/", "used": "IRNR, wealth tax and capital gains treatment", "cadence": "Continuous", "kind": "official" },
+  { "name": "Regional gazettes (DOGC, BOJA, BOCM, BOPV and others)", "url": "https://www.boe.es/legislacion/enlaces/boletines_autonomicos.php", "used": "Tensioned-zone declarations, regional tax scales, tourist licensing", "cadence": "Daily", "kind": "official" },
+  { "name": "idealista - Informe de precios", "url": "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/", "used": "Asking prices and rents per square metre, gross yields", "cadence": "Monthly", "kind": "private" },
+  { "name": "Fotocasa - Índice inmobiliario", "url": "https://research.fotocasa.es/", "used": "Cross-check on asking prices and rents", "cadence": "Monthly", "kind": "private" },
+  { "name": "Eurostat - House price index", "url": "https://ec.europa.eu/eurostat/web/housing-price-statistics", "used": "European comparison base", "cadence": "Quarterly", "kind": "official" }
+]

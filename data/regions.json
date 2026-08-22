@@ -1,0 +1,192 @@
+[
+  {
+    "id": "MD", "name": "Comunidad de Madrid", "short": "Madrid",
+    "price": 4200, "yoy": 17.1, "rent": 19.5, "growth15": 95,
+    "tx": 100500, "foreign": 10.4, "population": 7010000, "ptiYears": 11.4,
+    "itp": 6, "itpNote": "Flat 6%. 10% rebate for under-40s, large families and disabled buyers on a habitual residence; a further 100% rebate applies to purchases from an individual reselling within 2 years.",
+    "ajd": 0.75,
+    "tensioned": { "status": "none", "note": "The regional government has declined to declare tensioned zones and has publicly rejected the rent-cap mechanism. No price cap applies anywhere in the region." },
+    "tourist": "Madrid city requires an independent street entrance for tourist flats, which disqualifies most apartments above ground floor. The 2025 Plan Reside targets unlicensed units in the almendra central. A national registry number has been mandatory since July 2025.",
+    "drivers": ["Highest volume market by value; office-to-resi conversion active in the centre", "Foreign demand is Latin American and institutional rather than holiday-driven", "No rent cap plus 6% ITP make it the lightest-touch large market"]
+  },
+  {
+    "id": "CT", "name": "Cataluña", "short": "Catalonia",
+    "price": 2850, "yoy": 14.2, "rent": 16.5, "growth15": 70,
+    "tx": 104800, "foreign": 14.1, "population": 8080000, "ptiYears": 9.6,
+    "itp": 10, "itpNote": "Progressive: 10% to 600,000 EUR, 11% to 900,000, 12% to 1.5m, 13% above. A 20% rate applies to large holders buying entire residential buildings; 5% reduced rate for under-32s buying a habitual residence.",
+    "ajd": 1.5,
+    "tensioned": { "status": "applied", "note": "First region to apply the regime: 140 municipalities declared from March 2024, extended during 2025 to cover the large majority of the Catalan population. New contracts are capped at the previous contract rent updated by the reference index; large holders are capped at the official reference index value." },
+    "tourist": "Tourist-use licences (HUT) are frozen across most of the coast. Barcelona has announced the expiry of all 10,101 city licences by November 2028, which is already discounting licensed stock.",
+    "drivers": ["The only large market combining a rent cap with the highest purchase tax band", "Barcelona supply is structurally capped by licence and land constraints", "Second-home demand spreading to Girona and Tarragona coast"]
+  },
+  {
+    "id": "AN", "name": "Andalucía", "short": "Andalusia",
+    "price": 2150, "yoy": 13.4, "rent": 12.0, "growth15": 65,
+    "tx": 141000, "foreign": 15.2, "population": 8600000, "ptiYears": 8.1,
+    "itp": 7, "itpNote": "Flat 7% since 2021 (previously progressive to 10%). Reduced 3.5% for under-35s, large families and disabled buyers on habitual residences under 150,000 EUR.",
+    "ajd": 1.2,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared. The regional government has favoured supply-side and tax measures over price caps." },
+    "tourist": "Decreto 31/2024 lets municipalities cap tourist-use dwellings by district. Málaga suspended new registrations in 43 districts in 2025; Seville and Cádiz have followed with partial limits.",
+    "drivers": ["Highest transaction count of any region", "Costa del Sol is the strongest foreign-demand corridor after the islands", "Málaga city is the fastest-appreciating provincial capital in Spain"]
+  },
+  {
+    "id": "VC", "name": "Comunitat Valenciana", "short": "Valencia",
+    "price": 2150, "yoy": 15.8, "rent": 13.0, "growth15": 75,
+    "tx": 116000, "foreign": 28.7, "population": 5320000, "ptiYears": 8.4,
+    "itp": 10, "itpNote": "Flat 10%. Reduced 8% for habitual residences and 6% for under-35s, large families and disabled buyers meeting income limits.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared. Valencia city council has debated a declaration but the competence sits with the regional government, which has declined." },
+    "tourist": "Decreto 9/2024 requires a municipal urban-compatibility report before registration and sets a 5-year renewable licence. Valencia city has suspended new licences in the historic centre.",
+    "drivers": ["Highest foreign-buyer share of any mainland region", "Valencia city rents rose faster than any Spanish capital in 2024-25", "October 2024 DANA flooding reshaped demand in the Horta Sud belt"]
+  },
+  {
+    "id": "IB", "name": "Illes Balears", "short": "Balearics",
+    "price": 4700, "yoy": 11.8, "rent": 18.0, "growth15": 95,
+    "tx": 17200, "foreign": 32.6, "population": 1230000, "ptiYears": 14.2,
+    "itp": 8, "itpNote": "Progressive: 8% to 400,000 EUR, 9% to 600,000, 10% to 1m, 12% to 1.8m, 13% above. Non-residents buying a second home face the top bands quickly; first-home buyers under 36 can reach 0%.",
+    "ajd": 1.2,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared, despite the worst affordability in Spain. The region has instead legislated on tourist-place moratoria and land conversion." },
+    "tourist": "A moratorium on new tourist places has been in force since 2022 and was extended in 2025. Places trade on a secondary market at high value; buying a licensed unit is materially different from buying an unlicensed one.",
+    "drivers": ["Most expensive and least affordable region in Spain", "Supply is capped by law, not by cost", "German, British and Scandinavian demand is price-inelastic at the top end"]
+  },
+  {
+    "id": "CN", "name": "Canarias", "short": "Canary Islands",
+    "price": 2700, "yoy": 13.1, "rent": 14.5, "growth15": 75,
+    "tx": 30400, "foreign": 29.8, "population": 2240000, "ptiYears": 11.0,
+    "itp": 6.5, "itpNote": "Flat 6.5%, among the lowest in Spain. Reduced 5% for habitual residences of under-35s, large families and disabled buyers.",
+    "ajd": 0.75,
+    "tensioned": { "status": "study", "note": "The regional government has studied declarations for Las Palmas and Santa Cruz but has not enacted them. Housing was the central issue of the 2024-25 anti-overtourism protests." },
+    "tourist": "The 2025 holiday-rental law reserves at least 90% of residential land for residential use and gives municipalities zoning control over tourist lets, with grandfathering for existing licences.",
+    "drivers": ["Chronic shortage of long-term rental stock as units shifted to tourist use", "IGIC replaces VAT on new build at 7%, not 10%", "Wage levels are below the national average while prices track it"]
+  },
+  {
+    "id": "PV", "name": "País Vasco", "short": "Basque Country",
+    "price": 3100, "yoy": 8.2, "rent": 13.0, "growth15": 45,
+    "tx": 22100, "foreign": 3.9, "population": 2220000, "ptiYears": 8.9,
+    "itp": 7, "itpNote": "Foral tax system. General 7%, reduced to 4% on habitual residences up to 120 m2 for buyers meeting the requirements; 2.5% for large families.",
+    "ajd": 0.5,
+    "tensioned": { "status": "applied", "note": "Errenteria became the first municipality in Spain outside Catalonia to be declared tensioned in 2024, with further Gipuzkoa and Bizkaia municipalities processed since. Caps follow the state reference index." },
+    "tourist": "Bilbao and San Sebastián both cap tourist flats by district, with San Sebastián operating a closed register in the central districts.",
+    "drivers": ["Highest median incomes in Spain soften the affordability ratio", "Very low foreign-buyer participation; a domestic, owner-occupier market", "Foral tax autonomy makes it the cheapest region to buy a small habitual residence"]
+  },
+  {
+    "id": "GA", "name": "Galicia", "short": "Galicia",
+    "price": 1700, "yoy": 10.4, "rent": 10.0, "growth15": 45,
+    "tx": 28300, "foreign": 4.1, "population": 2700000, "ptiYears": 6.4,
+    "itp": 8, "itpNote": "General 8%. Reduced 5% for habitual residences of under-36s, large families and disabled buyers, and 3% in municipalities under 10,000 inhabitants for under-36s.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared. The region challenged parts of the 2023 housing law before the Constitutional Court." },
+    "tourist": "Registration with the REAT tourism register is required. A Coruña and Santiago apply municipal limits in the historic centres.",
+    "drivers": ["Vigo and A Coruña carry the market; the interior is flat to falling", "Depopulation subsidies for under-36s buying in small municipalities", "Lowest foreign exposure of any coastal region"]
+  },
+  {
+    "id": "CL", "name": "Castilla y León", "short": "Castile and León",
+    "price": 1500, "yoy": 9.1, "rent": 9.0, "growth15": 40,
+    "tx": 32200, "foreign": 5.2, "population": 2380000, "ptiYears": 5.8,
+    "itp": 8, "itpNote": "General 8%, rising to 10% above 250,000 EUR. Reduced 5% for habitual residences under income limits and 0.01% for under-36s in municipalities under 10,000 inhabitants.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Standard regional registration. Salamanca and Segovia apply limits in the walled centres.",
+    "drivers": ["Among the most affordable regions on a price-to-income basis", "Structural depopulation outside the provincial capitals", "Salamanca and Valladolid student demand supports rental yields"]
+  },
+  {
+    "id": "CM", "name": "Castilla-La Mancha", "short": "Castile-La Mancha",
+    "price": 1250, "yoy": 12.2, "rent": 8.0, "growth15": 45,
+    "tx": 30100, "foreign": 6.8, "population": 2100000, "ptiYears": 5.1,
+    "itp": 9, "itpNote": "General 9%. Reduced 6% for habitual residences up to 180,000 EUR and 3% for under-36s meeting income limits.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Standard regional registration; no municipal caps in force.",
+    "drivers": ["Cheapest mainland region per square metre", "Toledo and Guadalajara corridors absorb Madrid overspill demand", "Fast-rising prices from a very low base as Madrid buyers are priced out"]
+  },
+  {
+    "id": "MC", "name": "Región de Murcia", "short": "Murcia",
+    "price": 1600, "yoy": 14.1, "rent": 9.5, "growth15": 55,
+    "tx": 27400, "foreign": 25.3, "population": 1580000, "ptiYears": 6.2,
+    "itp": 8, "itpNote": "General 8%. Reduced 3% for under-35s, large families and disabled buyers on habitual residences under value limits.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Registration with the regional tourism register; no municipal caps in force. Coastal resort developments dominate the licensed stock.",
+    "drivers": ["Mar Menor coastal resorts drive British, Belgian and Nordic demand", "Golf-resort product is the dominant new-build format", "Cheapest coastal entry point on the Mediterranean arc"]
+  },
+  {
+    "id": "AR", "name": "Aragón", "short": "Aragón",
+    "price": 1750, "yoy": 12.0, "rent": 10.5, "growth15": 55,
+    "tx": 20300, "foreign": 8.1, "population": 1360000, "ptiYears": 6.1,
+    "itp": 8, "itpNote": "Progressive from 8% to 10% above 450,000 EUR. Reduced rates for large families and habitual residences under 100,000 EUR.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Regional registration required; Pyrenean ski municipalities apply seasonal limits.",
+    "drivers": ["Zaragoza logistics and data-centre investment is pulling in employment", "Amazon and Microsoft campus build-out around Zaragoza tightened local rentals", "Pyrenees second-home market is small but tightly supplied"]
+  },
+  {
+    "id": "AS", "name": "Principado de Asturias", "short": "Asturias",
+    "price": 1650, "yoy": 9.3, "rent": 9.8, "growth15": 35,
+    "tx": 14100, "foreign": 4.3, "population": 1010000, "ptiYears": 6.0,
+    "itp": 8, "itpNote": "Progressive from 8% to 10% above 300,000 EUR. Reduced 3% for habitual residences of large families, young buyers and disabled buyers.",
+    "ajd": 1.2,
+    "tensioned": { "status": "study", "note": "The region has publicly examined declarations for Oviedo, Gijon and Aviles but has not enacted them." },
+    "tourist": "Regional registration; Oviedo and Gijon apply centre-district limits.",
+    "drivers": ["Oldest population profile in Spain; net household formation is negative outside the cities", "Weakest price growth of the northern regions", "Coastal Llanes and Ribadesella carry a distinct second-home premium"]
+  },
+  {
+    "id": "CB", "name": "Cantabria", "short": "Cantabria",
+    "price": 1900, "yoy": 11.6, "rent": 11.0, "growth15": 45,
+    "tx": 8900, "foreign": 5.1, "population": 590000, "ptiYears": 6.9,
+    "itp": 9, "itpNote": "General 9%, one of the higher flat rates. Reduced 5% for habitual residences of young buyers, large families and disabled buyers, and 8% for homes in municipalities at risk of depopulation.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Regional registration; Santander applies limits in the seafront districts.",
+    "drivers": ["Santander and the coast absorb Madrid and Basque second-home demand", "Very small transaction base makes quarterly prints volatile", "Summer rental seasonality is the sharpest on the north coast"]
+  },
+  {
+    "id": "NC", "name": "Comunidad Foral de Navarra", "short": "Navarre",
+    "price": 2000, "yoy": 10.2, "rent": 11.5, "growth15": 50,
+    "tx": 8100, "foreign": 6.6, "population": 680000, "ptiYears": 6.4,
+    "itp": 6, "itpNote": "Foral tax system. General 6%, among the lowest in Spain. Reduced 5% for habitual residences meeting family and value requirements.",
+    "ajd": 0.5,
+    "tensioned": { "status": "applied", "note": "Navarre has moved to declare tensioned zones covering Pamplona and its comarca, applying the state reference index to large holders and capping new contracts on previously let homes." },
+    "tourist": "Regional registration; Pamplona applies a licence cap in the Casco Viejo.",
+    "drivers": ["Strong industrial employment base with above-average incomes", "Foral tax autonomy keeps transaction costs low", "Pamplona rent cap is the newest live control outside Catalonia"]
+  },
+  {
+    "id": "RI", "name": "La Rioja", "short": "La Rioja",
+    "price": 1550, "yoy": 10.0, "rent": 9.3, "growth15": 45,
+    "tx": 5100, "foreign": 7.2, "population": 320000, "ptiYears": 5.5,
+    "itp": 7, "itpNote": "General 7%. Reduced 5% for habitual residences and 3% for large families, under-36s and disabled buyers.",
+    "ajd": 1.0,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Regional registration; no municipal caps in force.",
+    "drivers": ["Smallest regional market in mainland Spain by volume", "Logroño accounts for the large majority of transactions", "Wine-estate rural property is a distinct, thin submarket"]
+  },
+  {
+    "id": "EX", "name": "Extremadura", "short": "Extremadura",
+    "price": 1050, "yoy": 7.4, "rent": 7.2, "growth15": 25,
+    "tx": 11200, "foreign": 3.1, "population": 1050000, "ptiYears": 4.6,
+    "itp": 8, "itpNote": "Progressive from 8% to 11% above 600,000 EUR. Reduced 4% for habitual residences under 122,000 EUR and for young buyers in municipalities at risk of depopulation.",
+    "ajd": 1.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "Regional registration; no municipal caps in force.",
+    "drivers": ["Cheapest region in Spain and the only one still near its 2008 real-price trough", "Depopulation incentives for young buyers in rural municipalities", "Rental market is thin; yields look high but voids are long"]
+  },
+  {
+    "id": "CE", "name": "Ciudad Autónoma de Ceuta", "short": "Ceuta",
+    "price": 2000, "yoy": 5.2, "rent": 10.5, "growth15": 25,
+    "tx": 620, "foreign": 2.1, "population": 83000, "ptiYears": 7.2,
+    "itp": 6, "itpNote": "6% with a 50% state rebate applied to the quota, giving an effective 3% in most cases.",
+    "ajd": 0.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "State-administered registration; a very small licensed stock.",
+    "drivers": ["Land-constrained enclave with almost no new supply", "Public-sector employment underpins the rental market", "Tax rebates make effective transaction costs the lowest in Spain"]
+  },
+  {
+    "id": "ML", "name": "Ciudad Autónoma de Melilla", "short": "Melilla",
+    "price": 1900, "yoy": 4.1, "rent": 10.8, "growth15": 20,
+    "tx": 480, "foreign": 1.8, "population": 86000, "ptiYears": 7.0,
+    "itp": 6, "itpNote": "6% with a 50% state rebate applied to the quota, giving an effective 3% in most cases.",
+    "ajd": 0.5,
+    "tensioned": { "status": "none", "note": "No tensioned zones declared." },
+    "tourist": "State-administered registration; a very small licensed stock.",
+    "drivers": ["Smallest market in Spain by transaction count", "Effectively no development land available", "Prices have been close to flat for a decade"]
+  }
+]
