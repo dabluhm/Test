@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "snapshot": "2025 full year",
+    "compiled": "2026-01",
+    "currency": "EUR",
+    "note": "Curated reference dataset. Figures are indicative approximations compiled from the public sources listed in sources.json, rounded for legibility. This is not a live feed."
+  },
+  "headline": {
+    "price_eur_m2": 2430,
+    "price_yoy_pct": 12.6,
+    "rent_eur_m2_month": 14.2,
+    "rent_yoy_pct": 9.4,
+    "transactions": 718800,
+    "transactions_yoy_pct": 14.8,
+    "new_mortgages": 492000,
+    "euribor_12m_pct": 2.15,
+    "foreign_buyer_share_pct": 15.1,
+    "completions": 105000,
+    "household_formation": 275000,
+    "cumulative_deficit": 700000,
+    "price_to_income_years": 7.8,
+    "gross_yield_pct": 7.0,
+    "avg_mortgage_eur": 165000
+  },
+  "series": {
+    "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "price_index": [100, 104.6, 111.0, 118.4, 124.5, 126.6, 130.9, 141.6, 147.0, 158.2, 176.0],
+    "rent_index": [100, 107.0, 116.0, 125.0, 131.0, 129.0, 127.0, 134.0, 145.0, 158.0, 172.0],
+    "income_index": [100, 101.5, 103.2, 105.4, 108.0, 106.5, 110.0, 116.0, 122.5, 128.0, 133.5],
+    "transactions": [401713, 457689, 532367, 583000, 569000, 456000, 565523, 649494, 586786, 642573, 718800],
+    "completions": [45000, 45000, 55000, 65000, 78000, 86000, 90000, 88000, 90000, 96000, 105000],
+    "household_formation": [110000, 140000, 160000, 190000, 205000, 130000, 245000, 275000, 260000, 275000, 275000],
+    "euribor_12m": [0.17, -0.03, -0.14, -0.17, -0.22, -0.31, -0.49, 1.1, 3.86, 3.16, 2.15]
+  },
+  "buyer_mix": [
+    { "label": "Spanish resident buyers", "value": 84.9 },
+    { "label": "Foreign residents in Spain", "value": 8.2 },
+    { "label": "Foreign non-residents", "value": 6.9 }
+  ],
+  "foreign_nationalities": [
+    { "label": "United Kingdom", "value": 8.5 },
+    { "label": "Germany", "value": 6.5 },
+    { "label": "Morocco", "value": 6.3 },
+    { "label": "Poland", "value": 5.5 },
+    { "label": "Romania", "value": 5.0 },
+    { "label": "Italy", "value": 5.0 },
+    { "label": "Netherlands", "value": 4.5 },
+    { "label": "France", "value": 4.3 },
+    { "label": "Belgium", "value": 3.6 },
+    { "label": "Other", "value": 50.8 }
+  ],
+  "structural": [
+    {
+      "title": "Supply is the binding constraint",
+      "body": "Completions of roughly 105,000 homes in 2025 sit against household formation near 275,000. The gap has compounded every year since 2021; Banco de España puts the cumulative shortfall in the 450,000-700,000 range, concentrated in Madrid, Barcelona, the Mediterranean arc and the islands."
+    },
+    {
+      "title": "Credit reopened in 2024-25",
+      "body": "The 12-month Euribor fell from a 2023 average of 3.86% to about 2.15% in 2025. Mortgage approvals rose roughly 16% and transactions hit their highest level since 2007, pushing prices up double digits despite weak affordability."
+    },
+    {
+      "title": "Affordability is deteriorating",
+      "body": "Prices have run ahead of incomes for four straight years. National price-to-income sits near 7.8 years of gross household income, and above 11 years in Madrid, Barcelona, Palma and Ibiza."
+    },
+    {
+      "title": "Regulation has fragmented by region",
+      "body": "The 2023 housing law devolved the key tools. Catalonia, the Basque Country and Navarre apply rent controls in declared tensioned zones; most other regions decline to. Purchase tax on the same home ranges from 4% to 13% depending on where it stands."
+    }
+  ]
+}

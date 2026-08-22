@@ -1,0 +1,195 @@
+{
+  "timeline": [
+    {
+      "date": "Mar 2019", "sort": "2019-03-01", "status": "in-force",
+      "title": "Rental contract terms extended",
+      "ref": "Real Decreto-ley 7/2019",
+      "summary": "Minimum tenancy terms rose to 5 years for individual landlords and 7 years for corporate landlords, with a 3-year tacit extension. Deposits beyond the statutory one month were capped at two further months and agency fees moved to the landlord.",
+      "impact": "Sets the holding period any buy-to-let underwriting has to assume. A tenant in place can outlast the buyer's business plan."
+    },
+    {
+      "date": "Nov 2021", "sort": "2021-11-08", "status": "in-force",
+      "title": "Municipal capital gains tax rebuilt",
+      "ref": "Real Decreto-ley 26/2021",
+      "summary": "After Constitutional Court ruling 182/2021 struck down the old formula, plusvalía municipal was rebuilt with two calculation methods and an exemption where no real gain arises. Sellers may choose the lower of the objective and real-gain calculations.",
+      "impact": "Sale-side cost is now computable in advance and can be zero where the property sold at a loss."
+    },
+    {
+      "date": "May 2023", "sort": "2023-05-24", "status": "in-force",
+      "title": "State Housing Law",
+      "ref": "Ley 12/2023, por el derecho a la vivienda",
+      "summary": "Created the declared tensioned-market regime, defined the gran tenedor (large holder), replaced open-ended CPI rent updates with a capped index, restructured landlord income-tax reliefs and added procedural steps to evictions involving vulnerable households.",
+      "impact": "The single most consequential change of the cycle. Crucially, it devolves the decision to declare tensioned zones to each region, which is why the map is now fragmented."
+    },
+    {
+      "date": "Mar 2024", "sort": "2024-03-16", "status": "in-force",
+      "title": "Catalonia declares the first tensioned zones",
+      "ref": "Resolució TER/629/2024",
+      "summary": "140 Catalan municipalities were declared tensioned, covering the large majority of the region's population. The list was extended during 2025. New contracts are capped at the outgoing contract's rent updated by the index; large holders are capped at the official reference index value.",
+      "impact": "The first live rent cap in Spain. Early evidence shows contracted rents falling in capped stock while advertised supply contracts and seasonal or room-by-room lets grow."
+    },
+    {
+      "date": "Jan 2025", "sort": "2025-01-01", "status": "in-force",
+      "title": "IRAV replaces CPI for rent updates",
+      "ref": "INE reference index (IRAV)",
+      "summary": "Annual updates of existing tenancies now follow the INE's rental-update reference index rather than the consumer price index. Transitional caps of 2% (2023) and 3% (2024) preceded it.",
+      "impact": "Caps the indexation assumption in any long-hold rental model. It applies everywhere, not only in tensioned zones."
+    },
+    {
+      "date": "Jan 2025", "sort": "2025-01-13", "status": "proposed",
+      "title": "Proposed 100% levy on non-EU non-resident buyers",
+      "ref": "Government announcement; bill registered in Congress",
+      "summary": "A charge equivalent to 100% of the purchase price on homes bought by non-resident buyers from outside the EU was announced as part of a housing package. It requires primary legislation and has not been enacted.",
+      "impact": "Not law. It is nonetheless already affecting sentiment at the top of the Costa del Sol, Balearic and Canary markets, where non-EU non-resident buyers concentrate."
+    },
+    {
+      "date": "Apr 2025", "sort": "2025-04-03", "status": "in-force",
+      "title": "Golden visa abolished; owner communities can block tourist lets",
+      "ref": "Ley Orgánica 1/2025",
+      "summary": "The residence-by-investment route based on a 500,000 EUR property purchase ended for applications from 3 April 2025. The same law amended article 17.12 of the Horizontal Property Law so a three-fifths majority of an owners' community can prohibit tourist letting in the building.",
+      "impact": "Removes the visa premium from the 500k+ segment and puts a building-level veto over short-let income into the hands of neighbours."
+    },
+    {
+      "date": "Jul 2025", "sort": "2025-07-01", "status": "in-force",
+      "title": "Single rental registry number becomes mandatory",
+      "ref": "Real Decreto 1312/2024",
+      "summary": "Short-term and tourist lets must hold a registration number from the Ventanilla Única Digital de Arrendamientos, obtained through the Land Registry, before they can be advertised. Platforms must display and validate it.",
+      "impact": "Makes unlicensed tourist stock unsellable as a going concern. Verify the number exists and matches the cadastral reference before pricing tourist income into an offer."
+    },
+    {
+      "date": "May 2026", "sort": "2026-05-20", "status": "in-force",
+      "title": "EU short-term rental data regulation applies",
+      "ref": "Regulation (EU) 2024/1028",
+      "summary": "Platforms must transmit host and unit-level activity data to national single digital entry points, harmonising registration data across the EU.",
+      "impact": "Enforcement of existing Spanish rules becomes automatic rather than complaint-driven, closing the gap between registered and actual short-let activity."
+    }
+  ],
+  "pillars": [
+    {
+      "id": "tensioned",
+      "title": "Tensioned zones and rent caps",
+      "lede": "The 2023 housing law created the tool; each region decides whether to use it. That decision, not the national law, is what determines whether a rent cap applies to a given address.",
+      "points": [
+        "A zone qualifies where housing cost exceeds 30% of median household income, or where prices rose more than 3 points above regional CPI over five years.",
+        "Declarations last three years and are renewable. They are made by the region, published in the regional gazette, and listed address-by-address at municipality level.",
+        "In a declared zone, a new contract on a home let within the previous five years cannot exceed the outgoing rent updated by the reference index, with limited uplifts of up to 10% for major refurbishment, long terms or accessibility works.",
+        "Where the landlord is a large holder, or the home has not been let in the previous five years, the cap is the value produced by the state reference index (sistema estatal de referencia de precios del alquiler).",
+        "A large holder is an owner of more than 10 urban dwellings, or more than 5 where a region lowers the threshold in a declared zone, as Catalonia has done."
+      ],
+      "check": "Before underwriting rental income, confirm the municipality's current declaration status, whether the unit was let in the last five years and at what rent, and whether the buyer's own portfolio crosses the large-holder threshold.",
+      "live": "Applied in Catalonia, the Basque Country and Navarre. Declined in Madrid, Andalusia, Valencia, the Balearics, Galicia, Murcia and most other regions. Under study in the Canaries and Asturias."
+    },
+    {
+      "id": "transaction",
+      "title": "Transaction taxes",
+      "lede": "The same home carries a materially different tax bill depending on which region it stands in and whether it is new or resale. This is the largest single controllable cost in a Spanish purchase.",
+      "points": [
+        "Resale homes pay transfer tax (ITP), set by the region. Flat rates run from 6% in Madrid, Navarre, Ceuta and Melilla to 10% in Valencia; progressive scales in Catalonia, the Balearics and Extremadura reach 13%.",
+        "New homes pay 10% VAT (7% IGIC in the Canaries) plus stamp duty (AJD) of 0.5% to 1.5% depending on the region.",
+        "Almost every region operates reduced rates for buyers under 35 or 36, large families and disabled buyers acquiring a habitual residence, usually with a purchase-price ceiling.",
+        "Catalonia charges a 20% rate to large holders buying entire residential buildings, and the Balearics apply their top bands to second homes bought by non-residents.",
+        "Notary, land registry, gestoría and legal fees add roughly 1.5% to 2.5% on a typical transaction, plus around 1% survey and mortgage arrangement cost where borrowing."
+      ],
+      "check": "Model the total acquisition cost with the region's own scale, not a national average. On a 400,000 EUR resale the difference between Madrid and Catalonia is about 16,000 EUR before any other fee.",
+      "live": "Regional scales are reset in each annual budget law. Several regions cut young-buyer rates during 2024-25."
+    },
+    {
+      "id": "ownership",
+      "title": "Ownership and rental income tax",
+      "lede": "Recurring taxation depends on residence status and on how the property is used. Non-residents are taxed differently depending on whether they are inside or outside the EU or EEA.",
+      "points": [
+        "IBI, the municipal property tax, runs from roughly 0.4% to 1.1% of cadastral value annually, set by each town hall.",
+        "Non-resident landlords from the EU or EEA pay 19% on net rental income and may deduct expenses. Non-EU landlords pay 24% on gross income with no deductions, which is the single largest post-Brexit change for British owners.",
+        "A non-resident who leaves a home empty is taxed on imputed income of 1.1% or 2% of cadastral value, at the same 19% or 24% rate.",
+        "Resident landlords letting for permanent residential use get a 50% reduction on net income, rising to 90% where the rent is cut by more than 5% in a tensioned zone, 70% for young tenants or social lettings and 60% after recent refurbishment.",
+        "Wealth tax is regional and heavily rebated in Madrid and Andalusia, but the state solidarity tax on large fortunes still applies above roughly 3m EUR of net assets."
+      ],
+      "check": "Determine tax residence and EU or non-EU status before modelling net yield. The gap between a 19% net-of-expenses charge and a 24% gross charge is worth 1 to 1.5 points of net yield on a typical let.",
+      "live": "The landlord reduction structure dates from the 2023 housing law and applies to contracts signed after 26 May 2023."
+    },
+    {
+      "id": "shortlet",
+      "title": "Short-term and tourist letting",
+      "lede": "Tourist income is now the most heavily conditioned part of the market: a national registry, a building-level veto, regional licensing and municipal zoning all have to line up.",
+      "points": [
+        "Since July 2025 a unit must hold a registration number from the single rental registry before it can be advertised on any platform.",
+        "Since April 2025 an owners' community can prohibit tourist letting in the building by a three-fifths majority, and can charge tourist-let units up to 20% more in community fees.",
+        "Regional licensing sits on top: the Balearics operate a moratorium on new tourist places, the Canaries reserve at least 90% of residential land for residential use, and Andalusia lets municipalities cap by district.",
+        "Barcelona will extinguish all 10,101 city tourist-flat licences by November 2028. Palma prohibits tourist letting of flats entirely. Málaga suspended new registrations across 43 districts.",
+        "From May 2026 EU Regulation 2024/1028 obliges platforms to transmit unit-level activity data to national entry points, which makes enforcement systematic."
+      ],
+      "check": "For any purchase priced on tourist income, verify the registry number, the regional licence, the municipal zoning status and the community statutes. All four must permit the use, and a licence that is not transferable on sale is worth nothing to the buyer.",
+      "live": "Licensed stock now trades at a visible premium in the Balearics and coastal Catalonia because the licence, not the building, is the scarce asset."
+    },
+    {
+      "id": "foreign",
+      "title": "Foreign buyers",
+      "lede": "Foreign buyers took roughly 15% of Spanish transactions in 2025 and far more on the islands and the Mediterranean arc. The rules around them changed sharply in 2025.",
+      "points": [
+        "The golden visa route based on a 500,000 EUR property investment ended on 3 April 2025. Existing permits remain valid and renewable; new applications are not accepted.",
+        "Every foreign buyer needs a NIE number, and non-EU buyers of rural or strategically located land may need military-zone clearance.",
+        "On sale by a non-resident, the buyer must withhold 3% of the price and pay it to the tax authority against the seller's capital-gains liability.",
+        "A proposed 100% levy on purchases by non-EU non-resident buyers was announced in January 2025. It is not law and would require primary legislation.",
+        "Non-EU non-resident owners face the 24% gross rental charge and the 2% imputed-income base where cadastral values have not been revised recently."
+      ],
+      "check": "Confirm residence status, the withholding position on any onward sale and whether the seller is a non-resident, because the 3% retention is the buyer's legal obligation, not the seller's.",
+      "live": "British buyers remain the largest foreign group at roughly 8.5% of foreign purchases, followed by German, Moroccan and Polish buyers."
+    },
+    {
+      "id": "tenancy",
+      "title": "Tenancy law and possession",
+      "lede": "Spanish tenancies are long, extendable and hard to terminate early. That is a feature of any income model here, not an edge case.",
+      "points": [
+        "Minimum term is 5 years for an individual landlord and 7 for a company, with a further 3-year tacit extension unless notice is given.",
+        "The tenant may leave after 6 months with 30 days' notice; the landlord may only recover the property early for defined personal or family need, stated in the contract.",
+        "The 2023 housing law added an obligatory vulnerability report and conciliation step before eviction proceedings involving vulnerable households, lengthening timelines.",
+        "Deposits are one month by law, with a maximum of two additional months of security in any other form.",
+        "Seasonal and room-by-room lets fall outside the residential regime and have grown quickly in capped markets. Regions are legislating to close that route."
+      ],
+      "check": "Establish whether any existing tenancy is in place and when it started. A sitting tenant on a pre-2023 contract carries different update and termination rules from a new one.",
+      "live": "Catalonia and other regions are drafting rules to bring seasonal lets back inside the residential regime."
+    }
+  ],
+  "costModel": {
+    "notary": [
+      { "upTo": 100000, "fee": 650 },
+      { "upTo": 250000, "fee": 850 },
+      { "upTo": 500000, "fee": 1100 },
+      { "upTo": 1000000, "fee": 1500 },
+      { "upTo": 99999999, "fee": 2200 }
+    ],
+    "registry": [
+      { "upTo": 100000, "fee": 450 },
+      { "upTo": 250000, "fee": 600 },
+      { "upTo": 500000, "fee": 800 },
+      { "upTo": 1000000, "fee": 1100 },
+      { "upTo": 99999999, "fee": 1600 }
+    ],
+    "gestoria": 400,
+    "legalPct": 1.0,
+    "surveyMortgage": 600,
+    "vatNew": 10,
+    "vatNewCanaries": 7
+  },
+  "operatingModel": {
+    "ibiPct": 0.65,
+    "communityPctOfRent": 6,
+    "insurance": 300,
+    "maintenancePctOfRent": 6,
+    "managementPctOfRent": 8,
+    "vacancyPct": 5,
+    "note": "Applied to the annual gross rent unless stated. IBI is expressed as a percentage of an assumed cadastral value equal to 55% of market price."
+  },
+  "glossary": [
+    { "term": "ITP", "def": "Impuesto de Transmisiones Patrimoniales. Regional transfer tax on resale homes, 4% to 13%." },
+    { "term": "AJD", "def": "Actos Jurídicos Documentados. Stamp duty on new-build purchases and mortgage deeds, 0.5% to 1.5%." },
+    { "term": "IBI", "def": "Impuesto sobre Bienes Inmuebles. Annual municipal property tax on cadastral value." },
+    { "term": "IRNR", "def": "Impuesto sobre la Renta de no Residentes. Non-resident income tax, 19% for EU/EEA on net income, 24% otherwise on gross." },
+    { "term": "Gran tenedor", "def": "Large holder. Owner of more than 10 urban dwellings, or more than 5 where a region lowers the threshold in a tensioned zone." },
+    { "term": "ZMRT", "def": "Zona de Mercado Residencial Tensionado. A declared tensioned residential market area where rent caps apply." },
+    { "term": "VUT / HUT", "def": "Vivienda de Uso Turístico / Habitatge d'Ús Turístic. A dwelling licensed for tourist letting." },
+    { "term": "Plusvalía municipal", "def": "IIVTNU. Municipal tax on the increase in urban land value, paid by the seller." },
+    { "term": "Nota simple", "def": "Land Registry extract showing ownership, charges and encumbrances. The first document to obtain on any target." },
+    { "term": "Referencia catastral", "def": "The 20-character cadastral identifier for a property. Used to cross-check registry, tax and rental-registry records." }
+  ]
+}

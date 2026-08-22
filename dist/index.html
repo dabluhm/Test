@@ -1,0 +1,2165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado</title>
+<meta name="description" content="Spanish real estate market intelligence: national panorama, regional drill-down, the regulatory layer and listing-level analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Mercado — Spanish real estate market intelligence
+   Visual direction: cadastral survey plan. Hairline plots, square corners,
+   cool paper neutrals, mono for anything measured. */
+
+:root {
+  color-scheme: light;
+
+  --page: #eef1ec;
+  --surface: #fdfdfc;
+  --surface-2: #f6f8f4;
+  --ink: #14171a;
+  --ink-2: #4e5358;
+  --muted: #85898d;
+  --line: #dde1da;
+  --line-strong: #c4c9c0;
+  --accent: #1c5cab;
+  --accent-soft: #e4edfa;
+
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --seq-100: #cde2fb;
+  --seq-200: #9ec5f4;
+  --seq-300: #6da7ec;
+  --seq-450: #2a78d6;
+  --seq-550: #1c5cab;
+  --seq-700: #0d366b;
+
+  --good: #0ca30c;
+  --warning: #fab219;
+  --serious: #ec835a;
+  --critical: #d03b3b;
+  --up: #006300;
+  --down: #b02c2c;
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --maxw: 1360px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0e1013;
+    --surface: #1a1c1f;
+    --surface-2: #212429;
+    --ink: #ffffff;
+    --ink-2: #bcc2c6;
+    --muted: #8b9094;
+    --line: #2b2f33;
+    --line-strong: #3d4247;
+    --accent: #6da7ec;
+    --accent-soft: #16233a;
+
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --seq-100: #0d366b;
+    --seq-200: #184f95;
+    --seq-300: #256abf;
+    --seq-450: #3987e5;
+    --seq-550: #6da7ec;
+    --seq-700: #b7d3f6;
+
+    --up: #0ca30c;
+    --down: #e66767;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1013;
+  --surface: #1a1c1f;
+  --surface-2: #212429;
+  --ink: #ffffff;
+  --ink-2: #bcc2c6;
+  --muted: #8b9094;
+  --line: #2b2f33;
+  --line-strong: #3d4247;
+  --accent: #6da7ec;
+  --accent-soft: #16233a;
+
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --seq-100: #0d366b;
+  --seq-200: #184f95;
+  --seq-300: #256abf;
+  --seq-450: #3987e5;
+  --seq-550: #6da7ec;
+  --seq-700: #b7d3f6;
+
+  --up: #0ca30c;
+  --down: #e66767;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- shell ---------- */
+
+.shell { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--sp-5) var(--sp-7); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.topbar__inner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: var(--sp-3) var(--sp-5);
+  display: flex; align-items: center; gap: var(--sp-5); flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: baseline; gap: var(--sp-3); margin-right: auto; }
+.brand__mark {
+  font-family: var(--font-display); font-weight: 700; font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.brand__mark span { color: var(--accent); }
+.brand__sub {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.tab {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-2);
+  background: transparent; border: 1px solid transparent; border-radius: 0;
+  padding: 7px 12px; cursor: pointer; line-height: 1;
+}
+.tab:hover { background: var(--surface-2); color: var(--ink); }
+.tab[aria-current="page"] {
+  background: var(--ink); color: var(--surface); border-color: var(--ink);
+}
+
+.iconbtn {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.iconbtn:hover { color: var(--ink); border-color: var(--ink-2); }
+
+/* ---------- filter row (one row, scopes everything below) ---------- */
+
+.filterbar {
+  position: sticky; top: 53px; z-index: 30;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.filterbar__inner {
+  max-width: var(--maxw); margin: 0 auto; padding: var(--sp-3) var(--sp-5);
+  display: flex; gap: var(--sp-4); align-items: flex-end; flex-wrap: wrap;
+}
+.field { display: flex; flex-direction: column; gap: 3px; }
+.field > label {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted);
+}
+.field select, .field input {
+  font-family: var(--font-body); font-size: 14px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  padding: 6px 10px; border-radius: 0; min-height: 34px;
+}
+.field input[type="range"] { padding: 0; border: 0; background: none; min-width: 160px; accent-color: var(--accent); }
+.filter-note {
+  margin-left: auto; font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--muted); letter-spacing: 0.04em; text-align: right;
+}
+
+/* ---------- cards & grid ---------- */
+
+.grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(12, 1fr); }
+.grid > * { min-width: 0; }
+.col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; }
+.col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; }
+.col-9 { grid-column: span 9; } .col-12 { grid-column: span 12; }
+
+@media (max-width: 1080px) {
+  .col-3 { grid-column: span 6; } .col-4, .col-5 { grid-column: span 6; }
+  .col-7, .col-8, .col-9 { grid-column: span 12; }
+}
+@media (max-width: 680px) {
+  .grid > [class^="col-"] { grid-column: span 12; }
+  .shell { padding: 0 var(--sp-4) var(--sp-6); }
+  .topbar__inner, .filterbar__inner { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3);
+}
+.card--flush { padding: 0; }
+.card__head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.card__title { font-size: 15px; font-weight: 600; }
+.card__sub { font-size: 13px; color: var(--ink-2); }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--muted);
+}
+.card__tools { margin-left: auto; display: flex; gap: var(--sp-2); align-items: center; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin: var(--sp-6) 0 var(--sp-4); flex-wrap: wrap;
+}
+.section-head h2 { font-size: 20px; }
+.section-head p { margin: 0; color: var(--ink-2); font-size: 14px; max-width: 62ch; }
+
+/* ---------- figures ---------- */
+
+.hero {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-5);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+.hero__figure {
+  font-family: var(--font-display); font-size: 58px; font-weight: 700;
+  line-height: 0.95; letter-spacing: -0.03em;
+}
+.hero__unit { font-size: 20px; font-weight: 600; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+.hero__ctx { max-width: 46ch; font-size: 14px; color: var(--ink-2); }
+.hero__ctx strong { color: var(--ink); font-weight: 600; }
+
+.stat { gap: var(--sp-2); }
+.stat__label { font-size: 13px; color: var(--ink-2); }
+.stat__value {
+  font-family: var(--font-display); font-size: 27px; font-weight: 600;
+  line-height: 1.05; letter-spacing: -0.02em;
+}
+.stat__value small { font-size: 14px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.stat__foot { display: flex; align-items: center; gap: var(--sp-2); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; max-width: 100%; }
+.stat__foot svg { flex: none; }
+
+.delta { font-family: var(--font-mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.delta--up { color: var(--up); }
+.delta--down { color: var(--down); }
+.delta--flat { color: var(--muted); }
+
+/* ---------- pills & flags ---------- */
+
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 7px; border: 1px solid var(--line-strong);
+  color: var(--ink-2); white-space: nowrap; background: var(--surface);
+}
+.pill__dot { width: 7px; height: 7px; flex: none; }
+.pill--applied { border-color: var(--critical); color: var(--critical); }
+.pill--applied .pill__dot { background: var(--critical); }
+.pill--study { border-color: var(--serious); color: var(--serious); }
+.pill--study .pill__dot { background: var(--serious); }
+.pill--none { border-color: var(--line-strong); color: var(--muted); }
+.pill--none .pill__dot { background: var(--muted); }
+.pill--proposed { border-color: var(--warning); color: var(--ink-2); }
+.pill--proposed .pill__dot { background: var(--warning); }
+.pill--force { border-color: var(--good); color: var(--good); }
+.pill--force .pill__dot { background: var(--good); }
+.pill--plain .pill__dot { display: none; }
+
+.flaglist { display: flex; flex-direction: column; gap: var(--sp-2); }
+.flag {
+  display: grid; grid-template-columns: 3px 1fr; gap: var(--sp-3);
+  padding-left: 0; align-items: stretch;
+}
+.flag__stripe { background: var(--line-strong); }
+.flag--critical .flag__stripe { background: var(--critical); }
+.flag--warning .flag__stripe { background: var(--warning); }
+.flag--good .flag__stripe { background: var(--good); }
+.flag__body { font-size: 13.5px; color: var(--ink-2); padding: 2px 0; }
+.flag__body b { color: var(--ink); font-weight: 600; display: block; font-size: 13px; }
+
+/* ---------- tables ---------- */
+
+.tablewrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.data th, table.data td { padding: 8px 10px; text-align: right; white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data thead th {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); font-weight: 500;
+  border-bottom: 1px solid var(--line-strong); position: sticky; top: 0;
+  background: var(--surface); cursor: pointer; user-select: none;
+}
+table.data thead th:hover { color: var(--ink); }
+table.data thead th[aria-sort] { color: var(--ink); }
+table.data thead th .arrow { font-size: 9px; margin-left: 3px; }
+table.data tbody td { border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.data tbody tr:hover td { background: var(--surface-2); }
+table.data tbody tr.is-clickable { cursor: pointer; }
+table.data .name { font-weight: 600; color: var(--ink); }
+table.data .sub { color: var(--muted); font-size: 12px; font-weight: 400; }
+.numcell { font-variant-numeric: tabular-nums; }
+
+.minibar { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.minibar__track { width: 74px; height: 7px; background: var(--surface-2); border: 1px solid var(--line); flex: none; }
+.minibar__fill { height: 100%; background: var(--s1); }
+
+/* ---------- charts ---------- */
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart__legend { display: flex; gap: var(--sp-4); flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
+.chart__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart__key { width: 12px; height: 3px; flex: none; }
+.chart__key--dot { width: 9px; height: 9px; border-radius: 50%; }
+
+.tooltip {
+  position: absolute; pointer-events: none; z-index: 20; min-width: 130px;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+  padding: 8px 10px; font-size: 12.5px; opacity: 0; transition: opacity 90ms linear;
+}
+.tooltip[data-show="1"] { opacity: 1; }
+.tooltip__title { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.tooltip__row { display: flex; align-items: center; gap: 7px; justify-content: space-between; }
+.tooltip__row b { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.toggle {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--line-strong); padding: 4px 8px; cursor: pointer; min-height: 24px;
+}
+.toggle:hover { color: var(--ink); border-color: var(--ink-2); }
+.toggle[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.chart-table { display: none; }
+.chart-table[data-show="1"] { display: block; }
+.chart-plot[data-show="0"] { display: none; }
+
+/* ---------- drill-down ---------- */
+
+.crumbs {
+  display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted); margin: var(--sp-5) 0 var(--sp-3);
+}
+.crumbs button {
+  font: inherit; letter-spacing: inherit; text-transform: inherit;
+  background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer;
+}
+.crumbs button:hover { text-decoration: underline; }
+
+.detail-head { display: flex; align-items: flex-start; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.detail-head h2 { font-size: 26px; }
+.detail-head .pill { align-self: center; }
+
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); font-size: 13.5px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kv dd b { font-weight: 600; }
+
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+.bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
+.bullets li::marker { color: var(--line-strong); }
+.prose { font-size: 14px; color: var(--ink-2); max-width: 68ch; margin: 0; }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.note {
+  margin: 0; padding-top: var(--sp-3); border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted); line-height: 1.5;
+}
+.note b { color: var(--ink-2); font-weight: 600; }
+
+.callout {
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); padding: var(--sp-3) var(--sp-4);
+  font-size: 13.5px; color: var(--ink-2);
+}
+.callout b { color: var(--ink); }
+
+/* ---------- timeline ---------- */
+
+.timeline { display: flex; flex-direction: column; }
+.tl-item {
+  display: grid; grid-template-columns: 82px 1fr; gap: var(--sp-4);
+  padding: var(--sp-4) 0; border-top: 1px solid var(--line);
+}
+.tl-item:first-child { border-top: 0; }
+.tl-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; padding-top: 2px; }
+.tl-body { display: flex; flex-direction: column; gap: 6px; }
+.tl-title { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.tl-title h4 { font-size: 15px; }
+.tl-ref { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.tl-impact { font-size: 13px; color: var(--ink-2); border-left: 2px solid var(--line-strong); padding-left: var(--sp-3); }
+
+/* ---------- listings ---------- */
+
+.listing-card {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--sp-3) var(--sp-4);
+  padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line);
+  cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%;
+}
+.listing-card:hover { border-color: var(--ink-2); }
+.listing-card__title { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+.listing-card__meta { font-size: 12.5px; color: var(--muted); }
+.listing-card__price { font-family: var(--font-display); font-size: 20px; font-weight: 600; text-align: right; letter-spacing: -0.02em; }
+.listing-card__yield { font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--ink-2); }
+.tags { display: flex; gap: 5px; flex-wrap: wrap; grid-column: 1 / -1; }
+
+.empty { padding: var(--sp-6); text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ---------- footer ---------- */
+
+.foot {
+  margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: 1px solid var(--line-strong);
+  font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--sp-4);
+}
+.foot p { margin: 0; max-width: 74ch; }
+
+.vis-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.chart__bar { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; min-height: 26px; margin-bottom: var(--sp-2); }
+.chart__bar .chart__tools { margin-left: auto; }
+.chart__caption { margin: var(--sp-3) 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 68ch; }
+.chart-host { min-height: 1px; }
+.chart-host svg { max-width: 100%; }
+.chart-table table.data thead th { cursor: default; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.__DATA__ = {"national":{"meta":{"snapshot":"2025 full year","compiled":"2026-01","currency":"EUR","note":"Curated reference dataset. Figures are indicative approximations compiled from the public sources listed in sources.json, rounded for legibility. This is not a live feed."},"headline":{"price_eur_m2":2430,"price_yoy_pct":12.6,"rent_eur_m2_month":14.2,"rent_yoy_pct":9.4,"transactions":718800,"transactions_yoy_pct":14.8,"new_mortgages":492000,"euribor_12m_pct":2.15,"foreign_buyer_share_pct":15.1,"completions":105000,"household_formation":275000,"cumulative_deficit":700000,"price_to_income_years":7.8,"gross_yield_pct":7,"avg_mortgage_eur":165000},"series":{"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"price_index":[100,104.6,111,118.4,124.5,126.6,130.9,141.6,147,158.2,176],"rent_index":[100,107,116,125,131,129,127,134,145,158,172],"income_index":[100,101.5,103.2,105.4,108,106.5,110,116,122.5,128,133.5],"transactions":[401713,457689,532367,583000,569000,456000,565523,649494,586786,642573,718800],"completions":[45000,45000,55000,65000,78000,86000,90000,88000,90000,96000,105000],"household_formation":[110000,140000,160000,190000,205000,130000,245000,275000,260000,275000,275000],"euribor_12m":[0.17,-0.03,-0.14,-0.17,-0.22,-0.31,-0.49,1.1,3.86,3.16,2.15]},"buyer_mix":[{"label":"Spanish resident buyers","value":84.9},{"label":"Foreign residents in Spain","value":8.2},{"label":"Foreign non-residents","value":6.9}],"foreign_nationalities":[{"label":"United Kingdom","value":8.5},{"label":"Germany","value":6.5},{"label":"Morocco","value":6.3},{"label":"Poland","value":5.5},{"label":"Romania","value":5},{"label":"Italy","value":5},{"label":"Netherlands","value":4.5},{"label":"France","value":4.3},{"label":"Belgium","value":3.6},{"label":"Other","value":50.8}],"structural":[{"title":"Supply is the binding constraint","body":"Completions of roughly 105,000 homes in 2025 sit against household formation near 275,000. The gap has compounded every year since 2021; Banco de España puts the cumulative shortfall in the 450,000-700,000 range, concentrated in Madrid, Barcelona, the Mediterranean arc and the islands."},{"title":"Credit reopened in 2024-25","body":"The 12-month Euribor fell from a 2023 average of 3.86% to about 2.15% in 2025. Mortgage approvals rose roughly 16% and transactions hit their highest level since 2007, pushing prices up double digits despite weak affordability."},{"title":"Affordability is deteriorating","body":"Prices have run ahead of incomes for four straight years. National price-to-income sits near 7.8 years of gross household income, and above 11 years in Madrid, Barcelona, Palma and Ibiza."},{"title":"Regulation has fragmented by region","body":"The 2023 housing law devolved the key tools. Catalonia, the Basque Country and Navarre apply rent controls in declared tensioned zones; most other regions decline to. Purchase tax on the same home ranges from 4% to 13% depending on where it stands."}]},"regions":[{"id":"MD","name":"Comunidad de Madrid","short":"Madrid","price":4200,"yoy":17.1,"rent":19.5,"growth15":95,"tx":100500,"foreign":10.4,"population":7010000,"ptiYears":11.4,"itp":6,"itpNote":"Flat 6%. 10% rebate for under-40s, large families and disabled buyers on a habitual residence; a further 100% rebate applies to purchases from an individual reselling within 2 years.","ajd":0.75,"tensioned":{"status":"none","note":"The regional government has declined to declare tensioned zones and has publicly rejected the rent-cap mechanism. No price cap applies anywhere in the region."},"tourist":"Madrid city requires an independent street entrance for tourist flats, which disqualifies most apartments above ground floor. The 2025 Plan Reside targets unlicensed units in the almendra central. A national registry number has been mandatory since July 2025.","drivers":["Highest volume market by value; office-to-resi conversion active in the centre","Foreign demand is Latin American and institutional rather than holiday-driven","No rent cap plus 6% ITP make it the lightest-touch large market"]},{"id":"CT","name":"Cataluña","short":"Catalonia","price":2850,"yoy":14.2,"rent":16.5,"growth15":70,"tx":104800,"foreign":14.1,"population":8080000,"ptiYears":9.6,"itp":10,"itpNote":"Progressive: 10% to 600,000 EUR, 11% to 900,000, 12% to 1.5m, 13% above. A 20% rate applies to large holders buying entire residential buildings; 5% reduced rate for under-32s buying a habitual residence.","ajd":1.5,"tensioned":{"status":"applied","note":"First region to apply the regime: 140 municipalities declared from March 2024, extended during 2025 to cover the large majority of the Catalan population. New contracts are capped at the previous contract rent updated by the reference index; large holders are capped at the official reference index value."},"tourist":"Tourist-use licences (HUT) are frozen across most of the coast. Barcelona has announced the expiry of all 10,101 city licences by November 2028, which is already discounting licensed stock.","drivers":["The only large market combining a rent cap with the highest purchase tax band","Barcelona supply is structurally capped by licence and land constraints","Second-home demand spreading to Girona and Tarragona coast"]},{"id":"AN","name":"Andalucía","short":"Andalusia","price":2150,"yoy":13.4,"rent":12,"growth15":65,"tx":141000,"foreign":15.2,"population":8600000,"ptiYears":8.1,"itp":7,"itpNote":"Flat 7% since 2021 (previously progressive to 10%). Reduced 3.5% for under-35s, large families and disabled buyers on habitual residences under 150,000 EUR.","ajd":1.2,"tensioned":{"status":"none","note":"No tensioned zones declared. The regional government has favoured supply-side and tax measures over price caps."},"tourist":"Decreto 31/2024 lets municipalities cap tourist-use dwellings by district. Málaga suspended new registrations in 43 districts in 2025; Seville and Cádiz have followed with partial limits.","drivers":["Highest transaction count of any region","Costa del Sol is the strongest foreign-demand corridor after the islands","Málaga city is the fastest-appreciating provincial capital in Spain"]},{"id":"VC","name":"Comunitat Valenciana","short":"Valencia","price":2150,"yoy":15.8,"rent":13,"growth15":75,"tx":116000,"foreign":28.7,"population":5320000,"ptiYears":8.4,"itp":10,"itpNote":"Flat 10%. Reduced 8% for habitual residences and 6% for under-35s, large families and disabled buyers meeting income limits.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared. Valencia city council has debated a declaration but the competence sits with the regional government, which has declined."},"tourist":"Decreto 9/2024 requires a municipal urban-compatibility report before registration and sets a 5-year renewable licence. Valencia city has suspended new licences in the historic centre.","drivers":["Highest foreign-buyer share of any mainland region","Valencia city rents rose faster than any Spanish capital in 2024-25","October 2024 DANA flooding reshaped demand in the Horta Sud belt"]},{"id":"IB","name":"Illes Balears","short":"Balearics","price":4700,"yoy":11.8,"rent":18,"growth15":95,"tx":17200,"foreign":32.6,"population":1230000,"ptiYears":14.2,"itp":8,"itpNote":"Progressive: 8% to 400,000 EUR, 9% to 600,000, 10% to 1m, 12% to 1.8m, 13% above. Non-residents buying a second home face the top bands quickly; first-home buyers under 36 can reach 0%.","ajd":1.2,"tensioned":{"status":"none","note":"No tensioned zones declared, despite the worst affordability in Spain. The region has instead legislated on tourist-place moratoria and land conversion."},"tourist":"A moratorium on new tourist places has been in force since 2022 and was extended in 2025. Places trade on a secondary market at high value; buying a licensed unit is materially different from buying an unlicensed one.","drivers":["Most expensive and least affordable region in Spain","Supply is capped by law, not by cost","German, British and Scandinavian demand is price-inelastic at the top end"]},{"id":"CN","name":"Canarias","short":"Canary Islands","price":2700,"yoy":13.1,"rent":14.5,"growth15":75,"tx":30400,"foreign":29.8,"population":2240000,"ptiYears":11,"itp":6.5,"itpNote":"Flat 6.5%, among the lowest in Spain. Reduced 5% for habitual residences of under-35s, large families and disabled buyers.","ajd":0.75,"tensioned":{"status":"study","note":"The regional government has studied declarations for Las Palmas and Santa Cruz but has not enacted them. Housing was the central issue of the 2024-25 anti-overtourism protests."},"tourist":"The 2025 holiday-rental law reserves at least 90% of residential land for residential use and gives municipalities zoning control over tourist lets, with grandfathering for existing licences.","drivers":["Chronic shortage of long-term rental stock as units shifted to tourist use","IGIC replaces VAT on new build at 7%, not 10%","Wage levels are below the national average while prices track it"]},{"id":"PV","name":"País Vasco","short":"Basque Country","price":3100,"yoy":8.2,"rent":13,"growth15":45,"tx":22100,"foreign":3.9,"population":2220000,"ptiYears":8.9,"itp":7,"itpNote":"Foral tax system. General 7%, reduced to 4% on habitual residences up to 120 m2 for buyers meeting the requirements; 2.5% for large families.","ajd":0.5,"tensioned":{"status":"applied","note":"Errenteria became the first municipality in Spain outside Catalonia to be declared tensioned in 2024, with further Gipuzkoa and Bizkaia municipalities processed since. Caps follow the state reference index."},"tourist":"Bilbao and San Sebastián both cap tourist flats by district, with San Sebastián operating a closed register in the central districts.","drivers":["Highest median incomes in Spain soften the affordability ratio","Very low foreign-buyer participation; a domestic, owner-occupier market","Foral tax autonomy makes it the cheapest region to buy a small habitual residence"]},{"id":"GA","name":"Galicia","short":"Galicia","price":1700,"yoy":10.4,"rent":10,"growth15":45,"tx":28300,"foreign":4.1,"population":2700000,"ptiYears":6.4,"itp":8,"itpNote":"General 8%. Reduced 5% for habitual residences of under-36s, large families and disabled buyers, and 3% in municipalities under 10,000 inhabitants for under-36s.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared. The region challenged parts of the 2023 housing law before the Constitutional Court."},"tourist":"Registration with the REAT tourism register is required. A Coruña and Santiago apply municipal limits in the historic centres.","drivers":["Vigo and A Coruña carry the market; the interior is flat to falling","Depopulation subsidies for under-36s buying in small municipalities","Lowest foreign exposure of any coastal region"]},{"id":"CL","name":"Castilla y León","short":"Castile and León","price":1500,"yoy":9.1,"rent":9,"growth15":40,"tx":32200,"foreign":5.2,"population":2380000,"ptiYears":5.8,"itp":8,"itpNote":"General 8%, rising to 10% above 250,000 EUR. Reduced 5% for habitual residences under income limits and 0.01% for under-36s in municipalities under 10,000 inhabitants.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Standard regional registration. Salamanca and Segovia apply limits in the walled centres.","drivers":["Among the most affordable regions on a price-to-income basis","Structural depopulation outside the provincial capitals","Salamanca and Valladolid student demand supports rental yields"]},{"id":"CM","name":"Castilla-La Mancha","short":"Castile-La Mancha","price":1250,"yoy":12.2,"rent":8,"growth15":45,"tx":30100,"foreign":6.8,"population":2100000,"ptiYears":5.1,"itp":9,"itpNote":"General 9%. Reduced 6% for habitual residences up to 180,000 EUR and 3% for under-36s meeting income limits.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Standard regional registration; no municipal caps in force.","drivers":["Cheapest mainland region per square metre","Toledo and Guadalajara corridors absorb Madrid overspill demand","Fast-rising prices from a very low base as Madrid buyers are priced out"]},{"id":"MC","name":"Región de Murcia","short":"Murcia","price":1600,"yoy":14.1,"rent":9.5,"growth15":55,"tx":27400,"foreign":25.3,"population":1580000,"ptiYears":6.2,"itp":8,"itpNote":"General 8%. Reduced 3% for under-35s, large families and disabled buyers on habitual residences under value limits.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Registration with the regional tourism register; no municipal caps in force. Coastal resort developments dominate the licensed stock.","drivers":["Mar Menor coastal resorts drive British, Belgian and Nordic demand","Golf-resort product is the dominant new-build format","Cheapest coastal entry point on the Mediterranean arc"]},{"id":"AR","name":"Aragón","short":"Aragón","price":1750,"yoy":12,"rent":10.5,"growth15":55,"tx":20300,"foreign":8.1,"population":1360000,"ptiYears":6.1,"itp":8,"itpNote":"Progressive from 8% to 10% above 450,000 EUR. Reduced rates for large families and habitual residences under 100,000 EUR.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Regional registration required; Pyrenean ski municipalities apply seasonal limits.","drivers":["Zaragoza logistics and data-centre investment is pulling in employment","Amazon and Microsoft campus build-out around Zaragoza tightened local rentals","Pyrenees second-home market is small but tightly supplied"]},{"id":"AS","name":"Principado de Asturias","short":"Asturias","price":1650,"yoy":9.3,"rent":9.8,"growth15":35,"tx":14100,"foreign":4.3,"population":1010000,"ptiYears":6,"itp":8,"itpNote":"Progressive from 8% to 10% above 300,000 EUR. Reduced 3% for habitual residences of large families, young buyers and disabled buyers.","ajd":1.2,"tensioned":{"status":"study","note":"The region has publicly examined declarations for Oviedo, Gijon and Aviles but has not enacted them."},"tourist":"Regional registration; Oviedo and Gijon apply centre-district limits.","drivers":["Oldest population profile in Spain; net household formation is negative outside the cities","Weakest price growth of the northern regions","Coastal Llanes and Ribadesella carry a distinct second-home premium"]},{"id":"CB","name":"Cantabria","short":"Cantabria","price":1900,"yoy":11.6,"rent":11,"growth15":45,"tx":8900,"foreign":5.1,"population":590000,"ptiYears":6.9,"itp":9,"itpNote":"General 9%, one of the higher flat rates. Reduced 5% for habitual residences of young buyers, large families and disabled buyers, and 8% for homes in municipalities at risk of depopulation.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Regional registration; Santander applies limits in the seafront districts.","drivers":["Santander and the coast absorb Madrid and Basque second-home demand","Very small transaction base makes quarterly prints volatile","Summer rental seasonality is the sharpest on the north coast"]},{"id":"NC","name":"Comunidad Foral de Navarra","short":"Navarre","price":2000,"yoy":10.2,"rent":11.5,"growth15":50,"tx":8100,"foreign":6.6,"population":680000,"ptiYears":6.4,"itp":6,"itpNote":"Foral tax system. General 6%, among the lowest in Spain. Reduced 5% for habitual residences meeting family and value requirements.","ajd":0.5,"tensioned":{"status":"applied","note":"Navarre has moved to declare tensioned zones covering Pamplona and its comarca, applying the state reference index to large holders and capping new contracts on previously let homes."},"tourist":"Regional registration; Pamplona applies a licence cap in the Casco Viejo.","drivers":["Strong industrial employment base with above-average incomes","Foral tax autonomy keeps transaction costs low","Pamplona rent cap is the newest live control outside Catalonia"]},{"id":"RI","name":"La Rioja","short":"La Rioja","price":1550,"yoy":10,"rent":9.3,"growth15":45,"tx":5100,"foreign":7.2,"population":320000,"ptiYears":5.5,"itp":7,"itpNote":"General 7%. Reduced 5% for habitual residences and 3% for large families, under-36s and disabled buyers.","ajd":1,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Regional registration; no municipal caps in force.","drivers":["Smallest regional market in mainland Spain by volume","Logroño accounts for the large majority of transactions","Wine-estate rural property is a distinct, thin submarket"]},{"id":"EX","name":"Extremadura","short":"Extremadura","price":1050,"yoy":7.4,"rent":7.2,"growth15":25,"tx":11200,"foreign":3.1,"population":1050000,"ptiYears":4.6,"itp":8,"itpNote":"Progressive from 8% to 11% above 600,000 EUR. Reduced 4% for habitual residences under 122,000 EUR and for young buyers in municipalities at risk of depopulation.","ajd":1.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"Regional registration; no municipal caps in force.","drivers":["Cheapest region in Spain and the only one still near its 2008 real-price trough","Depopulation incentives for young buyers in rural municipalities","Rental market is thin; yields look high but voids are long"]},{"id":"CE","name":"Ciudad Autónoma de Ceuta","short":"Ceuta","price":2000,"yoy":5.2,"rent":10.5,"growth15":25,"tx":620,"foreign":2.1,"population":83000,"ptiYears":7.2,"itp":6,"itpNote":"6% with a 50% state rebate applied to the quota, giving an effective 3% in most cases.","ajd":0.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"State-administered registration; a very small licensed stock.","drivers":["Land-constrained enclave with almost no new supply","Public-sector employment underpins the rental market","Tax rebates make effective transaction costs the lowest in Spain"]},{"id":"ML","name":"Ciudad Autónoma de Melilla","short":"Melilla","price":1900,"yoy":4.1,"rent":10.8,"growth15":20,"tx":480,"foreign":1.8,"population":86000,"ptiYears":7,"itp":6,"itpNote":"6% with a 50% state rebate applied to the quota, giving an effective 3% in most cases.","ajd":0.5,"tensioned":{"status":"none","note":"No tensioned zones declared."},"tourist":"State-administered registration; a very small licensed stock.","drivers":["Smallest market in Spain by transaction count","Effectively no development land available","Prices have been close to flat for a decade"]}],"municipalities":[{"name":"Madrid","region":"MD","province":"Madrid","price":5300,"yoy":18.2,"rent":22.5,"pop":3400000,"tensioned":false,"tourist":"Independent street access required; new licences effectively frozen in the central almendra."},{"name":"Barcelona","region":"CT","province":"Barcelona","price":4800,"yoy":13.4,"rent":24,"pop":1660000,"tensioned":true,"tourist":"All 10,101 tourist-flat licences expire by November 2028; no new licences issued."},{"name":"Donostia / San Sebastián","region":"PV","province":"Gipuzkoa","price":6000,"yoy":7.8,"rent":19,"pop":189000,"tensioned":false,"tourist":"Closed register in the central districts; transfers only."},{"name":"Eivissa / Ibiza","region":"IB","province":"Illes Balears","price":6500,"yoy":10.9,"rent":24,"pop":51000,"tensioned":false,"tourist":"Tourist places frozen island-wide; places trade separately from the freehold."},{"name":"Sitges","region":"CT","province":"Barcelona","price":5200,"yoy":11.2,"rent":19.5,"pop":30000,"tensioned":true,"tourist":"Licence moratorium; existing HUT stock capped."},{"name":"Marbella","region":"AN","province":"Málaga","price":4900,"yoy":14.8,"rent":19,"pop":160000,"tensioned":false,"tourist":"Registration required; no district cap, unlike Málaga city."},{"name":"Palma","region":"IB","province":"Illes Balears","price":4600,"yoy":12.1,"rent":18.5,"pop":420000,"tensioned":false,"tourist":"Rental of flats to tourists is prohibited city-wide; only detached homes may be licensed."},{"name":"Estepona","region":"AN","province":"Málaga","price":3600,"yoy":15.6,"rent":16.5,"pop":78000,"tensioned":false,"tourist":"Registration required; strong licensed new-build pipeline."},{"name":"Bilbao","region":"PV","province":"Bizkaia","price":3400,"yoy":8.6,"rent":15.5,"pop":346000,"tensioned":false,"tourist":"District-level caps in Casco Viejo and Abando."},{"name":"Málaga","region":"AN","province":"Málaga","price":3400,"yoy":19.4,"rent":16.5,"pop":590000,"tensioned":false,"tourist":"New tourist-flat registrations suspended in 43 districts since 2025."},{"name":"Valencia","region":"VC","province":"Valencia","price":3000,"yoy":18.9,"rent":16.5,"pop":830000,"tensioned":false,"tourist":"New licences suspended in Ciutat Vella and adjoining districts."},{"name":"Vitoria-Gasteiz","region":"PV","province":"Araba","price":3000,"yoy":8.1,"rent":13,"pop":255000,"tensioned":false,"tourist":"Registration required; limited central caps."},{"name":"Benidorm","region":"VC","province":"Alicante","price":2800,"yoy":13.7,"rent":14,"pop":72000,"tensioned":false,"tourist":"Licensing is routine; the market is built around tourist use."},{"name":"Pamplona / Iruña","region":"NC","province":"Navarra","price":2800,"yoy":10.8,"rent":13.5,"pop":205000,"tensioned":true,"tourist":"Licence cap in the Casco Viejo."},{"name":"Sevilla","region":"AN","province":"Sevilla","price":2700,"yoy":14.2,"rent":14.5,"pop":685000,"tensioned":false,"tourist":"District caps introduced in 2025 in the Casco Antiguo and Triana."},{"name":"Las Palmas de Gran Canaria","region":"CN","province":"Las Palmas","price":2700,"yoy":12.6,"rent":14.5,"pop":380000,"tensioned":false,"tourist":"Zoning control under the 2025 regional holiday-rental law."},{"name":"A Coruña","region":"GA","province":"A Coruña","price":2700,"yoy":11.3,"rent":13,"pop":248000,"tensioned":false,"tourist":"Municipal limits in the Ciudad Vieja and Ensanche."},{"name":"Santander","region":"CB","province":"Cantabria","price":2600,"yoy":12.4,"rent":13,"pop":172000,"tensioned":false,"tourist":"Limits in the seafront districts."},{"name":"Vigo","region":"GA","province":"Pontevedra","price":2500,"yoy":10.9,"rent":12,"pop":293000,"tensioned":false,"tourist":"REAT registration; no district cap."},{"name":"Alicante / Alacant","region":"VC","province":"Alicante","price":2400,"yoy":16.4,"rent":13,"pop":349000,"tensioned":false,"tourist":"Urban-compatibility report required before registration."},{"name":"Granada","region":"AN","province":"Granada","price":2300,"yoy":13.1,"rent":13,"pop":230000,"tensioned":false,"tourist":"Caps under study in the Albaicín and centre."},{"name":"Salamanca","region":"CL","province":"Salamanca","price":2300,"yoy":9.8,"rent":12.5,"pop":145000,"tensioned":false,"tourist":"Limits inside the walled centre."},{"name":"Gijón / Xixón","region":"AS","province":"Asturias","price":2300,"yoy":9.6,"rent":11.5,"pop":270000,"tensioned":false,"tourist":"Centre-district limits."},{"name":"Santa Cruz de Tenerife","region":"CN","province":"Santa Cruz de Tenerife","price":2300,"yoy":12.2,"rent":13,"pop":210000,"tensioned":false,"tourist":"Zoning control under the 2025 regional holiday-rental law."},{"name":"Zaragoza","region":"AR","province":"Zaragoza","price":2200,"yoy":12.8,"rent":12.5,"pop":680000,"tensioned":false,"tourist":"Regional registration; no district cap."},{"name":"Torrevieja","region":"VC","province":"Alicante","price":2000,"yoy":14.9,"rent":11.5,"pop":87000,"tensioned":false,"tourist":"Registration routine; dominated by foreign second-home owners."},{"name":"Valladolid","region":"CL","province":"Valladolid","price":2000,"yoy":9.4,"rent":11,"pop":297000,"tensioned":false,"tourist":"Regional registration; no district cap."},{"name":"Oviedo","region":"AS","province":"Asturias","price":2000,"yoy":9.1,"rent":10.5,"pop":219000,"tensioned":false,"tourist":"Centre-district limits."},{"name":"Córdoba","region":"AN","province":"Córdoba","price":1900,"yoy":11.7,"rent":11,"pop":320000,"tensioned":false,"tourist":"District caps in the Judería and centre."},{"name":"Almería","region":"AN","province":"Almería","price":1900,"yoy":12.9,"rent":11,"pop":200000,"tensioned":false,"tourist":"Registration required; no district cap."},{"name":"Murcia","region":"MC","province":"Murcia","price":1800,"yoy":13.8,"rent":11.5,"pop":465000,"tensioned":false,"tourist":"Regional registration; no district cap."},{"name":"Elx / Elche","region":"VC","province":"Alicante","price":1700,"yoy":14.1,"rent":10.5,"pop":235000,"tensioned":false,"tourist":"Urban-compatibility report required before registration."}],"regulation":{"timeline":[{"date":"Mar 2019","sort":"2019-03-01","status":"in-force","title":"Rental contract terms extended","ref":"Real Decreto-ley 7/2019","summary":"Minimum tenancy terms rose to 5 years for individual landlords and 7 years for corporate landlords, with a 3-year tacit extension. Deposits beyond the statutory one month were capped at two further months and agency fees moved to the landlord.","impact":"Sets the holding period any buy-to-let underwriting has to assume. A tenant in place can outlast the buyer's business plan."},{"date":"Nov 2021","sort":"2021-11-08","status":"in-force","title":"Municipal capital gains tax rebuilt","ref":"Real Decreto-ley 26/2021","summary":"After Constitutional Court ruling 182/2021 struck down the old formula, plusvalía municipal was rebuilt with two calculation methods and an exemption where no real gain arises. Sellers may choose the lower of the objective and real-gain calculations.","impact":"Sale-side cost is now computable in advance and can be zero where the property sold at a loss."},{"date":"May 2023","sort":"2023-05-24","status":"in-force","title":"State Housing Law","ref":"Ley 12/2023, por el derecho a la vivienda","summary":"Created the declared tensioned-market regime, defined the gran tenedor (large holder), replaced open-ended CPI rent updates with a capped index, restructured landlord income-tax reliefs and added procedural steps to evictions involving vulnerable households.","impact":"The single most consequential change of the cycle. Crucially, it devolves the decision to declare tensioned zones to each region, which is why the map is now fragmented."},{"date":"Mar 2024","sort":"2024-03-16","status":"in-force","title":"Catalonia declares the first tensioned zones","ref":"Resolució TER/629/2024","summary":"140 Catalan municipalities were declared tensioned, covering the large majority of the region's population. The list was extended during 2025. New contracts are capped at the outgoing contract's rent updated by the index; large holders are capped at the official reference index value.","impact":"The first live rent cap in Spain. Early evidence shows contracted rents falling in capped stock while advertised supply contracts and seasonal or room-by-room lets grow."},{"date":"Jan 2025","sort":"2025-01-01","status":"in-force","title":"IRAV replaces CPI for rent updates","ref":"INE reference index (IRAV)","summary":"Annual updates of existing tenancies now follow the INE's rental-update reference index rather than the consumer price index. Transitional caps of 2% (2023) and 3% (2024) preceded it.","impact":"Caps the indexation assumption in any long-hold rental model. It applies everywhere, not only in tensioned zones."},{"date":"Jan 2025","sort":"2025-01-13","status":"proposed","title":"Proposed 100% levy on non-EU non-resident buyers","ref":"Government announcement; bill registered in Congress","summary":"A charge equivalent to 100% of the purchase price on homes bought by non-resident buyers from outside the EU was announced as part of a housing package. It requires primary legislation and has not been enacted.","impact":"Not law. It is nonetheless already affecting sentiment at the top of the Costa del Sol, Balearic and Canary markets, where non-EU non-resident buyers concentrate."},{"date":"Apr 2025","sort":"2025-04-03","status":"in-force","title":"Golden visa abolished; owner communities can block tourist lets","ref":"Ley Orgánica 1/2025","summary":"The residence-by-investment route based on a 500,000 EUR property purchase ended for applications from 3 April 2025. The same law amended article 17.12 of the Horizontal Property Law so a three-fifths majority of an owners' community can prohibit tourist letting in the building.","impact":"Removes the visa premium from the 500k+ segment and puts a building-level veto over short-let income into the hands of neighbours."},{"date":"Jul 2025","sort":"2025-07-01","status":"in-force","title":"Single rental registry number becomes mandatory","ref":"Real Decreto 1312/2024","summary":"Short-term and tourist lets must hold a registration number from the Ventanilla Única Digital de Arrendamientos, obtained through the Land Registry, before they can be advertised. Platforms must display and validate it.","impact":"Makes unlicensed tourist stock unsellable as a going concern. Verify the number exists and matches the cadastral reference before pricing tourist income into an offer."},{"date":"May 2026","sort":"2026-05-20","status":"in-force","title":"EU short-term rental data regulation applies","ref":"Regulation (EU) 2024/1028","summary":"Platforms must transmit host and unit-level activity data to national single digital entry points, harmonising registration data across the EU.","impact":"Enforcement of existing Spanish rules becomes automatic rather than complaint-driven, closing the gap between registered and actual short-let activity."}],"pillars":[{"id":"tensioned","title":"Tensioned zones and rent caps","lede":"The 2023 housing law created the tool; each region decides whether to use it. That decision, not the national law, is what determines whether a rent cap applies to a given address.","points":["A zone qualifies where housing cost exceeds 30% of median household income, or where prices rose more than 3 points above regional CPI over five years.","Declarations last three years and are renewable. They are made by the region, published in the regional gazette, and listed address-by-address at municipality level.","In a declared zone, a new contract on a home let within the previous five years cannot exceed the outgoing rent updated by the reference index, with limited uplifts of up to 10% for major refurbishment, long terms or accessibility works.","Where the landlord is a large holder, or the home has not been let in the previous five years, the cap is the value produced by the state reference index (sistema estatal de referencia de precios del alquiler).","A large holder is an owner of more than 10 urban dwellings, or more than 5 where a region lowers the threshold in a declared zone, as Catalonia has done."],"check":"Before underwriting rental income, confirm the municipality's current declaration status, whether the unit was let in the last five years and at what rent, and whether the buyer's own portfolio crosses the large-holder threshold.","live":"Applied in Catalonia, the Basque Country and Navarre. Declined in Madrid, Andalusia, Valencia, the Balearics, Galicia, Murcia and most other regions. Under study in the Canaries and Asturias."},{"id":"transaction","title":"Transaction taxes","lede":"The same home carries a materially different tax bill depending on which region it stands in and whether it is new or resale. This is the largest single controllable cost in a Spanish purchase.","points":["Resale homes pay transfer tax (ITP), set by the region. Flat rates run from 6% in Madrid, Navarre, Ceuta and Melilla to 10% in Valencia; progressive scales in Catalonia, the Balearics and Extremadura reach 13%.","New homes pay 10% VAT (7% IGIC in the Canaries) plus stamp duty (AJD) of 0.5% to 1.5% depending on the region.","Almost every region operates reduced rates for buyers under 35 or 36, large families and disabled buyers acquiring a habitual residence, usually with a purchase-price ceiling.","Catalonia charges a 20% rate to large holders buying entire residential buildings, and the Balearics apply their top bands to second homes bought by non-residents.","Notary, land registry, gestoría and legal fees add roughly 1.5% to 2.5% on a typical transaction, plus around 1% survey and mortgage arrangement cost where borrowing."],"check":"Model the total acquisition cost with the region's own scale, not a national average. On a 400,000 EUR resale the difference between Madrid and Catalonia is about 16,000 EUR before any other fee.","live":"Regional scales are reset in each annual budget law. Several regions cut young-buyer rates during 2024-25."},{"id":"ownership","title":"Ownership and rental income tax","lede":"Recurring taxation depends on residence status and on how the property is used. Non-residents are taxed differently depending on whether they are inside or outside the EU or EEA.","points":["IBI, the municipal property tax, runs from roughly 0.4% to 1.1% of cadastral value annually, set by each town hall.","Non-resident landlords from the EU or EEA pay 19% on net rental income and may deduct expenses. Non-EU landlords pay 24% on gross income with no deductions, which is the single largest post-Brexit change for British owners.","A non-resident who leaves a home empty is taxed on imputed income of 1.1% or 2% of cadastral value, at the same 19% or 24% rate.","Resident landlords letting for permanent residential use get a 50% reduction on net income, rising to 90% where the rent is cut by more than 5% in a tensioned zone, 70% for young tenants or social lettings and 60% after recent refurbishment.","Wealth tax is regional and heavily rebated in Madrid and Andalusia, but the state solidarity tax on large fortunes still applies above roughly 3m EUR of net assets."],"check":"Determine tax residence and EU or non-EU status before modelling net yield. The gap between a 19% net-of-expenses charge and a 24% gross charge is worth 1 to 1.5 points of net yield on a typical let.","live":"The landlord reduction structure dates from the 2023 housing law and applies to contracts signed after 26 May 2023."},{"id":"shortlet","title":"Short-term and tourist letting","lede":"Tourist income is now the most heavily conditioned part of the market: a national registry, a building-level veto, regional licensing and municipal zoning all have to line up.","points":["Since July 2025 a unit must hold a registration number from the single rental registry before it can be advertised on any platform.","Since April 2025 an owners' community can prohibit tourist letting in the building by a three-fifths majority, and can charge tourist-let units up to 20% more in community fees.","Regional licensing sits on top: the Balearics operate a moratorium on new tourist places, the Canaries reserve at least 90% of residential land for residential use, and Andalusia lets municipalities cap by district.","Barcelona will extinguish all 10,101 city tourist-flat licences by November 2028. Palma prohibits tourist letting of flats entirely. Málaga suspended new registrations across 43 districts.","From May 2026 EU Regulation 2024/1028 obliges platforms to transmit unit-level activity data to national entry points, which makes enforcement systematic."],"check":"For any purchase priced on tourist income, verify the registry number, the regional licence, the municipal zoning status and the community statutes. All four must permit the use, and a licence that is not transferable on sale is worth nothing to the buyer.","live":"Licensed stock now trades at a visible premium in the Balearics and coastal Catalonia because the licence, not the building, is the scarce asset."},{"id":"foreign","title":"Foreign buyers","lede":"Foreign buyers took roughly 15% of Spanish transactions in 2025 and far more on the islands and the Mediterranean arc. The rules around them changed sharply in 2025.","points":["The golden visa route based on a 500,000 EUR property investment ended on 3 April 2025. Existing permits remain valid and renewable; new applications are not accepted.","Every foreign buyer needs a NIE number, and non-EU buyers of rural or strategically located land may need military-zone clearance.","On sale by a non-resident, the buyer must withhold 3% of the price and pay it to the tax authority against the seller's capital-gains liability.","A proposed 100% levy on purchases by non-EU non-resident buyers was announced in January 2025. It is not law and would require primary legislation.","Non-EU non-resident owners face the 24% gross rental charge and the 2% imputed-income base where cadastral values have not been revised recently."],"check":"Confirm residence status, the withholding position on any onward sale and whether the seller is a non-resident, because the 3% retention is the buyer's legal obligation, not the seller's.","live":"British buyers remain the largest foreign group at roughly 8.5% of foreign purchases, followed by German, Moroccan and Polish buyers."},{"id":"tenancy","title":"Tenancy law and possession","lede":"Spanish tenancies are long, extendable and hard to terminate early. That is a feature of any income model here, not an edge case.","points":["Minimum term is 5 years for an individual landlord and 7 for a company, with a further 3-year tacit extension unless notice is given.","The tenant may leave after 6 months with 30 days' notice; the landlord may only recover the property early for defined personal or family need, stated in the contract.","The 2023 housing law added an obligatory vulnerability report and conciliation step before eviction proceedings involving vulnerable households, lengthening timelines.","Deposits are one month by law, with a maximum of two additional months of security in any other form.","Seasonal and room-by-room lets fall outside the residential regime and have grown quickly in capped markets. Regions are legislating to close that route."],"check":"Establish whether any existing tenancy is in place and when it started. A sitting tenant on a pre-2023 contract carries different update and termination rules from a new one.","live":"Catalonia and other regions are drafting rules to bring seasonal lets back inside the residential regime."}],"costModel":{"notary":[{"upTo":100000,"fee":650},{"upTo":250000,"fee":850},{"upTo":500000,"fee":1100},{"upTo":1000000,"fee":1500},{"upTo":99999999,"fee":2200}],"registry":[{"upTo":100000,"fee":450},{"upTo":250000,"fee":600},{"upTo":500000,"fee":800},{"upTo":1000000,"fee":1100},{"upTo":99999999,"fee":1600}],"gestoria":400,"legalPct":1,"surveyMortgage":600,"vatNew":10,"vatNewCanaries":7},"operatingModel":{"ibiPct":0.65,"communityPctOfRent":6,"insurance":300,"maintenancePctOfRent":6,"managementPctOfRent":8,"vacancyPct":5,"note":"Applied to the annual gross rent unless stated. IBI is expressed as a percentage of an assumed cadastral value equal to 55% of market price."},"glossary":[{"term":"ITP","def":"Impuesto de Transmisiones Patrimoniales. Regional transfer tax on resale homes, 4% to 13%."},{"term":"AJD","def":"Actos Jurídicos Documentados. Stamp duty on new-build purchases and mortgage deeds, 0.5% to 1.5%."},{"term":"IBI","def":"Impuesto sobre Bienes Inmuebles. Annual municipal property tax on cadastral value."},{"term":"IRNR","def":"Impuesto sobre la Renta de no Residentes. Non-resident income tax, 19% for EU/EEA on net income, 24% otherwise on gross."},{"term":"Gran tenedor","def":"Large holder. Owner of more than 10 urban dwellings, or more than 5 where a region lowers the threshold in a tensioned zone."},{"term":"ZMRT","def":"Zona de Mercado Residencial Tensionado. A declared tensioned residential market area where rent caps apply."},{"term":"VUT / HUT","def":"Vivienda de Uso Turístico / Habitatge d'Ús Turístic. A dwelling licensed for tourist letting."},{"term":"Plusvalía municipal","def":"IIVTNU. Municipal tax on the increase in urban land value, paid by the seller."},{"term":"Nota simple","def":"Land Registry extract showing ownership, charges and encumbrances. The first document to obtain on any target."},{"term":"Referencia catastral","def":"The 20-character cadastral identifier for a property. Used to cross-check registry, tax and rental-registry records."}]},"listings":{"disclaimer":"These are representative composites built to exercise the analysis, not live listings, and no address, agency or vendor is real. Wire a portal or MLS feed into the same schema to run this view against actual stock.","schema":["ref","municipality","region","type","price","m2","rooms","baths","year","condition","energy","rentAdj","features","note"],"items":[{"ref":"SM-0101","municipality":"Madrid","region":"MD","type":"Flat","price":545000,"m2":96,"rooms":3,"baths":2,"year":1968,"condition":"reform","energy":"E","rentAdj":1.05,"features":["Lift","Exterior","Chamberí"],"note":"Classic ensanche block, original layout, needs full refurbishment. Priced below district average per square metre to reflect works."},{"ref":"SM-0102","municipality":"Madrid","region":"MD","type":"Flat","price":389000,"m2":62,"rooms":2,"baths":1,"year":2004,"condition":"resale","energy":"D","rentAdj":1.12,"features":["Lift","Parking","Metro 300m"],"note":"Compact two-bed in a 2000s block with parking. The strongest small-lot rental profile in the sample."},{"ref":"SM-0103","municipality":"Madrid","region":"MD","type":"Penthouse","price":1250000,"m2":168,"rooms":4,"baths":3,"year":2021,"condition":"new","energy":"A","rentAdj":0.92,"features":["Terrace 40m2","Pool","Concierge"],"note":"New-build penthouse. VAT plus stamp duty rather than transfer tax, which changes the acquisition arithmetic materially."},{"ref":"SM-0104","municipality":"Madrid","region":"MD","type":"Flat","price":232000,"m2":74,"rooms":3,"baths":1,"year":1974,"condition":"resale","energy":"F","rentAdj":0.98,"features":["Outer ring","No lift"],"note":"Peripheral three-bed, no lift. Yield is the whole case; capital growth has lagged the city average."},{"ref":"SM-0201","municipality":"Barcelona","region":"CT","type":"Flat","price":495000,"m2":88,"rooms":3,"baths":2,"year":1932,"condition":"resale","energy":"E","rentAdj":1,"features":["Eixample","Modernista features","Lift"],"note":"Let on a contract signed in 2021. Any new tenancy will be capped at the outgoing rent updated by the index."},{"ref":"SM-0202","municipality":"Barcelona","region":"CT","type":"Flat","price":318000,"m2":58,"rooms":2,"baths":1,"year":1965,"condition":"reform","energy":"F","rentAdj":1.08,"features":["Sants","Interior courtyard"],"note":"Vacant for six years, which places any new letting under the reference-index cap rather than the outgoing-rent rule."},{"ref":"SM-0203","municipality":"Barcelona","region":"CT","type":"Flat","price":780000,"m2":112,"rooms":3,"baths":2,"year":2019,"condition":"resale","energy":"B","rentAdj":0.95,"features":["Diagonal Mar","Sea view","Parking"],"note":"Advertised with a tourist licence. The licence expires with the city-wide extinction in November 2028 and should be valued at zero."},{"ref":"SM-0301","municipality":"Valencia","region":"VC","type":"Flat","price":296000,"m2":95,"rooms":3,"baths":2,"year":1978,"condition":"resale","energy":"E","rentAdj":1.04,"features":["Ruzafa","Balcony","Lift"],"note":"Central district that has led Spanish rent growth for two years. No cap applies; Valencia has not declared tensioned zones."},{"ref":"SM-0302","municipality":"Valencia","region":"VC","type":"Flat","price":189000,"m2":71,"rooms":3,"baths":1,"year":1969,"condition":"reform","energy":"G","rentAdj":0.96,"features":["Benimaclet","Student area"],"note":"Student-belt stock. Room-by-room letting lifts gross income but sits outside the residential tenancy regime."},{"ref":"SM-0303","municipality":"Valencia","region":"VC","type":"Flat","price":420000,"m2":118,"rooms":4,"baths":2,"year":2023,"condition":"new","energy":"A","rentAdj":0.9,"features":["Turia","Parking","Communal pool"],"note":"New build with 10% VAT plus 1.5% stamp duty in place of the 10% transfer tax; total tax load is similar, timing is not."},{"ref":"SM-0401","municipality":"Málaga","region":"AN","type":"Flat","price":385000,"m2":92,"rooms":3,"baths":2,"year":2008,"condition":"resale","energy":"C","rentAdj":1.02,"features":["Soho","Terrace","Lift"],"note":"Sits in one of the 43 districts where new tourist registrations are suspended, so short-let income cannot be assumed."},{"ref":"SM-0402","municipality":"Málaga","region":"AN","type":"Flat","price":244000,"m2":78,"rooms":2,"baths":1,"year":1996,"condition":"resale","energy":"D","rentAdj":1,"features":["Teatinos","Near university"],"note":"University district with steady long-let demand and the fastest price growth of any provincial capital in Spain."},{"ref":"SM-0403","municipality":"Marbella","region":"AN","type":"Villa","price":1850000,"m2":320,"rooms":5,"baths":4,"year":2016,"condition":"resale","energy":"B","rentAdj":0.78,"features":["Private pool","Sea view","Gated"],"note":"Non-EU non-resident buyers at this level are the group targeted by the proposed 100% levy, which is not law but is affecting negotiation."},{"ref":"SM-0404","municipality":"Estepona","region":"AN","type":"Flat","price":465000,"m2":105,"rooms":3,"baths":2,"year":2022,"condition":"new","energy":"A","rentAdj":0.88,"features":["Golf resort","Communal pool","Parking"],"note":"Resort new build sold largely to northern European buyers; rental demand is seasonal and voids are longer than the model assumes."},{"ref":"SM-0405","municipality":"Sevilla","region":"AN","type":"Flat","price":268000,"m2":88,"rooms":3,"baths":2,"year":1985,"condition":"resale","energy":"E","rentAdj":1,"features":["Nervión","Lift","Air conditioning"],"note":"Outside the district caps introduced in the Casco Antiguo and Triana in 2025."},{"ref":"SM-0406","municipality":"Granada","region":"AN","type":"Flat","price":198000,"m2":84,"rooms":3,"baths":1,"year":1974,"condition":"reform","energy":"F","rentAdj":1.06,"features":["Realejo","Historic centre"],"note":"Historic-centre stock where tourist-let caps are under study. Underwrite on long-let income only."},{"ref":"SM-0407","municipality":"Córdoba","region":"AN","type":"House","price":275000,"m2":165,"rooms":4,"baths":2,"year":1952,"condition":"reform","energy":"G","rentAdj":0.82,"features":["Patio","Judería"],"note":"Traditional patio house inside the district-capped zone. Refurbishment cost dominates the return calculation."},{"ref":"SM-0501","municipality":"Palma","region":"IB","type":"Flat","price":640000,"m2":118,"rooms":3,"baths":2,"year":2001,"condition":"resale","energy":"D","rentAdj":0.92,"features":["Santa Catalina","Terrace","Lift"],"note":"Tourist letting of flats is prohibited city-wide in Palma. Only long-let income is legally available here."},{"ref":"SM-0502","municipality":"Eivissa / Ibiza","region":"IB","type":"Villa","price":2450000,"m2":285,"rooms":4,"baths":4,"year":2010,"condition":"resale","energy":"C","rentAdj":0.72,"features":["Tourist places included","Pool","Sea view"],"note":"Sold with transferable tourist places. Under the island moratorium the places, not the building, carry much of the value."},{"ref":"SM-0503","municipality":"Palma","region":"IB","type":"Flat","price":349000,"m2":76,"rooms":2,"baths":1,"year":1979,"condition":"resale","energy":"E","rentAdj":1,"features":["Pere Garau","Lift"],"note":"Working-district stock. Balearic affordability is the worst in Spain, which supports long-let demand at this price point."},{"ref":"SM-0601","municipality":"Las Palmas de Gran Canaria","region":"CN","type":"Flat","price":285000,"m2":92,"rooms":3,"baths":2,"year":1988,"condition":"resale","energy":"D","rentAdj":1.05,"features":["Las Canteras","Sea view"],"note":"Long-let supply in the city is thin because stock migrated to tourist use before the 2025 zoning law."},{"ref":"SM-0602","municipality":"Santa Cruz de Tenerife","region":"CN","type":"Flat","price":212000,"m2":86,"rooms":3,"baths":1,"year":1975,"condition":"reform","energy":"F","rentAdj":1.02,"features":["Centre","Lift"],"note":"New build in the Canaries pays 7% IGIC rather than 10% VAT; this resale pays the 6.5% transfer tax."},{"ref":"SM-0701","municipality":"Bilbao","region":"PV","type":"Flat","price":358000,"m2":88,"rooms":3,"baths":2,"year":1962,"condition":"resale","energy":"E","rentAdj":1,"features":["Indautxu","Lift","Exterior"],"note":"Basque foral rules give a 4% reduced transfer rate on a habitual residence up to 120 m2, which this qualifies for."},{"ref":"SM-0702","municipality":"Donostia / San Sebastián","region":"PV","type":"Flat","price":720000,"m2":105,"rooms":3,"baths":2,"year":1955,"condition":"resale","energy":"F","rentAdj":0.9,"features":["Gros","Near beach"],"note":"The most expensive city per square metre in Spain, with the lowest gross yield in the sample."},{"ref":"SM-0703","municipality":"Vitoria-Gasteiz","region":"PV","type":"Flat","price":268000,"m2":96,"rooms":3,"baths":2,"year":1998,"condition":"resale","energy":"C","rentAdj":1,"features":["Zabalgana","Parking","Garden"],"note":"High-income, low-volatility market with almost no foreign participation."},{"ref":"SM-0801","municipality":"Zaragoza","region":"AR","type":"Flat","price":205000,"m2":92,"rooms":3,"baths":1,"year":1980,"condition":"resale","energy":"E","rentAdj":1.04,"features":["Delicias","Lift"],"note":"Logistics and data-centre employment growth has tightened the local rental market faster than prices."},{"ref":"SM-0802","municipality":"Valladolid","region":"CL","type":"Flat","price":172000,"m2":88,"rooms":3,"baths":1,"year":1976,"condition":"resale","energy":"F","rentAdj":1,"features":["Centre","Lift"],"note":"Affordable inland capital. Castile and León offers a near-zero transfer rate for under-36s in small municipalities, not here."},{"ref":"SM-0803","municipality":"Salamanca","region":"CL","type":"Flat","price":218000,"m2":82,"rooms":3,"baths":2,"year":2003,"condition":"resale","energy":"D","rentAdj":1.12,"features":["Near university","Lift","Parking"],"note":"Student demand supports room-by-room letting at a premium to the whole-unit rent used in the model."},{"ref":"SM-0901","municipality":"Murcia","region":"MC","type":"Flat","price":148000,"m2":92,"rooms":3,"baths":2,"year":2006,"condition":"resale","energy":"D","rentAdj":1,"features":["Centre","Lift","Parking"],"note":"One of the cheapest regional capitals; the reduced 3% transfer rate applies to qualifying under-35 buyers."},{"ref":"SM-0902","municipality":"Torrevieja","region":"VC","type":"Flat","price":158000,"m2":78,"rooms":2,"baths":2,"year":2004,"condition":"resale","energy":"E","rentAdj":0.86,"features":["Communal pool","800m to beach"],"note":"Foreign second-home stock. Occupancy is seasonal and the model's vacancy assumption is optimistic here."},{"ref":"SM-0903","municipality":"Benidorm","region":"VC","type":"Flat","price":245000,"m2":82,"rooms":2,"baths":2,"year":2012,"condition":"resale","energy":"C","rentAdj":0.95,"features":["Sea view","Pool","Levante"],"note":"Tourist licensing is routine in Benidorm, which is unusual on the Mediterranean arc and is priced in."},{"ref":"SM-1001","municipality":"A Coruña","region":"GA","type":"Flat","price":258000,"m2":95,"rooms":3,"baths":2,"year":1990,"condition":"resale","energy":"D","rentAdj":1,"features":["Galerías","Sea view","Lift"],"note":"Galicia's strongest urban market, with municipal limits on tourist lets in the old town only."},{"ref":"SM-1002","municipality":"Vigo","region":"GA","type":"Flat","price":212000,"m2":90,"rooms":3,"baths":2,"year":1994,"condition":"resale","energy":"D","rentAdj":1.02,"features":["Centre","Parking"],"note":"Industrial employment base; long-let demand is stable and foreign participation is negligible."},{"ref":"SM-1101","municipality":"Oviedo","region":"AS","type":"Flat","price":168000,"m2":96,"rooms":3,"baths":2,"year":1982,"condition":"resale","energy":"E","rentAdj":1,"features":["Centre","Lift"],"note":"Weak household formation regionally; the yield is real but capital growth has been the slowest in the north."},{"ref":"SM-1102","municipality":"Santander","region":"CB","type":"Flat","price":268000,"m2":92,"rooms":3,"baths":2,"year":1986,"condition":"resale","energy":"E","rentAdj":0.98,"features":["Sardinero","Near beach","Lift"],"note":"Sharp summer seasonality on the north coast; annualised occupancy drives the outcome more than headline rent."},{"ref":"SM-1201","municipality":"Pamplona / Iruña","region":"NC","type":"Flat","price":288000,"m2":94,"rooms":3,"baths":2,"year":1992,"condition":"resale","energy":"D","rentAdj":1,"features":["Iturrama","Lift","Parking"],"note":"Inside the newest live rent cap outside Catalonia, with Navarre's low 6% foral transfer rate on acquisition."},{"ref":"SM-1301","municipality":"Alicante / Alacant","region":"VC","type":"Flat","price":226000,"m2":88,"rooms":3,"baths":2,"year":2001,"condition":"resale","energy":"D","rentAdj":1,"features":["Playa San Juan","Pool","Parking"],"note":"Highest foreign-buyer share of any mainland region; resale liquidity is strong at this price point."},{"ref":"SM-1401","municipality":"Elx / Elche","region":"VC","type":"House","price":189000,"m2":145,"rooms":4,"baths":2,"year":1998,"condition":"resale","energy":"E","rentAdj":0.88,"features":["Garden","Garage"],"note":"Family house stock lets more slowly than flats but carries lower maintenance intensity per square metre."},{"ref":"SM-1501","municipality":"Sitges","region":"CT","type":"Flat","price":585000,"m2":105,"rooms":3,"baths":2,"year":2007,"condition":"resale","energy":"C","rentAdj":0.85,"features":["Sea view","Terrace","Pool"],"note":"Inside a Catalan tensioned municipality and under a tourist-licence moratorium, so both income routes are constrained."},{"ref":"SM-1601","municipality":"Almería","region":"AN","type":"Flat","price":152000,"m2":88,"rooms":3,"baths":1,"year":1983,"condition":"reform","energy":"F","rentAdj":1.04,"features":["Centre","Lift"],"note":"Cheapest Andalusian capital in the sample; refurbishment lifts the letting reduction to 60% for resident landlords."}]},"sources":[{"name":"INE - Índice de Precios de Vivienda (IPV)","url":"https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736152838","used":"Price index 2015-2025, regional price growth paths","cadence":"Quarterly","kind":"official"},{"name":"INE - Estadística de Transmisiones de Derechos de la Propiedad","url":"https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736169438","used":"Transaction counts, national and regional","cadence":"Monthly","kind":"official"},{"name":"INE - Estadística de Hipotecas","url":"https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadística_C&cid=1254736170236","used":"New mortgage counts and average loan size","cadence":"Monthly","kind":"official"},{"name":"INE - Índice de referencia para la actualización de alquileres (IRAV)","url":"https://www.ine.es/","used":"Rent update index replacing CPI from 2025","cadence":"Monthly","kind":"official"},{"name":"Ministerio de Vivienda y Agenda Urbana","url":"https://www.mivau.gob.es/vivienda/estadisticas","used":"Appraised values, completions, state reference rent index","cadence":"Quarterly","kind":"official"},{"name":"Colegio de Registradores - Estadística Registral Inmobiliaria","url":"https://www.registradores.org/","used":"Foreign buyer shares and nationality mix","cadence":"Quarterly","kind":"official"},{"name":"Consejo General del Notariado","url":"https://www.notariado.org/portal/estadisticas","used":"Transaction prices at deed level","cadence":"Monthly","kind":"official"},{"name":"Banco de España - Informe Anual","url":"https://www.bde.es/","used":"Housing shortfall estimates, credit conditions","cadence":"Annual","kind":"official"},{"name":"Sede Electrónica del Catastro","url":"https://www.sedecatastro.gob.es/","used":"Cadastral values and references for IBI and imputed income","cadence":"Continuous","kind":"official"},{"name":"BOE - Boletín Oficial del Estado","url":"https://www.boe.es/","used":"Legal texts for every instrument in the timeline","cadence":"Daily","kind":"official"},{"name":"Agencia Tributaria","url":"https://sede.agenciatributaria.gob.es/","used":"IRNR, wealth tax and capital gains treatment","cadence":"Continuous","kind":"official"},{"name":"Regional gazettes (DOGC, BOJA, BOCM, BOPV and others)","url":"https://www.boe.es/legislacion/enlaces/boletines_autonomicos.php","used":"Tensioned-zone declarations, regional tax scales, tourist licensing","cadence":"Daily","kind":"official"},{"name":"idealista - Informe de precios","url":"https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/","used":"Asking prices and rents per square metre, gross yields","cadence":"Monthly","kind":"private"},{"name":"Fotocasa - Índice inmobiliario","url":"https://research.fotocasa.es/","used":"Cross-check on asking prices and rents","cadence":"Monthly","kind":"private"},{"name":"Eurostat - House price index","url":"https://ec.europa.eu/eurostat/web/housing-price-statistics","used":"European comparison base","cadence":"Quarterly","kind":"official"}]};</script>
+<script>
+/* Shared helpers: formatting and DOM construction. */
+window.App = window.App || {};
+
+App.util = (function () {
+  const LOCALE = "en-GB";
+
+  function num(n, dp = 0) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return n.toLocaleString(LOCALE, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+
+  function eur(n, dp = 0) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return "€" + num(n, dp);
+  }
+
+  /* Compact form for hero and stat-tile values: €1.25M, €545k. */
+  function eurCompact(n) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    const a = Math.abs(n);
+    if (a >= 1e6) return "€" + (n / 1e6).toLocaleString(LOCALE, { maximumFractionDigits: 2 }) + "m";
+    if (a >= 1e4) return "€" + Math.round(n / 1e3).toLocaleString(LOCALE) + "k";
+    return eur(n);
+  }
+
+  function numCompact(n) {
+    const a = Math.abs(n);
+    if (a >= 1e6) return (n / 1e6).toLocaleString(LOCALE, { maximumFractionDigits: 2 }) + "m";
+    if (a >= 1e4) return Math.round(n / 1e3).toLocaleString(LOCALE) + "k";
+    return num(n);
+  }
+
+  function pct(n, dp = 1) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return num(n, dp) + "%";
+  }
+
+  function signedPct(n, dp = 1) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    return (n > 0 ? "+" : "") + num(n, dp) + "%";
+  }
+
+  /* Delta element. upIsGood=false flips the colour, for costs and prices-to-buyers. */
+  function delta(value, opts = {}) {
+    const { upIsGood = true, suffix = "", dp = 1 } = opts;
+    const cls = Math.abs(value) < 0.05 ? "flat" : (value > 0) === upIsGood ? "up" : "down";
+    const arrow = Math.abs(value) < 0.05 ? "→" : value > 0 ? "↑" : "↓";
+    return el("span", { class: "delta delta--" + cls }, arrow + " " + signedPct(Math.abs(value) < 0.05 ? 0 : value, dp) + suffix);
+  }
+
+  /* el("div", {class:"x"}, child, child) — children may be nodes, strings, arrays, null. */
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "onClick") node.addEventListener("click", v);
+        else if (k === "onInput") node.addEventListener("input", v);
+        else if (k === "onChange") node.addEventListener("change", v);
+        else if (k === "html") node.innerHTML = v;
+        else if (k === "dataset") Object.assign(node.dataset, v);
+        else node.setAttribute(k, v === true ? "" : String(v));
+      }
+    }
+    append(node, children);
+    return node;
+  }
+
+  function svg(tag, attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      node.setAttribute(k, String(v));
+    }
+    return node;
+  }
+
+  function append(node, children) {
+    for (const c of children.flat(4)) {
+      if (c === null || c === undefined || c === false) continue;
+      node.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function slug(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  }
+
+  /* Nice round axis ticks covering [0, max] or [min, max]. */
+  function ticks(min, max, count = 5) {
+    if (min === max) { min = 0; max = max || 1; }
+    const span = max - min;
+    const raw = span / count;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    const step = (norm >= 7.5 ? 10 : norm >= 3.5 ? 5 : norm >= 1.5 ? 2 : 1) * mag;
+    const start = Math.floor(min / step) * step;
+    const out = [];
+    /* Always run past max: a top tick below the maximum lets bars and dots
+       render outside the plot. */
+    for (let v = start; ; v += step) {
+      out.push(Number(v.toFixed(10)));
+      if (v >= max - step * 1e-9) break;
+      if (out.length > 40) break;
+    }
+    return out;
+  }
+
+  return { num, eur, eurCompact, numCompact, pct, signedPct, delta, el, svg, append, clear, cssVar, slug, ticks, LOCALE };
+})();
+
+/* SVG chart primitives.
+   Charts are measured before they are drawn, so every chart is laid out at 1:1 in
+   CSS pixels and text is the same size in a narrow card as in a wide one.
+   Specs: 2px lines, <=22px bars with a 4px rounded data-end square at the baseline,
+   2px surface gaps between touching fills, 2px surface rings on markers, hairline
+   solid gridlines, selective direct labels, a legend for two or more series, and a
+   table twin behind a toggle on every chart. */
+window.App = window.App || {};
+
+App.charts = (function () {
+  const { el, svg, num, clear, cssVar } = App.util;
+
+  /* Charts built into a detached tree cannot measure themselves. They queue their
+     draw function; App.render flushes the queue once the tree is in the document. */
+  const queue = [];
+
+  function mount(host, draw) {
+    queue.push({ host, draw });
+  }
+
+  function flush() {
+    while (queue.length) {
+      const { host, draw } = queue.shift();
+      const w = Math.max(260, Math.round(host.clientWidth || host.parentNode.clientWidth || 600));
+      clear(host);
+      host.appendChild(draw(w));
+      host.dataset.width = w;
+    }
+  }
+
+  function shell(opts) {
+    const { legend = [], tableNode, caption } = opts;
+    const host = el("div", { class: "chart-host" });
+    const plot = el("div", { class: "chart-plot", dataset: { show: "1" } }, host);
+    const tableWrap = el("div", { class: "chart-table", dataset: { show: "0" } }, tableNode || null);
+    const toggle = el("button", {
+      class: "toggle", type: "button", "aria-pressed": "false", title: "Show the values as a table"
+    }, "Table");
+    toggle.addEventListener("click", () => {
+      const on = toggle.getAttribute("aria-pressed") === "true";
+      toggle.setAttribute("aria-pressed", String(!on));
+      plot.dataset.show = on ? "1" : "0";
+      tableWrap.dataset.show = on ? "0" : "1";
+    });
+
+    const bar = el("div", { class: "chart__bar" },
+      legend.length > 1
+        ? el("div", { class: "chart__legend" }, legend.map(s =>
+            el("span", null,
+              el("i", { class: "chart__key" + (s.shape === "dot" ? " chart__key--dot" : ""), style: "background:" + s.color }),
+              s.name)))
+        : null,
+      el("div", { class: "chart__tools" }, tableNode ? toggle : null));
+
+    const root = el("div", { class: "chart" }, bar, plot, tableWrap,
+      caption ? el("p", { class: "chart__caption" }, caption) : null);
+    return { root, plot, host };
+  }
+
+  function table(headers, rows) {
+    return el("div", { class: "tablewrap" },
+      el("table", { class: "data" },
+        el("thead", null, el("tr", null, headers.map(h => el("th", { scope: "col" }, h)))),
+        el("tbody", null, rows.map(r => el("tr", null, r.map((c, i) =>
+          el(i === 0 ? "th" : "td", i === 0 ? { scope: "row" } : null, c)))))));
+  }
+
+  function tip(plot) {
+    const node = el("div", { class: "tooltip", role: "status" });
+    plot.appendChild(node);
+    return {
+      show(x, y, html) {
+        node.innerHTML = html;
+        node.dataset.show = "1";
+        const w = plot.clientWidth;
+        let left = x + 14;
+        if (left + node.offsetWidth > w - 4) left = x - node.offsetWidth - 14;
+        node.style.left = Math.max(2, left) + "px";
+        node.style.top = Math.max(2, y - node.offsetHeight - 10) + "px";
+      },
+      hide() { node.dataset.show = "0"; }
+    };
+  }
+
+  /* Drops leading ticks that leave a wide empty margin below the data. */
+  function trimTicks(list, min) {
+    const out = list.slice();
+    while (out.length > 3 && out[1] <= min) out.shift();
+    return out;
+  }
+
+  function gridAndAxis(g, { x0, x1, y1, tickVals, scaleY, fmtY }) {
+    const line = cssVar("--line"), muted = cssVar("--muted");
+    for (const t of tickVals) {
+      const y = scaleY(t);
+      g.appendChild(svg("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: line, "stroke-width": 1 }));
+      const lbl = svg("text", { x: x0 - 8, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 10.5, "font-family": "var(--font-mono)" });
+      lbl.textContent = fmtY(t);
+      g.appendChild(lbl);
+    }
+    g.appendChild(svg("line", { x1: x0, x2: x1, y1, y2: y1, stroke: cssVar("--line-strong"), "stroke-width": 1 }));
+  }
+
+  function axisText(g, x, y, text, opts = {}) {
+    const t = svg("text", {
+      x, y, fill: opts.fill || cssVar("--muted"), "font-size": opts.size || 10.5,
+      "font-family": opts.mono === false ? "var(--font-body)" : "var(--font-mono)",
+      "text-anchor": opts.anchor || "middle", "font-weight": opts.weight || 400,
+      transform: opts.transform || null, "letter-spacing": opts.tracking || null
+    });
+    t.textContent = text;
+    g.appendChild(t);
+    return t;
+  }
+
+  /* ---------------------------------------------------- line: crosshair chart */
+  function line(opts) {
+    const {
+      labels, series, height = 250, fmtValue = v => num(v, 0), fmtAxis = v => num(v, 0),
+      yZero = false, caption, endLabels = true
+    } = opts;
+
+    const { root, plot, host } = shell({
+      legend: series.map(s => ({ name: s.name, color: s.color })),
+      tableNode: table([opts.xLabel || "Period", ...series.map(s => s.name)],
+        labels.map((l, i) => [String(l), ...series.map(s => fmtValue(s.values[i]))])),
+      caption
+    });
+
+    mount(host, function draw(W) {
+      const padL = 48, padR = endLabels && series.length <= 4 ? 58 : 14, padT = 14, padB = 26;
+      const x0 = padL, x1 = W - padR, y0 = padT, y1 = height - padB;
+      const all = series.flatMap(s => s.values).filter(v => typeof v === "number");
+      let lo = Math.min(...all), hi = Math.max(...all);
+      const pad = (hi - lo) * 0.12 || 1;
+      lo = yZero ? 0 : lo - pad;
+      hi = hi + pad;
+      let tickVals = App.util.ticks(lo, hi, 4);
+      if (yZero) tickVals = tickVals.filter(t => t >= 0);
+      else tickVals = trimTicks(tickVals, Math.min(...all));
+      lo = Math.min(lo, tickVals[0]); hi = Math.max(hi, tickVals[tickVals.length - 1]);
+
+      const sx = i => x0 + (labels.length === 1 ? 0 : (i * (x1 - x0)) / (labels.length - 1));
+      const sy = v => y1 - ((v - lo) / (hi - lo)) * (y1 - y0);
+
+      const node = svg("svg", { viewBox: `0 0 ${W} ${height}`, width: W, height, role: "img", "aria-label": opts.ariaLabel || "Line chart" });
+      const g = svg("g", {});
+      node.appendChild(g);
+      gridAndAxis(g, { x0, x1, y1, tickVals, scaleY: sy, fmtY: fmtAxis });
+
+      const step = Math.ceil(labels.length / Math.max(3, Math.floor((x1 - x0) / 70)));
+      labels.forEach((l, i) => {
+        if (i % step !== 0 && i !== labels.length - 1) return;
+        axisText(g, sx(i), height - 8, String(l));
+      });
+
+      series.forEach(s => {
+        if (s.area) {
+          const d = s.values.map((v, i) => `${i ? "L" : "M"}${sx(i)},${sy(v)}`).join("") +
+            `L${sx(s.values.length - 1)},${y1}L${sx(0)},${y1}Z`;
+          g.appendChild(svg("path", { d, fill: s.color, "fill-opacity": 0.10, stroke: "none" }));
+        }
+        g.appendChild(svg("path", {
+          d: s.values.map((v, i) => `${i ? "L" : "M"}${sx(i)},${sy(v)}`).join(""),
+          fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"
+        }));
+      });
+
+      const surface = cssVar("--surface");
+      series.forEach(s => {
+        const i = s.values.length - 1;
+        g.appendChild(svg("circle", { cx: sx(i), cy: sy(s.values[i]), r: 4.5, fill: s.color, stroke: surface, "stroke-width": 2 }));
+      });
+
+      /* Direct end labels only where they will not collide — never stacked. */
+      if (endLabels && series.length <= 4) {
+        const ys = series.map(s => sy(s.values[s.values.length - 1])).sort((a, b) => a - b);
+        if (!ys.some((y, i) => i > 0 && Math.abs(y - ys[i - 1]) < 14)) {
+          series.forEach(s => {
+            const i = s.values.length - 1;
+            axisText(g, sx(i) + 9, sy(s.values[i]) + 4, fmtValue(s.values[i]),
+              { anchor: "start", fill: cssVar("--ink-2"), size: 11.5, weight: 600, mono: false });
+          });
+        }
+      }
+
+      const cross = svg("line", { x1: 0, x2: 0, y1: y0, y2: y1, stroke: cssVar("--line-strong"), "stroke-width": 1, opacity: 0 });
+      g.appendChild(cross);
+      const dots = series.map(s => {
+        const c = svg("circle", { r: 4.5, fill: s.color, stroke: surface, "stroke-width": 2, opacity: 0 });
+        g.appendChild(c);
+        return c;
+      });
+      g.appendChild(svg("rect", { x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0), fill: "transparent" }));
+
+      const tt = tip(plot);
+      node.addEventListener("mousemove", evt => {
+        const r = node.getBoundingClientRect();
+        const ux = evt.clientX - r.left;
+        let idx = Math.round(((ux - x0) / (x1 - x0)) * (labels.length - 1));
+        idx = Math.max(0, Math.min(labels.length - 1, idx));
+        cross.setAttribute("x1", sx(idx)); cross.setAttribute("x2", sx(idx)); cross.setAttribute("opacity", 1);
+        series.forEach((s, k) => {
+          dots[k].setAttribute("cx", sx(idx));
+          dots[k].setAttribute("cy", sy(s.values[idx]));
+          dots[k].setAttribute("opacity", 1);
+        });
+        tt.show(sx(idx), sy(series[0].values[idx]),
+          `<div class="tooltip__title">${labels[idx]}</div>` + series.map(s =>
+            `<div class="tooltip__row"><span><i class="chart__key" style="display:inline-block;background:${s.color}"></i> ${s.name}</span><b>${fmtValue(s.values[idx])}</b></div>`).join(""));
+      });
+      node.addEventListener("mouseleave", () => {
+        tt.hide(); cross.setAttribute("opacity", 0); dots.forEach(d => d.setAttribute("opacity", 0));
+      });
+      return node;
+    });
+
+    return root;
+  }
+
+  /* ------------------------------------------------------------ column chart */
+  function column(opts) {
+    const {
+      labels, values, color, height = 240, fmtValue = v => num(v, 0),
+      fmtAxis = v => App.util.numCompact(v), caption, name = "Value", labelLast = true
+    } = opts;
+
+    const { root, plot, host } = shell({
+      legend: [],
+      tableNode: table([opts.xLabel || "Period", name], labels.map((l, i) => [String(l), fmtValue(values[i])])),
+      caption
+    });
+
+    mount(host, function draw(W) {
+      const padL = 48, padR = 12, padT = 28, padB = 26;
+      const x0 = padL, x1 = W - padR, y0 = padT, y1 = height - padB;
+      const tickVals = App.util.ticks(0, Math.max(...values), 4);
+      const top = tickVals[tickVals.length - 1];
+      const sy = v => y1 - (v / top) * (y1 - y0);
+
+      const node = svg("svg", { viewBox: `0 0 ${W} ${height}`, width: W, height, role: "img", "aria-label": opts.ariaLabel || "Column chart" });
+      const g = svg("g", {});
+      node.appendChild(g);
+      gridAndAxis(g, { x0, x1, y1, tickVals, scaleY: sy, fmtY: fmtAxis });
+
+      const band = (x1 - x0) / values.length;
+      const w = Math.min(22, Math.max(3, band - 2));
+      const every = Math.ceil(values.length / Math.max(3, Math.floor((x1 - x0) / 70)));
+
+      values.forEach((v, i) => {
+        const cx = x0 + band * i + band / 2;
+        const x = cx - w / 2, y = sy(v), h = Math.max(1, y1 - y);
+        const r = Math.min(4, w / 2, h);
+        g.appendChild(svg("path", {
+          d: `M${x},${y1}L${x},${y + r}Q${x},${y} ${x + r},${y}L${x + w - r},${y}Q${x + w},${y} ${x + w},${y + r}L${x + w},${y1}Z`,
+          fill: color
+        }));
+        if (i % every === 0 || i === values.length - 1) axisText(g, cx, height - 8, String(labels[i]));
+      });
+
+      if (labelLast) {
+        const i = values.length - 1;
+        axisText(g, x0 + band * i + band / 2, sy(values[i]) - 8, fmtValue(values[i]),
+          { fill: cssVar("--ink-2"), size: 11.5, weight: 600, mono: false });
+      }
+
+      const tt = tip(plot);
+      values.forEach((v, i) => {
+        const cx = x0 + band * i + band / 2;
+        const hit = svg("rect", { x: cx - band / 2, y: y0, width: band, height: Math.max(1, y1 - y0), fill: "transparent" });
+        hit.addEventListener("mousemove", () => tt.show(cx, sy(v),
+          `<div class="tooltip__title">${labels[i]}</div><div class="tooltip__row"><span>${name}</span><b>${fmtValue(v)}</b></div>`));
+        hit.addEventListener("mouseleave", () => tt.hide());
+        g.appendChild(hit);
+      });
+      return node;
+    });
+
+    return root;
+  }
+
+  /* --------------------------------------------------- horizontal rank bars */
+  function bars(opts) {
+    const {
+      rows, color, highlight, fmtValue = v => num(v, 0), rowH = 28, caption,
+      onSelect, name = "Value", labelWidth = 150
+    } = opts;
+
+    const { root, plot, host } = shell({
+      legend: [],
+      tableNode: table([opts.xLabel || "Item", name], rows.map(r => [r.label, fmtValue(r.value)])),
+      caption
+    });
+
+    mount(host, function draw(W) {
+      const padT = 4, padB = 4;
+      const height = padT + padB + rows.length * rowH;
+      const valueRoom = 78;
+      const x0 = Math.min(labelWidth, Math.round(W * 0.42));
+      const x1 = Math.max(x0 + 40, W - valueRoom);
+      const hi = Math.max(...rows.map(r => r.value));
+
+      const node = svg("svg", { viewBox: `0 0 ${W} ${height}`, width: W, height, role: "img", "aria-label": opts.ariaLabel || "Ranking bar chart" });
+      const g = svg("g", {});
+      node.appendChild(g);
+      const tt = tip(plot);
+      const emph = cssVar("--seq-550");
+
+      rows.forEach((r, i) => {
+        const isSel = highlight && r.id === highlight;
+        const y = padT + i * rowH;
+        const barH = Math.min(14, rowH - 10);
+        const by = y + (rowH - barH) / 2;
+        const w = Math.max(2, (r.value / hi) * (x1 - x0));
+        const rad = Math.min(4, barH / 2, w);
+        g.appendChild(svg("path", {
+          d: `M${x0},${by}L${x0 + w - rad},${by}Q${x0 + w},${by} ${x0 + w},${by + rad}L${x0 + w},${by + barH - rad}Q${x0 + w},${by + barH} ${x0 + w - rad},${by + barH}L${x0},${by + barH}Z`,
+          fill: isSel ? emph : color
+        }));
+        axisText(g, x0 - 10, y + rowH / 2 + 4, r.label,
+          { anchor: "end", fill: isSel ? cssVar("--ink") : cssVar("--ink-2"), size: 12.5, weight: isSel ? 700 : 400, mono: false });
+        axisText(g, x0 + w + 8, y + rowH / 2 + 4, fmtValue(r.value),
+          { anchor: "start", fill: cssVar("--ink-2"), size: 12, weight: 600, mono: false });
+
+        const hit = svg("rect", { x: 0, y, width: W, height: rowH, fill: "transparent", style: onSelect ? "cursor:pointer" : "" });
+        hit.addEventListener("mousemove", () => tt.show(x0 + w, y + rowH / 2,
+          `<div class="tooltip__title">${r.label}</div><div class="tooltip__row"><span>${name}</span><b>${fmtValue(r.value)}</b></div>` +
+          (r.note ? `<div class="tooltip__row"><span>${r.note}</span></div>` : "")));
+        hit.addEventListener("mouseleave", () => tt.hide());
+        if (onSelect) hit.addEventListener("click", () => onSelect(r));
+        g.appendChild(hit);
+      });
+      return node;
+    });
+
+    return root;
+  }
+
+  /* ------------------------------------------ single stacked part-to-whole bar */
+  function stack(opts) {
+    const { parts, colors, fmtValue = v => num(v, 1) + "%", caption } = opts;
+    const { root, plot, host } = shell({
+      legend: parts.map((p, i) => ({ name: p.label, color: colors[i] })),
+      tableNode: table(["Segment", "Share"], parts.map(p => [p.label, fmtValue(p.value)])),
+      caption
+    });
+
+    mount(host, function draw(W) {
+      const total = parts.reduce((a, p) => a + p.value, 0);
+      const gap = 2, barH = 28, y = 6, height = barH + 14;
+      const node = svg("svg", { viewBox: `0 0 ${W} ${height}`, width: W, height, role: "img", "aria-label": opts.ariaLabel || "Composition bar" });
+      const g = svg("g", {});
+      node.appendChild(g);
+      const tt = tip(plot);
+
+      let x = 0;
+      parts.forEach((p, i) => {
+        const w = (p.value / total) * (W - gap * (parts.length - 1));
+        g.appendChild(svg("rect", { x, y, width: w, height: barH, fill: colors[i] }));
+        const text = fmtValue(p.value);
+        /* Inside only when it fits with padding; otherwise the legend carries it. */
+        if (w > text.length * 7.5 + 18) {
+          axisText(g, x + 9, y + barH / 2 + 4.5, text, { anchor: "start", fill: "#ffffff", size: 12.5, weight: 600, mono: false });
+        }
+        const cx = x + w / 2;
+        const hit = svg("rect", { x, y: 0, width: w, height, fill: "transparent" });
+        hit.addEventListener("mousemove", () => tt.show(cx, y + barH,
+          `<div class="tooltip__title">${p.label}</div><div class="tooltip__row"><span>Share</span><b>${fmtValue(p.value)}</b></div>`));
+        hit.addEventListener("mouseleave", () => tt.hide());
+        g.appendChild(hit);
+        x += w + gap;
+      });
+      return node;
+    });
+
+    return root;
+  }
+
+  /* ------------------------------------------------------------- scatter plot */
+  function scatter(opts) {
+    const {
+      points, color, highlight, height = 300, xLabel, yLabel,
+      fmtX = v => num(v), fmtY = v => num(v, 1), caption, onSelect
+    } = opts;
+
+    const { root, plot, host } = shell({
+      legend: [],
+      tableNode: table([opts.itemLabel || "Item", xLabel, yLabel], points.map(p => [p.label, fmtX(p.x), fmtY(p.y)])),
+      caption
+    });
+
+    mount(host, function draw(W) {
+      const padL = 52, padR = 34, padT = 16, padB = 42;
+      const x0 = padL, x1 = W - padR, y0 = padT, y1 = height - padB;
+      const xs = points.map(p => p.x), ys = points.map(p => p.y);
+      const xMin = Math.min(...xs), yMin = Math.min(...ys);
+      const xTicks = trimTicks(App.util.ticks(xMin * 0.9, Math.max(...xs) * 1.05, 5), xMin);
+      const yTicks = trimTicks(App.util.ticks(yMin * 0.92, Math.max(...ys) * 1.05, 4), yMin);
+      const xLo = xTicks[0], xHi = xTicks[xTicks.length - 1];
+      const yLo = yTicks[0], yHi = yTicks[yTicks.length - 1];
+      const sx = v => x0 + ((v - xLo) / (xHi - xLo)) * (x1 - x0);
+      const sy = v => y1 - ((v - yLo) / (yHi - yLo)) * (y1 - y0);
+
+      const node = svg("svg", { viewBox: `0 0 ${W} ${height}`, width: W, height, role: "img", "aria-label": opts.ariaLabel || "Scatter plot" });
+      const g = svg("g", {});
+      node.appendChild(g);
+      gridAndAxis(g, { x0, x1, y1, tickVals: yTicks, scaleY: sy, fmtY });
+
+      const every = xTicks.length > Math.floor((x1 - x0) / 70) ? 2 : 1;
+      xTicks.forEach((t, i) => { if (i % every === 0) axisText(g, sx(t), height - 24, fmtX(t)); });
+      axisText(g, (x0 + x1) / 2, height - 6, xLabel.toUpperCase(), { tracking: "0.08em" });
+      axisText(g, 13, (y0 + y1) / 2, yLabel.toUpperCase(), { tracking: "0.08em", transform: `rotate(-90 13 ${(y0 + y1) / 2})` });
+
+      const tt = tip(plot);
+      const surface = cssVar("--surface"), emph = cssVar("--seq-700");
+
+      points.forEach(p => {
+        const isSel = highlight && p.id === highlight;
+        const cx = sx(p.x), cy = sy(p.y);
+        g.appendChild(svg("circle", { cx, cy, r: isSel ? 6.5 : 5, fill: isSel ? emph : color, stroke: surface, "stroke-width": 2 }));
+        if (isSel || p.always) {
+          const right = cx > x0 + (x1 - x0) * 0.72;
+          axisText(g, cx + (right ? -10 : 10), cy + 4, p.label,
+            { anchor: right ? "end" : "start", fill: cssVar("--ink-2"), size: 11.5, weight: 600, mono: false });
+        }
+        const hit = svg("circle", { cx, cy, r: 13, fill: "transparent", style: onSelect ? "cursor:pointer" : "" });
+        hit.addEventListener("mousemove", () => tt.show(cx, cy,
+          `<div class="tooltip__title">${p.label}</div>` +
+          `<div class="tooltip__row"><span>${xLabel}</span><b>${fmtX(p.x)}</b></div>` +
+          `<div class="tooltip__row"><span>${yLabel}</span><b>${fmtY(p.y)}</b></div>`));
+        hit.addEventListener("mouseleave", () => tt.hide());
+        if (onSelect) hit.addEventListener("click", () => onSelect(p));
+        g.appendChild(hit);
+      });
+      return node;
+    });
+
+    return root;
+  }
+
+  /* ------------------------------------------------ sparkline for stat tiles */
+  function spark(values, opts = {}) {
+    const w = 110, h = 26, pad = 3;
+    const lo = Math.min(...values), hi = Math.max(...values);
+    const sx = i => pad + (i * (w - pad * 2)) / (values.length - 1);
+    const sy = v => h - pad - ((v - lo) / (hi - lo || 1)) * (h - pad * 2);
+    const node = svg("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, "aria-hidden": "true", style: "display:block" });
+    node.appendChild(svg("path", {
+      d: values.map((v, i) => `${i ? "L" : "M"}${sx(i)},${sy(v)}`).join(""),
+      fill: "none", stroke: opts.color || cssVar("--line-strong"), "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"
+    }));
+    node.appendChild(svg("circle", {
+      cx: sx(values.length - 1), cy: sy(values[values.length - 1]), r: 3,
+      fill: opts.accent || cssVar("--s1"), stroke: cssVar("--surface"), "stroke-width": 2
+    }));
+    return node;
+  }
+
+  return { line, column, bars, stack, scatter, spark, table, shell, flush, mount };
+})();
+
+/* Derived metrics: price paths, yields, acquisition costs and the rent-cap test.
+   Every assumption used here is surfaced in the UI next to the number it produces. */
+window.App = window.App || {};
+
+App.calc = (function () {
+  /* Regional price path, anchored on the national index shape and the region's own
+     2015-2025 cumulative growth. Documented as a modelled path, not a reported series. */
+  function priceSeries(region, national) {
+    const idx = national.series.price_index;
+    const base = idx[0], end = idx[idx.length - 1];
+    const g = 1 + region.growth15 / 100;
+    const k = Math.log(g) / Math.log(end / base);
+    return idx.map(v => Math.round((region.price * Math.pow(v / end, k)) / 10) * 10);
+  }
+
+  /* Rents have grown more slowly than prices over the decade in most regions;
+     the path uses the national rent index shape scaled to the region's own level. */
+  function rentSeries(region, national) {
+    const idx = national.series.rent_index;
+    const end = idx[idx.length - 1];
+    const g = 1 + (region.growth15 * 0.75) / 100;
+    const k = Math.log(g) / Math.log(end / idx[0]);
+    return idx.map(v => Math.round(region.rent * Math.pow(v / end, k) * 10) / 10);
+  }
+
+  function grossYield(price, monthlyRent) {
+    return (monthlyRent * 12 * 100) / price;
+  }
+
+  function regionGrossYield(region) {
+    return grossYield(region.price, region.rent);
+  }
+
+  function bandFee(schedule, price) {
+    for (const b of schedule) if (price <= b.upTo) return b.fee;
+    return schedule[schedule.length - 1].fee;
+  }
+
+  /* Acquisition cost stack. Uses the region's standard rate: reduced rates for
+     under-35s, large families and disabled buyers are flagged, not applied. */
+  function acquisition(price, region, opts = {}) {
+    const cm = App.data.regulation.costModel;
+    const isNew = !!opts.isNew;
+    const items = [];
+
+    if (isNew) {
+      const vatRate = region.id === "CN" ? cm.vatNewCanaries : cm.vatNew;
+      items.push({ label: region.id === "CN" ? "IGIC (new build)" : "VAT (new build)", rate: vatRate, amount: (price * vatRate) / 100, kind: "tax" });
+      items.push({ label: "Stamp duty (AJD)", rate: region.ajd, amount: (price * region.ajd) / 100, kind: "tax" });
+    } else {
+      items.push({ label: "Transfer tax (ITP)", rate: region.itp, amount: (price * region.itp) / 100, kind: "tax" });
+    }
+
+    items.push({ label: "Notary", amount: bandFee(cm.notary, price), kind: "fee" });
+    items.push({ label: "Land registry", amount: bandFee(cm.registry, price), kind: "fee" });
+    items.push({ label: "Gestoría", amount: cm.gestoria, kind: "fee" });
+    items.push({ label: "Legal advice", rate: cm.legalPct, amount: (price * cm.legalPct) / 100, kind: "fee" });
+    if (opts.mortgage) items.push({ label: "Survey and mortgage set-up", amount: cm.surveyMortgage, kind: "fee" });
+
+    const tax = items.filter(i => i.kind === "tax").reduce((a, i) => a + i.amount, 0);
+    const fees = items.filter(i => i.kind === "fee").reduce((a, i) => a + i.amount, 0);
+    const total = tax + fees;
+    return { items, tax, fees, total, pct: (total * 100) / price, allIn: price + total };
+  }
+
+  /* Operating model for a let property. profile: resident | eu | noneu. */
+  function operating(price, monthlyRent, profile, opts = {}) {
+    const om = App.data.regulation.operatingModel;
+    const grossAnnual = monthlyRent * 12;
+    const vacancy = (grossAnnual * om.vacancyPct) / 100;
+    const effective = grossAnnual - vacancy;
+
+    const cadastral = price * 0.55;
+    const costs = [
+      { label: "IBI (municipal property tax)", amount: (cadastral * om.ibiPct) / 100 },
+      { label: "Community fees", amount: (grossAnnual * om.communityPctOfRent) / 100 },
+      { label: "Insurance", amount: om.insurance },
+      { label: "Maintenance and repairs", amount: (grossAnnual * om.maintenancePctOfRent) / 100 },
+      { label: "Letting management", amount: (grossAnnual * om.managementPctOfRent) / 100 }
+    ];
+    const costTotal = costs.reduce((a, c) => a + c.amount, 0);
+    const netBeforeTax = effective - costTotal;
+
+    let tax, taxNote;
+    if (profile === "noneu") {
+      tax = (effective * 24) / 100;
+      taxNote = "24% IRNR on gross rent. Non-EU landlords may not deduct any expenses.";
+    } else if (profile === "eu") {
+      tax = Math.max(0, netBeforeTax) * 0.19;
+      taxNote = "19% IRNR on net rent after deductible expenses (EU/EEA residents).";
+    } else {
+      tax = Math.max(0, netBeforeTax) * 0.5 * 0.30;
+      taxNote = "IRPF at an assumed 30% marginal rate on half the net income, applying the 50% reduction for permanent residential letting.";
+    }
+
+    const netAfterTax = netBeforeTax - tax;
+    const base = opts.allIn || price;
+    return {
+      grossAnnual, vacancy, effective, costs, costTotal, netBeforeTax, tax, taxNote, netAfterTax,
+      grossYield: (grossAnnual * 100) / price,
+      netYield: (netAfterTax * 100) / base,
+      base
+    };
+  }
+
+  /* Which rent rule applies at this address, and what it means for the buyer. */
+  function rentRule(region, municipality) {
+    const status = region.tensioned.status;
+    const muniTensioned = municipality ? !!municipality.tensioned : null;
+    if (status === "applied" && muniTensioned !== false) {
+      return {
+        level: "critical",
+        label: "Rent cap applies",
+        detail: "The municipality sits inside a declared tensioned area. A new contract on a home let in the past five years is capped at the outgoing rent updated by the reference index. Where the landlord is a large holder, or the home has not been let for five years, the state reference index sets the ceiling."
+      };
+    }
+    if (status === "applied") {
+      return {
+        level: "warning",
+        label: "Region applies caps; this municipality is not declared",
+        detail: "The region operates the tensioned-zone regime but this municipality is outside the current declaration. Declarations are renewed on a three-year cycle and the list has been extended before, so treat the position as reviewable rather than settled."
+      };
+    }
+    if (status === "study") {
+      return {
+        level: "warning",
+        label: "Declaration under study",
+        detail: "The region has examined declaring tensioned zones without enacting them. Rents are free today; a declaration during the hold period would cap re-letting."
+      };
+    }
+    return {
+      level: "good",
+      label: "No rent cap",
+      detail: "The region has not declared tensioned zones, so new contracts are freely negotiated. Annual updates of a running contract still follow the IRAV index rather than CPI."
+    };
+  }
+
+  /* Simple affordability: years of median regional household income per 90 m2 home. */
+  function affordability(region) {
+    return region.ptiYears;
+  }
+
+  function medianIncome(region) {
+    return Math.round((region.price * 90) / region.ptiYears);
+  }
+
+  return { priceSeries, rentSeries, grossYield, regionGrossYield, acquisition, operating, rentRule, affordability, medianIncome, bandFee };
+})();
+
+/* Shared UI pieces plus the Panorama, Regions and Region-detail views. */
+window.App = window.App || {};
+
+App.ui = (function () {
+  const { el } = App.util;
+
+  function card(opts, ...children) {
+    const { title, sub, eyebrow, tools, className = "", col = "col-6" } = opts;
+    const head = (title || eyebrow || tools)
+      ? el("div", { class: "card__head" },
+          el("div", null,
+            eyebrow ? el("div", { class: "eyebrow" }, eyebrow) : null,
+            title ? el("h3", { class: "card__title" }, title) : null,
+            sub ? el("p", { class: "card__sub", style: "margin:4px 0 0" }, sub) : null),
+          tools ? el("div", { class: "card__tools" }, tools) : null)
+      : null;
+    return el("section", { class: `card ${col} ${className}` }, head, ...children);
+  }
+
+  function stat(label, value, opts = {}) {
+    return el("section", { class: `card stat ${opts.col || "col-3"}` },
+      el("div", { class: "stat__label" }, label),
+      el("div", { class: "stat__value" }, value, opts.unit ? el("small", null, " " + opts.unit) : null),
+      el("div", { class: "stat__foot" },
+        opts.delta !== undefined ? App.util.delta(opts.delta, { upIsGood: opts.upIsGood !== false }) : null,
+        opts.foot ? el("span", null, opts.foot) : null,
+        opts.spark ? el("span", { style: "margin-left:auto" }, opts.spark) : null));
+  }
+
+  const TENSIONED = {
+    applied: { cls: "applied", text: "Rent cap in force" },
+    study: { cls: "study", text: "Under study" },
+    none: { cls: "none", text: "No rent cap" }
+  };
+
+  function tensionedPill(status) {
+    const t = TENSIONED[status] || TENSIONED.none;
+    return el("span", { class: "pill pill--" + t.cls }, el("i", { class: "pill__dot" }), t.text);
+  }
+
+  function pill(text, kind = "plain") {
+    return el("span", { class: "pill pill--" + kind }, kind === "plain" ? null : el("i", { class: "pill__dot" }), text);
+  }
+
+  function flag(level, title, body) {
+    return el("div", { class: "flag flag--" + level },
+      el("div", { class: "flag__stripe" }),
+      el("div", { class: "flag__body" }, el("b", null, title), body));
+  }
+
+  function kv(pairs) {
+    const dl = el("dl", { class: "kv" });
+    for (const [k, v] of pairs) {
+      if (v === null || v === undefined) continue;
+      dl.appendChild(el("dt", null, k));
+      dl.appendChild(el("dd", null, v));
+    }
+    return dl;
+  }
+
+  function sectionHead(title, body) {
+    return el("div", { class: "section-head col-12" }, el("h2", null, title), body ? el("p", null, body) : null);
+  }
+
+  function crumbs(items) {
+    const nodes = [];
+    items.forEach((it, i) => {
+      if (i) nodes.push(el("span", null, "/"));
+      nodes.push(it.go ? el("button", { type: "button", onClick: it.go }, it.label) : el("span", null, it.label));
+    });
+    return el("nav", { class: "crumbs", "aria-label": "Breadcrumb" }, nodes);
+  }
+
+  function tensionedLabel(status) { return (TENSIONED[status] || TENSIONED.none).text; }
+
+  return { card, stat, tensionedPill, tensionedLabel, pill, flag, kv, sectionHead, crumbs };
+})();
+
+App.views = App.views || {};
+
+/* ---------------------------------------------------------------- Panorama */
+App.views.panorama = function (state) {
+  const { el, eur, num, pct, signedPct, numCompact, cssVar } = App.util;
+  const ui = App.ui, ch = App.charts, d = App.data;
+  const n = d.national, h = n.headline, s = n.series;
+  const grid = el("div", { class: "grid" });
+  const S1 = cssVar("--s1"), S2 = cssVar("--s2"), S3 = cssVar("--s3");
+
+  grid.appendChild(el("section", { class: "hero col-12" },
+    el("div", null,
+      el("div", { class: "eyebrow" }, "National asking price, December 2025"),
+      el("div", { class: "hero__figure" }, num(h.price_eur_m2), el("span", { class: "hero__unit" }, "€/m²")),
+      el("div", { style: "margin-top:8px" }, App.util.delta(h.price_yoy_pct), " ", el("span", { class: "stat__foot", style: "display:inline" }, "year on year"))),
+    el("p", { class: "hero__ctx" },
+      "Spain closed 2025 with ", el("strong", null, numCompact(h.transactions) + " transactions"),
+      ", the highest count since 2007, and prices up double digits for a second year. ",
+      "Completions of ", el("strong", null, numCompact(h.completions)), " homes met household formation of ",
+      el("strong", null, numCompact(h.household_formation)), ". Supply, not credit, is now the binding constraint.")));
+
+  grid.appendChild(ui.stat("Transactions", numCompact(h.transactions), {
+    delta: h.transactions_yoy_pct, foot: "2025", spark: ch.spark(s.transactions)
+  }));
+  grid.appendChild(ui.stat("Average asking rent", num(h.rent_eur_m2_month, 1), {
+    unit: "€/m²/mo", delta: h.rent_yoy_pct, upIsGood: false, foot: "for tenants", spark: ch.spark(s.rent_index)
+  }));
+  grid.appendChild(ui.stat("Gross rental yield", pct(h.gross_yield_pct), {
+    foot: "asking rent over asking price"
+  }));
+  grid.appendChild(ui.stat("12-month Euribor", pct(h.euribor_12m_pct, 2), {
+    foot: "2025 average, down from 3.16%", spark: ch.spark(s.euribor_12m)
+  }));
+
+  grid.appendChild(ui.card({
+    col: "col-7", eyebrow: "Affordability", title: "Prices, rents and incomes since 2015",
+    sub: "Indexed to 2015 = 100 so all three sit on one scale."
+  }, ch.line({
+    labels: s.years, xLabel: "Year",
+    series: [
+      { name: "House prices", color: S1, values: s.price_index, area: true },
+      { name: "Rents", color: S2, values: s.rent_index },
+      { name: "Household income", color: S3, values: s.income_index }
+    ],
+    fmtValue: v => num(v, 1), fmtAxis: v => num(v, 0),
+    ariaLabel: "Prices, rents and household income indexed to 2015",
+    caption: "Prices have gained 76 points since 2015 against 33 for incomes. The gap is the affordability story of this cycle."
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-5", eyebrow: "Supply", title: "Homes completed against households formed",
+    sub: "Both series in homes per year."
+  }, ch.line({
+    labels: s.years, xLabel: "Year",
+    series: [
+      { name: "Completions", color: S1, values: s.completions, area: true },
+      { name: "Household formation", color: S2, values: s.household_formation }
+    ],
+    fmtValue: v => numCompact(v), fmtAxis: v => numCompact(v), yZero: true, endLabels: false,
+    ariaLabel: "Completions against household formation",
+    caption: "The shortfall has compounded every year since 2021. Banco de España puts the cumulative gap at 450,000 to 700,000 homes."
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-7", eyebrow: "Volume", title: "Home sales per year",
+    sub: "Registered transfers of residential property."
+  }, ch.column({
+    labels: s.years, values: s.transactions, color: S1, xLabel: "Year", name: "Transactions",
+    fmtValue: v => num(v), ariaLabel: "Home sales per year",
+    caption: "2025 volume sits 12% above the 2007 peak year of the last cycle, on a housing stock that is barely larger."
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-5", eyebrow: "Demand", title: "Who is buying",
+    sub: "Share of 2025 transactions by buyer residence."
+  },
+    ch.stack({
+      parts: n.buyer_mix, colors: [S1, S2, S3], fmtValue: v => pct(v),
+      ariaLabel: "Buyer mix by residence",
+      caption: "Foreign buyers took 15.1% of transactions nationally, and more than 30% in the Balearics and Canaries."
+    }),
+    el("hr", { class: "rule" }),
+    ch.bars({
+      rows: n.foreign_nationalities.filter(x => x.label !== "Other").map(x => ({ label: x.label, value: x.value })),
+      color: S1, name: "Share of foreign purchases", fmtValue: v => pct(v), rowH: 22, labelWidth: 150,
+      xLabel: "Nationality", ariaLabel: "Foreign buyers by nationality",
+      caption: "British buyers remain the largest single group despite the post-Brexit tax change."
+    })));
+
+  const rankRows = [...d.regions].sort((a, b) => b.price - a.price)
+    .map(r => ({ id: r.id, label: r.short, value: r.price, note: App.ui.tensionedLabel(r.tensioned.status) }));
+  grid.appendChild(ui.card({
+    col: "col-6", eyebrow: "Regions", title: "Asking price by region",
+    sub: "Click a bar to open the region."
+  }, ch.bars({
+    rows: rankRows, color: S1, highlight: state.regionId, name: "Asking price",
+    fmtValue: v => eur(v) + "/m²", xLabel: "Region", labelWidth: 168,
+    onSelect: r => App.go(`#/regions/${r.id}`), ariaLabel: "Asking price by region",
+    caption: "The Balearics sit 4.5 times above Extremadura, on the same national mortgage market."
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-6", eyebrow: "Trade-off", title: "Price against gross yield",
+    sub: "Each point is one region. Click to open it."
+  }, ch.scatter({
+    points: d.regions.map(r => ({
+      id: r.id, label: r.short, x: r.price, y: App.calc.regionGrossYield(r), always: ["MD", "IB", "EX"].includes(r.id)
+    })),
+    color: S1, highlight: state.regionId, xLabel: "Asking price €/m²", yLabel: "Gross yield %",
+    fmtX: v => eur(v), fmtY: v => pct(v), itemLabel: "Region",
+    onSelect: p => App.go(`#/regions/${p.id}`), ariaLabel: "Regional price against gross yield",
+    caption: "Yield falls as price rises, with the islands and the Basque Country giving up two points against the cheap interior."
+  })));
+
+  grid.appendChild(ui.sectionHead("What is driving this market", "Four forces explain most of what the numbers above are doing."));
+  for (const item of n.structural) {
+    grid.appendChild(ui.card({ col: "col-3", title: item.title }, el("p", { class: "prose", style: "font-size:13.5px" }, item.body)));
+  }
+
+  return grid;
+};
+
+/* ----------------------------------------------------------------- Regions */
+App.views.regions = function (state) {
+  const { el, eur, num, pct, numCompact, cssVar } = App.util;
+  const ui = App.ui, ch = App.charts, d = App.data;
+  const grid = el("div", { class: "grid" });
+  const S1 = cssVar("--s1");
+
+  grid.appendChild(el("div", { class: "section-head col-12", style: "margin-top:24px" },
+    el("h2", null, "The 19 regional markets"),
+    el("p", null, "Spain has one mortgage market and nineteen tax and housing-regulation regimes. Sort on any column, then open a region for its price path, rules and stock.")));
+
+  const cols = [
+    { key: "short", label: "Region", type: "text" },
+    { key: "price", label: "€/m²", fmt: v => eur(v) },
+    { key: "yoy", label: "YoY", fmt: v => App.util.signedPct(v) },
+    { key: "rent", label: "Rent €/m²", fmt: v => num(v, 1) },
+    { key: "yield", label: "Gross yield", fmt: v => pct(v) },
+    { key: "tx", label: "Sales 2025", fmt: v => num(v) },
+    { key: "foreign", label: "Foreign %", fmt: v => pct(v) },
+    { key: "itp", label: "ITP", fmt: v => pct(v, 0) },
+    { key: "pti", label: "Price/income", fmt: v => num(v, 1) + " yr" },
+    { key: "tensioned", label: "Rent cap", type: "text" }
+  ];
+
+  const rows = d.regions.map(r => ({
+    id: r.id, short: r.short, name: r.name, price: r.price, yoy: r.yoy, rent: r.rent,
+    yield: App.calc.regionGrossYield(r), tx: r.tx, foreign: r.foreign, itp: r.itp,
+    pti: r.ptiYears, tensioned: r.tensioned.status
+  }));
+
+  let sortKey = state.sortKey || "price";
+  let sortDir = state.sortDir || -1;
+  const tbody = el("tbody");
+
+  function paint() {
+    App.util.clear(tbody);
+    const sorted = [...rows].sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir;
+    });
+    const maxPrice = Math.max(...rows.map(r => r.price));
+    for (const r of sorted) {
+      const tr = el("tr", { class: "is-clickable", tabindex: "0", role: "link" },
+        el("th", { scope: "row" },
+          el("div", { class: "name" }, r.short),
+          el("div", { class: "sub" }, r.name)),
+        el("td", null, el("div", { class: "minibar" },
+          el("span", null, eur(r.price)),
+          el("span", { class: "minibar__track" }, el("span", { class: "minibar__fill", style: `width:${(r.price / maxPrice) * 100}%` })))),
+        el("td", null, App.util.delta(r.yoy, { upIsGood: false })),
+        el("td", null, num(r.rent, 1)),
+        el("td", null, pct(r.yield)),
+        el("td", null, num(r.tx)),
+        el("td", null, pct(r.foreign)),
+        el("td", null, pct(r.itp, 0)),
+        el("td", null, num(r.pti, 1)),
+        el("td", null, ui.tensionedPill(r.tensioned)));
+      const open = () => App.go(`#/regions/${r.id}`);
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+      tbody.appendChild(tr);
+    }
+  }
+
+  const thead = el("thead", null, el("tr", null, cols.map(c => {
+    const th = el("th", { scope: "col" }, c.label, el("span", { class: "arrow" }, sortKey === c.key ? (sortDir === 1 ? "▲" : "▼") : ""));
+    th.addEventListener("click", () => {
+      if (sortKey === c.key) sortDir = -sortDir;
+      else { sortKey = c.key; sortDir = c.type === "text" ? 1 : -1; }
+      state.sortKey = sortKey; state.sortDir = sortDir;
+      thead.querySelectorAll("th").forEach((n, i) => {
+        n.removeAttribute("aria-sort");
+        n.querySelector(".arrow").textContent = cols[i].key === sortKey ? (sortDir === 1 ? "▲" : "▼") : "";
+      });
+      th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+      paint();
+    });
+    if (sortKey === c.key) th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+    return th;
+  })));
+
+  paint();
+  grid.appendChild(ui.card({ col: "col-12", className: "card--flush" },
+    el("div", { class: "tablewrap" }, el("table", { class: "data" }, thead, tbody))));
+
+  grid.appendChild(ui.card({
+    col: "col-12", eyebrow: "Regulatory split", title: "Where rent caps actually apply",
+    sub: "The 2023 housing law devolved the decision. Three regions have used it."
+  }, el("div", { class: "grid", style: "gap:16px" },
+    ["applied", "study", "none"].map(status => {
+      const list = d.regions.filter(r => r.tensioned.status === status);
+      const heads = { applied: "Applying caps", study: "Under study", none: "Declined or inactive" };
+      return el("div", { class: "col-4", style: "display:flex;flex-direction:column;gap:8px" },
+        el("div", { class: "eyebrow" }, heads[status] + " · " + list.length),
+        el("div", { style: "display:flex;gap:6px;flex-wrap:wrap" },
+          list.map(r => el("button", {
+            class: "pill pill--" + (status === "applied" ? "applied" : status === "study" ? "study" : "none"),
+            type: "button", style: "cursor:pointer", onClick: () => App.go(`#/regions/${r.id}`)
+          }, el("i", { class: "pill__dot" }), r.short))));
+    }))));
+
+  return grid;
+};
+
+/* ----------------------------------------------------------- Region detail */
+App.views.regionDetail = function (state) {
+  const { el, eur, num, pct, numCompact, cssVar } = App.util;
+  const ui = App.ui, ch = App.charts, d = App.data, calc = App.calc;
+  const r = d.regions.find(x => x.id === (state.routeRegion || state.regionId));
+  if (!r) return el("div", { class: "empty" }, "Region not found.");
+
+  const grid = el("div", { class: "grid" });
+  const S1 = cssVar("--s1"), S2 = cssVar("--s2");
+  const munis = d.municipalities.filter(m => m.region === r.id).sort((a, b) => b.price - a.price);
+  const listings = d.listings.items.filter(l => l.region === r.id);
+  const rule = calc.rentRule(r, null);
+  const yieldPct = calc.regionGrossYield(r);
+
+  grid.appendChild(el("div", { class: "col-12" },
+    ui.crumbs([
+      { label: "Regions", go: () => App.go("#/regions") },
+      { label: r.short }
+    ]),
+    el("div", { class: "detail-head" },
+      el("div", null,
+        el("div", { class: "eyebrow" }, "Autonomous community"),
+        el("h2", null, r.name)),
+      ui.tensionedPill(r.tensioned.status),
+      ui.pill("ITP " + pct(r.itp, 0)),
+      ui.pill(numCompact(r.population) + " residents"))));
+
+  grid.appendChild(ui.stat("Asking price", eur(r.price), { unit: "€/m²", delta: r.yoy, upIsGood: false, foot: "vs 2024" }));
+  grid.appendChild(ui.stat("Asking rent", num(r.rent, 1), { unit: "€/m²/mo", foot: "long-let, whole unit" }));
+  grid.appendChild(ui.stat("Gross yield", pct(yieldPct), { foot: "before costs and tax" }));
+  grid.appendChild(ui.stat("Affordability", num(r.ptiYears, 1), { unit: "years", foot: "price to household income" }));
+
+  const priceIdx = calc.priceSeries(r, d.national);
+  const rentIdx = calc.rentSeries(r, d.national);
+  const base = priceIdx[0], rbase = rentIdx[0];
+  grid.appendChild(ui.card({
+    col: "col-7", eyebrow: "Ten-year path", title: "Prices and rents in " + r.short,
+    sub: "Indexed to 2015 = 100. Sale and rent levels use different units, so both are indexed onto one scale."
+  }, ch.line({
+    labels: d.national.series.years, xLabel: "Year",
+    series: [
+      { name: "Asking price", color: S1, values: priceIdx.map(v => Math.round((v / base) * 1000) / 10), area: true },
+      { name: "Asking rent", color: S2, values: rentIdx.map(v => Math.round((v / rbase) * 1000) / 10) }
+    ],
+    fmtValue: v => num(v, 1), ariaLabel: "Regional price and rent index",
+    caption: `Modelled path: the national index shape anchored on ${r.short}'s own ${num(r.growth15)}% cumulative price growth since 2015. Use it for shape, not for a point-in-time valuation.`
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-5", eyebrow: "Regulatory position", title: "What applies here"
+  },
+    el("div", { class: "flaglist" },
+      ui.flag(rule.level === "critical" ? "critical" : rule.level === "warning" ? "warning" : "good", rule.label, r.tensioned.note),
+      ui.flag("warning", "Transfer tax " + pct(r.itp, 0) + " on resale", r.itpNote),
+      ui.flag("warning", "Tourist letting", r.tourist),
+      ui.flag("good", "New build", `10% VAT${r.id === "CN" ? " — 7% IGIC in the Canaries" : ""} plus ${pct(r.ajd, 2)} stamp duty, in place of transfer tax.`))));
+
+  if (munis.length) {
+    grid.appendChild(ui.card({
+      col: "col-6", eyebrow: "Municipalities", title: "Asking price by municipality",
+      sub: "Sample of the region's larger and most-traded markets."
+    }, ch.bars({
+      rows: munis.map(m => ({ id: m.name, label: m.name, value: m.price })),
+      color: S1, name: "Asking price", fmtValue: v => eur(v) + "/m²", xLabel: "Municipality", labelWidth: 190,
+      ariaLabel: "Asking price by municipality",
+      caption: munis.some(m => m.tensioned)
+        ? "Municipalities marked as declared sit inside the tensioned-zone regime; the rest of the region does not."
+        : "No municipality in this region sits inside a declared tensioned zone."
+    })));
+
+    grid.appendChild(ui.card({
+      col: "col-6", eyebrow: "Municipal detail", title: "Rules and rents by municipality"
+    }, el("div", { class: "tablewrap" },
+      el("table", { class: "data" },
+        el("thead", null, el("tr", null, ["Municipality", "€/m²", "YoY", "Rent", "Yield", "Cap"].map(h => el("th", { scope: "col" }, h)))),
+        el("tbody", null, munis.map(m => el("tr", null,
+          el("th", { scope: "row" }, el("div", { class: "name" }, m.name), el("div", { class: "sub" }, m.province)),
+          el("td", null, eur(m.price)),
+          el("td", null, App.util.delta(m.yoy, { upIsGood: false })),
+          el("td", null, num(m.rent, 1)),
+          el("td", null, pct(calc.grossYield(m.price, m.rent))),
+          el("td", null, m.tensioned ? ui.pill("Declared", "applied") : ui.pill("Free", "none")))))))));
+  }
+
+  const acq = calc.acquisition(state.refPrice, r, { isNew: state.segment === "new", mortgage: true });
+  grid.appendChild(ui.card({
+    col: "col-6", eyebrow: "Acquisition cost", title: `Buying a ${eur(state.refPrice)} ${state.segment === "new" ? "new build" : "resale home"} here`,
+    sub: "Standard rates. Reduced rates for under-35s, large families and disabled buyers are noted above, not applied."
+  },
+    ui.kv([
+      ...acq.items.map(i => [i.label + (i.rate ? ` (${pct(i.rate, 2)})` : ""), eur(Math.round(i.amount))]),
+      ["Total costs", el("b", null, eur(Math.round(acq.total)) + " · " + pct(acq.pct))],
+      ["Cash needed at completion", el("b", null, eur(Math.round(acq.allIn)))]
+    ]),
+    el("p", { class: "callout" }, "Change the reference price and the new-build switch in the filter row above. The same purchase in Madrid costs ",
+      el("b", null, pct(calc.acquisition(state.refPrice, d.regions.find(x => x.id === "MD"), { isNew: state.segment === "new", mortgage: true }).pct)),
+      " and in Catalonia ",
+      el("b", null, pct(calc.acquisition(state.refPrice, d.regions.find(x => x.id === "CT"), { isNew: state.segment === "new", mortgage: true }).pct)), ".")));
+
+  grid.appendChild(ui.card({ col: "col-6", eyebrow: "Market drivers", title: "What moves this market" },
+    el("ul", { class: "bullets" }, r.drivers.map(x => el("li", null, x)))));
+
+  if (listings.length) {
+    grid.appendChild(ui.sectionHead("Sample stock in " + r.short,
+      `${listings.length} illustrative listings. Open one for its income model, acquisition cost and regulatory flags.`));
+    for (const l of listings.slice(0, 6)) grid.appendChild(App.views.listingCard(l, state, "col-4"));
+  }
+
+  return grid;
+};
+
+/* Regulation, listings, listing detail and sources views. */
+window.App = window.App || {};
+App.views = App.views || {};
+
+/* -------------------------------------------------------------- Regulation */
+App.views.regulation = function (state) {
+  const { el, eur, num, pct, cssVar } = App.util;
+  const ui = App.ui, ch = App.charts, d = App.data, calc = App.calc;
+  const reg = d.regulation;
+  const grid = el("div", { class: "grid" });
+  const S1 = cssVar("--s1");
+
+  grid.appendChild(el("div", { class: "section-head col-12", style: "margin-top:24px" },
+    el("h2", null, "The rules that price a Spanish home"),
+    el("p", null, "One national framework, nineteen regional implementations and a municipal layer on top. This is what changed, what applies where, and what to verify before an offer.")));
+
+  const inForce = reg.timeline.filter(t => t.status === "in-force").length;
+  grid.appendChild(ui.stat("Instruments in force", num(inForce), { foot: "since 2019", col: "col-3" }));
+  grid.appendChild(ui.stat("Regions applying rent caps", num(d.regions.filter(r => r.tensioned.status === "applied").length) + " of 19", { foot: "Catalonia, Basque Country, Navarre", col: "col-3" }));
+  grid.appendChild(ui.stat("Transfer tax spread", "4–13%", { foot: "same home, different region", col: "col-3" }));
+  grid.appendChild(ui.stat("Golden visa", "Closed", { foot: "property route ended 3 Apr 2025", col: "col-3" }));
+
+  /* Cost of the same purchase across all 19 regions. */
+  const costRows = d.regions.map(r => {
+    const a = calc.acquisition(state.refPrice, r, { isNew: state.segment === "new", mortgage: true });
+    return { id: r.id, label: r.short, value: Math.round(a.total), note: pct(a.pct) + " of price" };
+  }).sort((a, b) => b.value - a.value);
+
+  grid.appendChild(ui.card({
+    col: "col-7", eyebrow: "Transaction taxes",
+    title: `Cost of buying a ${eur(state.refPrice)} ${state.segment === "new" ? "new build" : "resale home"}, by region`,
+    sub: "Tax plus notary, registry, gestoría and legal fees. Standard rates only."
+  }, ch.bars({
+    rows: costRows, color: S1, highlight: state.regionId, name: "Acquisition cost",
+    fmtValue: v => eur(v), xLabel: "Region", labelWidth: 168,
+    onSelect: r => App.go(`#/regions/${r.id}`), ariaLabel: "Acquisition cost by region",
+    caption: "Adjust the reference price and the new-build switch in the filter row. On a resale, the gap between the cheapest and the dearest region is worth more than a year of rent."
+  })));
+
+  grid.appendChild(ui.card({
+    col: "col-5", eyebrow: "Where caps apply", title: "Tensioned-zone status",
+    sub: "Declarations are made by the region and last three years."
+  }, el("div", { class: "flaglist" },
+    ["applied", "study", "none"].map(status => {
+      const list = d.regions.filter(r => r.tensioned.status === status);
+      const level = status === "applied" ? "critical" : status === "study" ? "warning" : "good";
+      const head = status === "applied" ? "Caps in force" : status === "study" ? "Under study" : "No declaration";
+      return ui.flag(level, `${head} — ${list.length} region${list.length === 1 ? "" : "s"}`, list.map(r => r.short).join(", "));
+    }))));
+
+  grid.appendChild(ui.card({
+    col: "col-12", eyebrow: "Timeline", title: "What changed, and what it does to a deal"
+  }, el("div", { class: "timeline" }, reg.timeline.map(t => el("div", { class: "tl-item" },
+    el("div", { class: "tl-date" }, t.date),
+    el("div", { class: "tl-body" },
+      el("div", { class: "tl-title" },
+        el("h4", null, t.title),
+        t.status === "proposed" ? ui.pill("Proposed — not law", "proposed") : ui.pill("In force", "force")),
+      el("div", { class: "tl-ref" }, t.ref),
+      el("p", { class: "prose", style: "font-size:13.5px" }, t.summary),
+      el("div", { class: "tl-impact" }, t.impact)))))));
+
+  grid.appendChild(ui.sectionHead("Six things to check on any Spanish purchase",
+    "Each block is a rule area, what it says today, and the specific verification it implies."));
+
+  for (const p of reg.pillars) {
+    grid.appendChild(ui.card({ col: "col-6", eyebrow: p.id === "tensioned" ? "Rent regulation" : "Rule area", title: p.title },
+      el("p", { class: "prose" }, p.lede),
+      el("ul", { class: "bullets" }, p.points.map(x => el("li", null, x))),
+      el("div", { class: "callout" }, el("b", null, "Verify: "), p.check),
+      el("div", { class: "eyebrow" }, p.live)));
+  }
+
+  grid.appendChild(ui.card({ col: "col-12", eyebrow: "Reference", title: "Terms you will meet in the paperwork" },
+    el("div", { class: "tablewrap" }, el("table", { class: "data" },
+      el("thead", null, el("tr", null, [el("th", { scope: "col" }, "Term"), el("th", { scope: "col", style: "text-align:left" }, "Meaning")])),
+      el("tbody", null, reg.glossary.map(g => el("tr", null,
+        el("th", { scope: "row" }, el("span", { class: "name" }, g.term)),
+        el("td", { style: "text-align:left;white-space:normal" }, g.def))))))));
+
+  return grid;
+};
+
+/* ------------------------------------------------------------ Listing card */
+App.views.listingCard = function (l, state, col) {
+  const { el, eur, num, pct } = App.util;
+  const d = App.data, calc = App.calc;
+  const muni = d.municipalities.find(m => m.name === l.municipality);
+  const region = d.regions.find(r => r.id === l.region);
+  const rent = Math.round(muni.rent * l.m2 * l.rentAdj);
+  const y = calc.grossYield(l.price, rent);
+  const rule = calc.rentRule(region, muni);
+
+  return el("button", {
+    class: "listing-card " + (col || "col-4"), type: "button",
+    onClick: () => App.go(`#/listings/${l.ref}`)
+  },
+    el("div", null,
+      el("div", { class: "listing-card__title" }, `${l.type}, ${l.municipality}`),
+      el("div", { class: "listing-card__meta" }, `${l.m2} m² · ${l.rooms} bed · ${l.baths} bath · built ${l.year} · ${eur(Math.round(l.price / l.m2))}/m²`)),
+    el("div", null,
+      el("div", { class: "listing-card__price" }, App.util.eurCompact(l.price)),
+      el("div", { class: "listing-card__yield" }, pct(y) + " gross")),
+    el("div", { class: "tags" },
+      App.ui.pill(l.condition === "new" ? "New build" : l.condition === "reform" ? "Needs work" : "Resale"),
+      App.ui.pill("EPC " + l.energy),
+      rule.level === "critical" ? App.ui.pill("Rent capped", "applied") : null,
+      muni.tensioned ? null : null));
+};
+
+/* ---------------------------------------------------------------- Listings */
+App.views.listings = function (state) {
+  const { el, eur, num, pct } = App.util;
+  const ui = App.ui, d = App.data, calc = App.calc;
+  const grid = el("div", { class: "grid" });
+
+  let items = d.listings.items;
+  if (state.regionId) items = items.filter(l => l.region === state.regionId);
+  if (state.segment === "new") items = items.filter(l => l.condition === "new");
+
+  const withMetrics = items.map(l => {
+    const muni = d.municipalities.find(m => m.name === l.municipality);
+    const rent = Math.round(muni.rent * l.m2 * l.rentAdj);
+    return { l, rent, y: calc.grossYield(l.price, rent), ppm: l.price / l.m2 };
+  });
+
+  const sorters = {
+    yield: (a, b) => b.y - a.y,
+    price: (a, b) => a.l.price - b.l.price,
+    priceDesc: (a, b) => b.l.price - a.l.price,
+    ppm: (a, b) => a.ppm - b.ppm
+  };
+  withMetrics.sort(sorters[state.sort] || sorters.yield);
+
+  const scope = state.regionId ? d.regions.find(r => r.id === state.regionId).short : "Spain";
+  grid.appendChild(el("div", { class: "section-head col-12", style: "margin-top:24px" },
+    el("h2", null, "Stock, priced against the rules"),
+    el("p", null,
+      `${withMetrics.length} listing${withMetrics.length === 1 ? "" : "s"} in ${scope}`,
+      state.segment === "new" ? ", new build only" : "",
+      ". Every listing carries its own income model, acquisition cost and regulatory flags, computed from the region and municipality it sits in.")));
+
+  grid.appendChild(el("div", { class: "callout col-12" },
+    el("b", null, "Illustrative inventory. "), d.listings.disclaimer));
+
+  if (!withMetrics.length) {
+    grid.appendChild(el("div", { class: "empty col-12" }, "No sample stock matches this filter. Clear the region or the new-build switch."));
+    return grid;
+  }
+
+  for (const { l } of withMetrics) grid.appendChild(App.views.listingCard(l, state, "col-4"));
+  return grid;
+};
+
+/* ---------------------------------------------------------- Listing detail */
+App.views.listingDetail = function (state) {
+  const { el, eur, num, pct, cssVar } = App.util;
+  const ui = App.ui, ch = App.charts, d = App.data, calc = App.calc;
+  const l = d.listings.items.find(x => x.ref === state.listingRef);
+  if (!l) return el("div", { class: "empty" }, "Listing not found.");
+
+  const muni = d.municipalities.find(m => m.name === l.municipality);
+  const region = d.regions.find(r => r.id === l.region);
+  const grid = el("div", { class: "grid" });
+  const S1 = cssVar("--s1");
+
+  const monthlyRent = Math.round(muni.rent * l.m2 * l.rentAdj);
+  const acq = calc.acquisition(l.price, region, { isNew: l.condition === "new", mortgage: true });
+  const op = calc.operating(l.price, monthlyRent, state.profile, { allIn: acq.allIn });
+  const rule = calc.rentRule(region, muni);
+  const ppm = Math.round(l.price / l.m2);
+  const profileName = { resident: "Spanish tax resident", eu: "EU/EEA non-resident", noneu: "Non-EU non-resident" }[state.profile];
+
+  grid.appendChild(el("div", { class: "col-12" },
+    ui.crumbs([
+      { label: "Listings", go: () => App.go("#/listings") },
+      { label: region.short, go: () => App.go(`#/regions/${region.id}`) },
+      { label: l.ref }
+    ]),
+    el("div", { class: "detail-head" },
+      el("div", null,
+        el("div", { class: "eyebrow" }, l.ref + " · illustrative sample"),
+        el("h2", null, `${l.type} in ${l.municipality}`),
+        el("p", { class: "prose", style: "margin-top:6px" }, l.note)),
+      ui.pill(l.condition === "new" ? "New build" : l.condition === "reform" ? "Needs work" : "Resale"),
+      rule.level === "critical" ? ui.tensionedPill("applied") : ui.tensionedPill(region.tensioned.status))));
+
+  grid.appendChild(ui.stat("Asking price", App.util.eurCompact(l.price), { foot: `${l.m2} m² · ${eur(ppm)}/m²` }));
+  grid.appendChild(ui.stat("Estimated rent", eur(monthlyRent), { unit: "/mo", foot: `${num(muni.rent, 1)} €/m² local asking rent` }));
+  grid.appendChild(ui.stat("Gross yield", pct(op.grossYield), { foot: "rent over asking price" }));
+  grid.appendChild(ui.stat("Net yield", pct(op.netYield), { foot: `after costs and tax, on cash invested` }));
+
+  grid.appendChild(ui.card({
+    col: "col-6", eyebrow: "Income model", title: "From asking rent to money kept",
+    sub: `Modelled for a ${profileName}. Change the buyer profile in the filter row.`
+  },
+    ui.kv([
+      ["Gross annual rent", eur(Math.round(op.grossAnnual))],
+      [`Vacancy allowance (${pct(d.regulation.operatingModel.vacancyPct, 0)})`, "−" + eur(Math.round(op.vacancy))],
+      ...op.costs.map(c => [c.label, "−" + eur(Math.round(c.amount))]),
+      ["Net before tax", el("b", null, eur(Math.round(op.netBeforeTax)))],
+      ["Income tax", "−" + eur(Math.round(op.tax))],
+      ["Net after tax", el("b", null, eur(Math.round(op.netAfterTax)))],
+      ["Cash invested", eur(Math.round(op.base))],
+      ["Net yield on cash invested", el("b", null, pct(op.netYield))]
+    ]),
+    el("div", { class: "callout" }, el("b", null, "Tax basis: "), op.taxNote)));
+
+  grid.appendChild(ui.card({
+    col: "col-6", eyebrow: "Acquisition", title: "Cash needed to complete",
+    sub: `${region.short} rates, ${l.condition === "new" ? "new build" : "resale"}.`
+  },
+    ui.kv([
+      ["Asking price", eur(l.price)],
+      ...acq.items.map(i => [i.label + (i.rate ? ` (${pct(i.rate, 2)})` : ""), eur(Math.round(i.amount))]),
+      ["Costs as a share of price", el("b", null, pct(acq.pct))],
+      ["Total cash at completion", el("b", null, eur(Math.round(acq.allIn)))]
+    ]),
+    el("div", { class: "callout" }, el("b", null, "Note: "), region.itpNote)));
+
+  grid.appendChild(ui.card({
+    col: "col-7", eyebrow: "Regulatory flags", title: "What constrains this address"
+  }, el("div", { class: "flaglist" },
+    ui.flag(rule.level === "critical" ? "critical" : rule.level === "warning" ? "warning" : "good", rule.label, rule.detail),
+    ui.flag("warning", "Tourist letting in " + l.municipality, muni.tourist),
+    ui.flag("warning", "Owners' community veto", "Since April 2025 a three-fifths majority of the community can prohibit tourist letting in the building and charge up to 20% higher fees to units that do let. Check the statutes and recent minutes before pricing short-let income."),
+    state.profile === "noneu"
+      ? ui.flag("critical", "Non-EU non-resident position", "Rental income is taxed at 24% of gross with no deductible expenses, and an empty home is taxed on imputed income. The property-based golden visa closed in April 2025, and a 100% purchase levy on this buyer group has been proposed but not enacted.")
+      : state.profile === "eu"
+        ? ui.flag("good", "EU/EEA non-resident position", "Rental income is taxed at 19% on net income after deductible expenses. On any onward sale the buyer must withhold 3% of the price against your capital-gains liability.")
+        : ui.flag("good", "Resident landlord position", "A permanent residential letting attracts the 50% reduction on net income, rising to 60% after recent refurbishment, 70% for a young tenant, and 90% where the rent is cut by more than 5% in a tensioned zone."),
+    ui.flag(l.condition === "new" ? "good" : "warning", l.condition === "new" ? "New build energy standard" : "Energy rating " + l.energy,
+      l.condition === "new"
+        ? "New stock is delivered at A or B, which lowers running costs and widens the tenant pool. The trade-off is VAT plus stamp duty in place of transfer tax."
+        : `An ${l.energy} rating is normal for this vintage. Refurbishment lifts the landlord income reduction to 60% for residents and improves lettability, at a cost the yield model above does not carry.`))));
+
+  const comps = [
+    { label: `This ${l.type.toLowerCase()}`, value: ppm },
+    { label: l.municipality + " average", value: muni.price },
+    { label: region.short + " average", value: region.price },
+    { label: "Spain average", value: d.national.headline.price_eur_m2 }
+  ];
+  grid.appendChild(ui.card({
+    col: "col-5", eyebrow: "Comparables", title: "Price per square metre in context"
+  }, ch.bars({
+    rows: comps, color: S1, name: "€/m²", fmtValue: v => eur(v), xLabel: "Benchmark", labelWidth: 190, rowH: 30,
+    ariaLabel: "Price per square metre against municipal, regional and national averages",
+    caption: ppm > muni.price
+      ? `Asking ${pct(((ppm / muni.price) - 1) * 100, 0)} above the municipal average, which the condition, floor and outlook have to justify.`
+      : `Asking ${pct((1 - ppm / muni.price) * 100, 0)} below the municipal average — check condition, floor level and any occupancy before treating that as value.`
+  })));
+
+  grid.appendChild(ui.card({ col: "col-12", eyebrow: "Property", title: "Facts and features" },
+    ui.kv([
+      ["Reference", l.ref],
+      ["Type", l.type],
+      ["Built", String(l.year)],
+      ["Floor area", num(l.m2) + " m²"],
+      ["Bedrooms", num(l.rooms)],
+      ["Bathrooms", num(l.baths)],
+      ["Condition", l.condition === "new" ? "New build" : l.condition === "reform" ? "Requires refurbishment" : "Resale, habitable"],
+      ["Energy rating", l.energy],
+      ["Features", l.features.join(" · ")],
+      ["Municipality", `${l.municipality}, ${muni.province}`]
+    ])));
+
+  return grid;
+};
+
+/* ----------------------------------------------------------------- Sources */
+App.views.sources = function () {
+  const { el } = App.util;
+  const ui = App.ui, d = App.data;
+  const grid = el("div", { class: "grid" });
+
+  grid.appendChild(el("div", { class: "section-head col-12", style: "margin-top:24px" },
+    el("h2", null, "Method and sources"),
+    el("p", null, "What the numbers are, how the derived ones are built, and where to get the live versions.")));
+
+  grid.appendChild(ui.card({ col: "col-7", eyebrow: "Read this first", title: "What this dataset is" },
+    el("p", { class: "prose" },
+      "This is a ", el("strong", null, "curated reference dataset with a stated vintage of " + d.national.meta.snapshot),
+      ", not a live feed. Levels are indicative approximations compiled from the public sources below and rounded for legibility, so they will not tie out to any single publisher's latest print. ",
+      "Refresh them against the primary sources before they inform a decision."),
+    el("ul", { class: "bullets" },
+      el("li", null, "Regional and municipal price and rent levels are asking-price measures. Deed prices from the notaries and the registrars run below asking, typically by a mid single-digit percentage."),
+      el("li", null, "Ten-year regional price and rent paths are ", el("strong", null, "modelled"), ": the national index shape anchored on each region's own cumulative growth. Read them for shape, never as a reported series."),
+      el("li", null, "Gross yield is asking rent over asking price. It is a market ratio, not an achieved return."),
+      el("li", null, "Acquisition costs apply each region's standard rate. Reduced rates for under-35s, large families and disabled buyers are surfaced as notes and never applied automatically."),
+      el("li", null, "Listings are representative composites built to exercise the analysis. No address, agency or vendor is real."),
+      el("li", null, "Regulatory summaries are plain-language descriptions of published instruments, not legal advice. Verify against the BOE and the relevant regional gazette."))));
+
+  grid.appendChild(ui.card({ col: "col-5", eyebrow: "Model assumptions", title: "Every constant the app uses" },
+    ui.kv([
+      ["Vacancy allowance", App.data.regulation.operatingModel.vacancyPct + "% of gross rent"],
+      ["IBI", App.data.regulation.operatingModel.ibiPct + "% of an assumed cadastral value at 55% of price"],
+      ["Community fees", App.data.regulation.operatingModel.communityPctOfRent + "% of gross rent"],
+      ["Maintenance", App.data.regulation.operatingModel.maintenancePctOfRent + "% of gross rent"],
+      ["Letting management", App.data.regulation.operatingModel.managementPctOfRent + "% of gross rent"],
+      ["Insurance", "€" + App.data.regulation.operatingModel.insurance + " a year"],
+      ["Legal advice", App.data.regulation.costModel.legalPct + "% of price"],
+      ["Resident marginal rate", "30%, with the 50% letting reduction"],
+      ["EU/EEA non-resident", "19% of net rental income"],
+      ["Non-EU non-resident", "24% of gross rental income"]
+    ])));
+
+  grid.appendChild(ui.card({ col: "col-12", eyebrow: "Sources", title: "Where to refresh each figure" },
+    el("div", { class: "tablewrap" }, el("table", { class: "data" },
+      el("thead", null, el("tr", null, ["Source", "Used for", "Cadence", "Type"].map(h => el("th", { scope: "col", style: h === "Source" || h === "Used for" ? "text-align:left" : "" }, h)))),
+      el("tbody", null, d.sources.map(s => el("tr", null,
+        el("th", { scope: "row" }, el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.name)),
+        el("td", { style: "text-align:left;white-space:normal" }, s.used),
+        el("td", null, s.cadence),
+        el("td", null, App.ui.pill(s.kind === "official" ? "Official" : "Private"))))))))); 
+
+  return grid;
+};
+
+/* Shell: state, hash routing, the single filter row, theme, boot. */
+window.App = window.App || {};
+
+App.state = {
+  view: "panorama",
+  /* regionId is the global scope set in the filter row; routeRegion is the region
+     the URL is drilled into. Keeping them apart is what lets "Regions" and the
+     breadcrumb return to the list while the scope stays put. */
+  regionId: null,
+  routeRegion: null,
+  listingRef: null,
+  segment: "resale",
+  profile: "resident",
+  refPrice: 300000,
+  sort: "yield",
+  sortKey: "price",
+  sortDir: -1
+};
+
+App.TABS = [
+  { id: "panorama", label: "Panorama", hash: "#/panorama" },
+  { id: "regions", label: "Regions", hash: "#/regions" },
+  { id: "regulation", label: "Regulation", hash: "#/regulation" },
+  { id: "listings", label: "Listings", hash: "#/listings" },
+  { id: "sources", label: "Method", hash: "#/sources" }
+];
+
+App.go = function (hash) {
+  if (location.hash === hash) App.render();
+  else location.hash = hash;
+};
+
+App.parseHash = function () {
+  const raw = (location.hash || "#/panorama").replace(/^#\/?/, "");
+  const [view, param] = raw.split("/");
+  const s = App.state;
+  s.view = App.TABS.some(t => t.id === view) ? view : "panorama";
+  s.routeRegion = s.view === "regions" && param ? param : null;
+  if (s.routeRegion) s.regionId = s.routeRegion;
+  s.listingRef = s.view === "listings" ? (param || null) : null;
+};
+
+/* ------------------------------------------------------------------ theme */
+App.theme = (function () {
+  const KEY = "mercado-theme";
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* private mode */ } }
+  function apply(v) {
+    if (v === "light" || v === "dark") document.documentElement.setAttribute("data-theme", v);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  function init() { apply(read()); }
+  function cycle() {
+    const order = [null, "light", "dark"];
+    const cur = read();
+    const next = order[(order.indexOf(cur) + 1) % order.length];
+    write(next); apply(next);
+    return next;
+  }
+  function label() { return read() === "light" ? "Light" : read() === "dark" ? "Dark" : "System"; }
+  return { init, cycle, label };
+})();
+
+/* -------------------------------------------------------------- chrome ---- */
+function topbar() {
+  const { el } = App.util;
+  const tabs = el("nav", { class: "tabs", "aria-label": "Views" },
+    App.TABS.map(t => el("button", {
+      class: "tab", type: "button",
+      "aria-current": App.state.view === t.id ? "page" : null,
+      onClick: () => App.go(t.hash)
+    }, t.label)));
+
+  const themeBtn = el("button", {
+    class: "iconbtn", type: "button", title: "Theme: " + App.theme.label(),
+    "aria-label": "Change theme, currently " + App.theme.label()
+  }, "◐");
+  themeBtn.addEventListener("click", () => { App.theme.cycle(); App.render(); });
+
+  return el("header", { class: "topbar" },
+    el("div", { class: "topbar__inner" },
+      el("div", { class: "brand" },
+        el("span", { class: "brand__mark" }, "Mercado", el("span", null, ".")),
+        el("span", { class: "brand__sub" }, "Spanish housing market intelligence")),
+      tabs, themeBtn));
+}
+
+function filterbar() {
+  const { el, eur } = App.util;
+  const s = App.state;
+  const d = App.data;
+
+  const regionSel = el("select", {
+    "aria-label": "Region scope",
+    onChange: e => {
+      s.regionId = e.target.value || null;
+      if (s.view === "regions" && s.regionId) App.go("#/regions/" + s.regionId);
+      else if (s.view === "regions") App.go("#/regions");
+      else App.render();
+    }
+  },
+    el("option", { value: "" }, "All Spain"),
+    [...d.regions].sort((a, b) => a.short.localeCompare(b.short))
+      .map(r => el("option", { value: r.id, selected: s.regionId === r.id }, r.short)));
+
+  const segSel = el("select", {
+    "aria-label": "Property type",
+    onChange: e => { s.segment = e.target.value; App.render(); }
+  },
+    el("option", { value: "resale", selected: s.segment === "resale" }, "Resale"),
+    el("option", { value: "new", selected: s.segment === "new" }, "New build"));
+
+  const profSel = el("select", {
+    "aria-label": "Buyer profile",
+    onChange: e => { s.profile = e.target.value; App.render(); }
+  },
+    el("option", { value: "resident", selected: s.profile === "resident" }, "Spanish tax resident"),
+    el("option", { value: "eu", selected: s.profile === "eu" }, "EU/EEA non-resident"),
+    el("option", { value: "noneu", selected: s.profile === "noneu" }, "Non-EU non-resident"));
+
+  const priceInput = el("input", {
+    type: "number", min: "50000", max: "3000000", step: "25000", value: String(s.refPrice),
+    "aria-label": "Reference purchase price in euros", style: "width:130px",
+    onChange: e => {
+      const v = Number(e.target.value);
+      s.refPrice = Number.isFinite(v) && v > 0 ? Math.round(v) : 300000;
+      App.render();
+    }
+  });
+
+  const sortSel = el("select", {
+    "aria-label": "Sort listings",
+    onChange: e => { s.sort = e.target.value; App.render(); }
+  },
+    el("option", { value: "yield", selected: s.sort === "yield" }, "Highest gross yield"),
+    el("option", { value: "price", selected: s.sort === "price" }, "Lowest price"),
+    el("option", { value: "priceDesc", selected: s.sort === "priceDesc" }, "Highest price"),
+    el("option", { value: "ppm", selected: s.sort === "ppm" }, "Lowest €/m²"));
+
+  const field = (label, node) => el("div", { class: "field" }, el("label", null, label), node);
+
+  return el("div", { class: "filterbar" },
+    el("div", { class: "filterbar__inner" },
+      field("Region", regionSel),
+      field("Property type", segSel),
+      field("Buyer profile", profSel),
+      field("Reference price", priceInput),
+      App.state.view === "listings" && !App.state.listingRef ? field("Sort", sortSel) : null,
+      el("div", { class: "filter-note" },
+        "Snapshot " + App.data.national.meta.snapshot + " · curated dataset",
+        el("br"),
+        el("a", { href: "#/sources" }, "Method and sources"))));
+}
+
+function footer() {
+  const { el } = App.util;
+  return el("footer", { class: "foot" },
+    el("p", null,
+      "Mercado is an analysis tool built on a curated reference dataset with a stated vintage of ",
+      App.data.national.meta.snapshot,
+      ". Figures are indicative approximations of published statistics, listings are illustrative composites rather than real properties, and regulatory summaries are plain-language descriptions of published instruments. None of it is investment, tax or legal advice. Refresh against the primary sources before relying on any number here."),
+    el("p", null, el("a", { href: "#/sources" }, "Method and sources"), " · Built to be re-pointed at live INE, Mitma, Registradores and portal feeds."));
+}
+
+/* ------------------------------------------------------------------ render */
+App.render = function () {
+  const { el, clear } = App.util;
+  const root = document.getElementById("app");
+  const scroll = window.scrollY;
+  clear(root);
+
+  root.appendChild(topbar());
+  root.appendChild(filterbar());
+
+  const shell = el("main", { class: "shell", id: "main" });
+  const s = App.state;
+  let view;
+  if (s.view === "regions" && s.routeRegion) view = App.views.regionDetail(s);
+  else if (s.view === "regions") view = App.views.regions(s);
+  else if (s.view === "regulation") view = App.views.regulation(s);
+  else if (s.view === "listings" && s.listingRef) view = App.views.listingDetail(s);
+  else if (s.view === "listings") view = App.views.listings(s);
+  else if (s.view === "sources") view = App.views.sources(s);
+  else view = App.views.panorama(s);
+
+  shell.appendChild(view);
+  shell.appendChild(footer());
+  root.appendChild(shell);
+  App.charts.flush();
+  window.scrollTo(0, Math.min(scroll, document.body.scrollHeight));
+};
+
+App.boot = function (data) {
+  App.data = data;
+  App.theme.init();
+  App.parseHash();
+  window.addEventListener("hashchange", () => { App.parseHash(); App.render(); window.scrollTo(0, 0); });
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => App.render();
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+  }
+  let resizeTimer = null;
+  let lastWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (Math.abs(window.innerWidth - lastWidth) < 24) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => App.render(), 160);
+  });
+  App.render();
+};
+
+App.load = function () {
+  if (window.__DATA__) return Promise.resolve(window.__DATA__);
+  const files = { national: "national", regions: "regions", municipalities: "municipalities", regulation: "regulation", listings: "listings", sources: "sources" };
+  return Promise.all(Object.values(files).map(f => fetch("data/" + f + ".json").then(r => {
+    if (!r.ok) throw new Error("Could not load data/" + f + ".json (" + r.status + ")");
+    return r.json();
+  }))).then(list => {
+    const out = {};
+    Object.keys(files).forEach((k, i) => { out[k] = list[i]; });
+    return out;
+  });
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  App.load().then(App.boot).catch(err => {
+    document.getElementById("app").innerHTML =
+      '<div class="empty" style="padding:64px 24px">' +
+      '<p><b>The dataset did not load.</b></p><p>' + String(err.message || err) + '</p>' +
+      '<p>Opening index.html straight from the file system blocks the data fetch. Run <code>npm start</code> and open the printed address, ' +
+      'or open <code>dist/index.html</code>, which has the data inlined.</p></div>';
+  });
+});
+
+</script>
+</body>
+</html>

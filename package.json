@@ -1,0 +1,14 @@
+{
+  "name": "mercado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spanish real estate market intelligence: national panorama, regional drill-down, regulatory layer and listing-level analysis.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:artifact": "node scripts/build.mjs --fragment",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
