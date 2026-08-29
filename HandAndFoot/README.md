@@ -13,6 +13,25 @@ The project uses Xcode's synchronised folder groups, so files added under
 `HandAndFoot/` or `HandAndFootTests/` join their target automatically. Deployment
 target is iOS 17.
 
+## Two ways to play it
+
+**In a browser** — `Web/index.html` is the whole game in one file: no build, no
+dependencies, no network. Open it, or play the published version. It saves to
+`localStorage`, so closing the tab mid-round costs nothing.
+
+```bash
+node Web/playthrough.mjs        # plays a whole match through the DOM (needs playwright)
+```
+
+That script clicks the cards and the buttons a person would click and never reaches
+into the engine to make a move — it asks the page which plays are legal, exactly as the
+Lay-down button does, and then makes them by hand. It plays a full match, checks the
+round summary and the final result appear, and fails on any page error.
+
+**On iOS** — the Xcode project below. The two share a ruleset and a strategy, not code:
+the browser build carries the same engine and opponent as a JavaScript port, which is
+also what verifies both (see *Verification*).
+
 ## The rules it plays by
 
 House rules for Hand and Foot vary enormously. These are the ones this app enforces,
@@ -41,6 +60,9 @@ a single card that the go-out requirement would then forbid you from discarding.
 ## How it is put together
 
 ```
+Web/index.html        the browser build: rules, opponent and table in one file
+Web/playthrough.mjs   plays a match through the DOM and checks nothing breaks
+
 HandAndFoot/
   Model/       Card, Meld, Rules, GameState, Difficulty, MatchLength
   Engine/      GameEngine — every rule, and the only thing that mutates a game
@@ -108,6 +130,13 @@ when the opponent plays two moves in one turn and the second refers to a meld th
 first created. It is now covered by `FullGameInvariantTests`, which plays complete
 computer-versus-computer games in XCTest and re-checks the same invariants after
 every single move.
+
+The browser build ships that same JavaScript engine, so the two implementations of the
+rules are checked against each other rather than each being trusted on its own. Building
+it turned up a second defect the simulation could not see, because it lived in the CSS
+rather than the rules: the suit characters fell back to the colour-emoji font on some
+systems, which paints a coloured tile behind every pip. The suits are now drawn as
+inline SVG and depend on no font at all.
 
 The same harness tuned the difficulty ladder above and confirmed the game is fair to
 the seat the human always occupies: over 1200 computer-versus-computer games at equal

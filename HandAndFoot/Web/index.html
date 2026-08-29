@@ -1,0 +1,1803 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hand and Foot</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap">
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root {
+  /* A card table in a bright room. */
+  --baize:        #2E5B4B;
+  --baize-deep:   #204438;
+  --baize-edge:   #17362C;
+  --rail:         #1B4034;
+  --rail-line:    #3C7660;
+
+  --stock:        #F7F3E9;   /* card stock, ivory in both themes */
+  --stock-edge:   #CFC7B4;
+  --ink:          #22201B;
+  --madder:       #A63229;
+
+  --brass:        #C99A3E;
+  --brass-bright: #E0B45C;
+  --brass-deep:   #8A6520;
+
+  --chalk:        #E7EEE7;
+  --chalk-dim:    #A6BFB1;
+  --chalk-faint:  #7E9C8C;
+  --alarm:        #F0A08F;
+  --thrive:       #8FDCAE;
+
+  --r-s: 4px; --r-m: 9px; --r-l: 14px;
+  --shadow-lift: 0 10px 22px rgba(6, 22, 17, .45);
+  --shadow-card: 0 1px 2px rgba(6, 22, 17, .5);
+  --face: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --baize:      #133129;
+    --baize-deep: #0C241E;
+    --baize-edge: #071915;
+    --rail:       #0F291F;
+    --rail-line:  #275445;
+    --stock:      #EDE8DB;
+    --stock-edge: #A9A192;
+    --ink:        #1A1814;
+    --madder:     #9A2C24;
+    --brass:      #C0913A;
+    --brass-bright: #D8AB55;
+    --chalk:      #DCE6DE;
+    --chalk-dim:  #92AB9D;
+    --chalk-faint: #6C877A;
+    --shadow-lift: 0 10px 24px rgba(0, 0, 0, .6);
+  }
+}
+:root[data-theme="dark"] {
+  --baize:      #133129;
+  --baize-deep: #0C241E;
+  --baize-edge: #071915;
+  --rail:       #0F291F;
+  --rail-line:  #275445;
+  --stock:      #EDE8DB;
+  --stock-edge: #A9A192;
+  --ink:        #1A1814;
+  --madder:     #9A2C24;
+  --brass:      #C0913A;
+  --brass-bright: #D8AB55;
+  --chalk:      #DCE6DE;
+  --chalk-dim:  #92AB9D;
+  --chalk-faint: #6C877A;
+  --shadow-lift: 0 10px 24px rgba(0, 0, 0, .6);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--face);
+  color: var(--chalk);
+  background: var(--baize-edge);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 2px; border-radius: 3px; }
+
+/* ----------------------------------------------------------------- table */
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px max(10px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 78% at 50% 42%, var(--baize) 0%, var(--baize-deep) 62%, var(--baize-edge) 100%);
+}
+
+.bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 2px 2px 6px;
+  border-bottom: 1px solid var(--rail-line);
+}
+.wordmark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wordmark .amp { color: var(--brass); font-style: italic; padding: 0 .06em; }
+.roundchip {
+  flex: 0 1 auto; min-width: 0;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--chalk-dim); white-space: nowrap;
+  padding: 3px 7px; border: 1px solid var(--rail-line); border-radius: 100px;
+}
+.roundchip .short { display: none; }
+@media (max-width: 620px) {
+  .roundchip .long { display: none; }
+  .roundchip .short { display: inline; }
+}
+.roundchip b { color: var(--brass); font-weight: 700; }
+.bar .spacer { flex: 1 1 auto; }
+.scores { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+.score { text-align: right; line-height: 1.05; padding: 2px 8px; border-radius: var(--r-s); }
+.score span { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--chalk-faint); }
+.score b { font-size: 16px; font-weight: 600; }
+.score.ahead { background: rgba(201, 154, 62, .14); }
+.score.ahead b { color: var(--brass-bright); }
+.iconbtn {
+  width: 30px; height: 30px; flex: none; border-radius: 50%;
+  border: 1px solid var(--rail-line); color: var(--chalk-dim);
+  display: grid; place-items: center; font-size: 13px; font-weight: 600;
+  transition: color .15s, border-color .15s;
+}
+.iconbtn:hover { color: var(--brass-bright); border-color: var(--brass); }
+
+/* ------------------------------------------------------------ meld rails */
+.side { flex: 0 1 auto; display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+.sidehead {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+}
+.sidehead .who { color: var(--chalk); }
+.sidehead .stat { color: var(--chalk-faint); letter-spacing: .03em; text-transform: none; font-size: 11px; font-weight: 400; }
+.sidehead .thinking { color: var(--brass); letter-spacing: .03em; text-transform: none; font-size: 11px; }
+.rail {
+  display: flex; gap: 10px; align-items: flex-start;
+  flex-wrap: wrap; align-content: flex-start;
+  overflow-y: auto; max-height: 168px; min-height: 74px; padding: 3px 2px 5px;
+  scrollbar-width: thin; scrollbar-color: var(--rail-line) transparent;
+}
+.rail::-webkit-scrollbar { width: 5px; height: 5px; }
+.rail::-webkit-scrollbar-thumb { background: var(--rail-line); border-radius: 3px; }
+.rail .empty { color: var(--chalk-faint); font-size: 12px; align-self: center; padding: 14px 2px; max-width: 46ch; }
+
+.meld {
+  flex: none; display: flex; flex-direction: column; gap: 3px;
+  padding: 5px 6px; border-radius: var(--r-m);
+  background: rgba(11, 34, 27, .34);
+  border: 1px solid var(--rail-line);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.meld .fan { display: flex; }
+.meld .fan .card + .card { margin-left: -25px; }
+.meld .tag {
+  font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--chalk-faint); font-variant-numeric: tabular-nums;
+}
+.meld.book .tag { color: var(--brass); }
+.meld.book.clean .tag { color: var(--thrive); }
+.meld.droppable { cursor: pointer; border-color: var(--brass); background: rgba(201, 154, 62, .16); }
+.meld.droppable:hover { transform: translateY(-2px); }
+
+/* -------------------------------------------------------------- mid band */
+.mid {
+  flex: 1 1 auto; min-height: 116px;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center;
+  justify-content: center; gap: 14px;
+  padding: 10px 2px; border-top: 1px solid var(--rail-line); border-bottom: 1px solid var(--rail-line);
+}
+.pile { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.pile .label { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--chalk-faint); font-variant-numeric: tabular-nums; }
+.pile button { display: block; border-radius: var(--r-s); }
+.pile.live button { box-shadow: 0 0 0 2px var(--brass), 0 8px 18px rgba(6, 22, 17, .5); border-radius: var(--r-s); }
+.slot {
+  width: 58px; height: 82px; border-radius: var(--r-s);
+  border: 1px dashed var(--rail-line);
+}
+.status { flex: 1 1 210px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 3px; }
+.status .turn { font-family: var(--display); font-size: 17px; font-weight: 600; line-height: 1.1; }
+.status .turn.mine { color: var(--brass-bright); }
+.status .turn.theirs { color: var(--chalk-dim); }
+.status .say { font-size: 12.5px; line-height: 1.35; color: var(--chalk-dim); }
+.status .say.warn { color: var(--alarm); }
+
+/* ------------------------------------------------------------------ hand */
+.hand { display: flex; flex-direction: column; gap: 3px; }
+.fanwrap { overflow-x: auto; overflow-y: hidden; padding: 16px 2px 6px; scrollbar-width: thin; scrollbar-color: var(--rail-line) transparent; }
+.fanwrap::-webkit-scrollbar { height: 5px; }
+.fanwrap::-webkit-scrollbar-thumb { background: var(--rail-line); border-radius: 3px; }
+.fan-hand { display: flex; width: max-content; margin: 0 auto; padding: 0 8px; }
+.fan-hand .card + .card { margin-left: -26px; }
+@media (min-width: 700px) { .fan-hand .card + .card { margin-left: -18px; } }
+
+/* --------------------------------------------------------------- actions */
+.actions { display: flex; gap: 8px; align-items: stretch; width: 100%; max-width: 620px; margin: 0 auto; }
+.act {
+  flex: 1 1 0; min-width: 0; height: 46px; border-radius: var(--r-m);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  border: 1px solid var(--rail-line); background: rgba(11, 34, 27, .5); color: var(--chalk);
+  transition: background .15s, border-color .15s, transform .1s, color .15s;
+}
+.act:hover:not(:disabled) { border-color: var(--brass); color: var(--brass-bright); }
+.act:active:not(:disabled) { transform: translateY(1px); }
+.act.primary { background: var(--brass); border-color: var(--brass); color: #241B08; }
+.act.primary:hover:not(:disabled) { background: var(--brass-bright); border-color: var(--brass-bright); color: #241B08; }
+.act:disabled { opacity: .34; cursor: default; }
+.act .sub { font-weight: 500; font-variant-numeric: tabular-nums; opacity: .75; }
+.waiting {
+  flex: 1 1 auto; height: 46px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  color: var(--chalk-faint); font-size: 13.5px;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); animation: beat 1.1s ease-in-out infinite; }
+.dot:nth-child(2) { animation-delay: .16s; }
+.dot:nth-child(3) { animation-delay: .32s; }
+@keyframes beat { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+
+/* ----------------------------------------------------------- the cards */
+.card {
+  --cw: 64px;
+  position: relative; flex: none; display: block; padding: 0;
+  width: var(--cw); height: calc(var(--cw) * 1.42);
+  border-radius: calc(var(--cw) * .085);
+  background: var(--stock);
+  border: 1px solid var(--stock-edge);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  font-variant-numeric: lining-nums;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.card.red { color: var(--madder); }
+.card.pickable { cursor: pointer; }
+.card.pickable:hover { transform: translateY(-7px); z-index: 3; }
+.card.chosen { transform: translateY(-20px); z-index: 12; box-shadow: var(--shadow-lift), 0 0 0 2.5px var(--brass); }
+.card.wild::after {
+  content: ""; position: absolute; inset: calc(var(--cw) * .045);
+  border-radius: calc(var(--cw) * .05);
+  border: 1px solid rgba(201, 154, 62, .55); pointer-events: none;
+}
+
+.idx {
+  position: absolute; display: flex; flex-direction: column; align-items: center;
+  line-height: .92; font-weight: 700; letter-spacing: -.03em;
+}
+.idx.tl { top: calc(var(--cw) * .05); left: calc(var(--cw) * .05); }
+.idx.br { bottom: calc(var(--cw) * .05); right: calc(var(--cw) * .05); transform: rotate(180deg); }
+.idx .r { font-size: calc(var(--cw) * .21); }
+.m { display: block; fill: currentColor; }
+.idx .m { width: calc(var(--cw) * .15); height: calc(var(--cw) * .15); margin-top: calc(var(--cw) * .02); }
+
+.pips { position: absolute; inset: 0; pointer-events: none; }
+.pip {
+  position: absolute; transform: translate(-50%, -50%);
+  width: calc(var(--cw) * .17); height: calc(var(--cw) * .17);
+}
+.pip .m { width: 100%; height: 100%; }
+.pip.flip { transform: translate(-50%, -50%) rotate(180deg); }
+.pip.centre { width: calc(var(--cw) * .36); height: calc(var(--cw) * .36); }
+.court {
+  position: absolute; inset: 23% 20%;
+  border: 1px solid currentColor; border-radius: calc(var(--cw) * .03);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--cw) * .02); opacity: .92;
+}
+.court .l { font-family: var(--display); font-size: calc(var(--cw) * .42); font-weight: 700; line-height: 1; }
+.court .m { width: calc(var(--cw) * .17); height: calc(var(--cw) * .17); }
+.jok { position: absolute; inset: 24% 0 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--cw) * .05); }
+.jok .star { width: calc(var(--cw) * .3); height: calc(var(--cw) * .3); }
+.jok .w { font-size: calc(var(--cw) * .12); font-weight: 700; letter-spacing: .14em; }
+
+.card.mini { --cw: 44px; }
+.card.mini .pips, .card.mini .idx.br, .card.mini .court, .card.mini .jok { display: none; }
+.card.mini .idx.tl { top: calc(var(--cw) * .09); left: calc(var(--cw) * .1); }
+.card.mini .idx .r { font-size: calc(var(--cw) * .3); }
+.card.mini .idx .m { width: calc(var(--cw) * .22); height: calc(var(--cw) * .22); }
+.card.pile { --cw: 58px; }
+
+.back {
+  --cw: 58px; width: var(--cw); height: calc(var(--cw) * 1.42);
+  border-radius: calc(var(--cw) * .085);
+  border: 1px solid rgba(0, 0, 0, .35);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 243, 226, .16) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(255, 243, 226, .16) 0 2px, transparent 2px 5px),
+    var(--madder);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.back::after {
+  content: ""; position: absolute; inset: 4px;
+  border: 1px solid rgba(247, 243, 233, .5); border-radius: 2px;
+}
+
+/* --------------------------------------------------------------- overlay */
+.veil {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 16px;
+  background: rgba(5, 18, 14, .74);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+.veil[hidden] { display: none !important; }
+.sheet {
+  width: min(560px, 100%); margin: auto;
+  background: linear-gradient(180deg, var(--baize) 0%, var(--baize-deep) 100%);
+  border: 1px solid var(--rail-line); border-radius: var(--r-l);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  padding: 24px;
+}
+.sheet h2 {
+  font-family: var(--display); font-weight: 600; font-size: 27px; line-height: 1.1;
+  margin: 0 0 4px; text-wrap: balance;
+}
+.sheet .kicker {
+  font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--chalk-faint); margin: 0 0 6px; font-weight: 600;
+}
+.sheet p { font-size: 13.5px; line-height: 1.55; color: var(--chalk-dim); margin: 0 0 14px; max-width: 62ch; }
+.sheet h3 {
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+  color: var(--brass); margin: 22px 0 8px;
+}
+.sheet h3:first-of-type { margin-top: 14px; }
+
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left;
+  padding: 10px 12px; border-radius: var(--r-m);
+  border: 1px solid var(--rail-line); background: rgba(11, 34, 27, .35);
+  transition: border-color .15s, background .15s;
+}
+.opt:hover { border-color: var(--brass); }
+.opt[aria-checked="true"] { border-color: var(--brass); background: rgba(201, 154, 62, .15); }
+.opt .mark {
+  width: 15px; height: 15px; margin-top: 2px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--chalk-faint);
+}
+.opt[aria-checked="true"] .mark { border-color: var(--brass); background: radial-gradient(circle, var(--brass) 0 42%, transparent 44%); }
+.opt .t { display: block; font-size: 14px; font-weight: 600; }
+.opt .d { display: block; font-size: 12px; color: var(--chalk-dim); line-height: 1.4; margin-top: 1px; }
+
+.cta {
+  width: 100%; height: 50px; margin-top: 20px; border-radius: var(--r-m);
+  background: var(--brass); color: #241B08; font-size: 15.5px; font-weight: 700;
+  transition: background .15s;
+}
+.cta:hover { background: var(--brass-bright); }
+.ghost {
+  width: 100%; height: 44px; margin-top: 8px; border-radius: var(--r-m);
+  border: 1px solid var(--rail-line); color: var(--chalk-dim); font-size: 14px; font-weight: 600;
+  transition: color .15s, border-color .15s;
+}
+.ghost:hover { color: var(--brass-bright); border-color: var(--brass); }
+
+.tally { display: flex; flex-direction: column; gap: 10px; }
+.card-score { padding: 13px 15px; border-radius: var(--r-m); border: 1px solid var(--rail-line); background: rgba(11, 34, 27, .35); }
+.card-score .top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px; }
+.card-score .top .n { font-size: 15px; font-weight: 700; }
+.card-score .top .out {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  background: var(--brass); color: #241B08; padding: 2px 6px; border-radius: 100px;
+}
+.card-score .top .v { margin-left: auto; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-score .top .v.pos { color: var(--thrive); }
+.card-score .top .v.neg { color: var(--alarm); }
+.ln { display: flex; gap: 8px; font-size: 12.5px; padding: 2px 0; color: var(--chalk-dim); }
+.ln .g { color: var(--chalk-faint); font-size: 11.5px; }
+.ln .n { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--chalk); }
+.ln .n.neg { color: var(--alarm); }
+
+table.rounds { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 6px; }
+table.rounds th {
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--chalk-faint);
+  font-weight: 600; text-align: right; padding: 4px 6px;
+}
+table.rounds th:first-child { text-align: left; }
+table.rounds td { font-size: 14px; text-align: right; padding: 5px 6px; border-top: 1px solid var(--rail-line); }
+table.rounds td:first-child { text-align: left; color: var(--chalk-dim); }
+table.rounds tr.sum td { font-weight: 700; border-top: 1px solid var(--brass-deep); }
+
+.rules ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.rules li { display: flex; gap: 9px; font-size: 13.5px; line-height: 1.5; color: var(--chalk-dim); }
+.rules li::before { content: ""; flex: none; width: 4px; height: 4px; margin-top: 8px; border-radius: 50%; background: var(--brass-deep); }
+.rules b { color: var(--chalk); font-weight: 600; }
+
+.deal .card { animation: deal .32s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes deal { from { opacity: 0; transform: translateY(22px) scale(.94); } }
+.fresh { animation: land .26s ease backwards; }
+@keyframes land { from { opacity: 0; transform: scale(.9) rotate(-4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+/* A roomy screen gets bigger cards rather than more empty felt. */
+@media (min-height: 780px) and (min-width: 380px) {
+  .card { --cw: 72px; }
+  .card.pile, .back { --cw: 66px; }
+  .card.mini { --cw: 50px; }
+  .meld .fan .card + .card { margin-left: -28px; }
+  .fan-hand .card + .card { margin-left: -30px; }
+  .rail { min-height: 84px; max-height: 190px; }
+}
+@media (max-width: 400px) {
+  .wordmark { font-size: 16px; }
+  .roundchip { display: none; }
+  .status .turn { font-size: 15px; }
+  .card { --cw: 58px; }
+  .card.pile, .back { --cw: 52px; }
+}
+</style>
+
+<div id="app">
+  <header class="bar">
+    <div class="wordmark">Hand <span class="amp">&amp;</span> Foot</div>
+    <div class="roundchip" id="chip"></div>
+    <div class="spacer"></div>
+    <div class="scores">
+      <div class="score" id="scoreYou"><span>You</span><b>0</b></div>
+      <div class="score" id="scoreThem"><span>Them</span><b>0</b></div>
+    </div>
+    <button class="iconbtn" id="btnRules" title="How to play" aria-label="How to play">?</button>
+    <button class="iconbtn" id="btnMenu" title="Menu" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <section class="side">
+    <div class="sidehead"><span class="who">Opponent</span><span class="stat" id="themStat"></span><span class="thinking" id="themThink"></span></div>
+    <div class="rail" id="themMelds"></div>
+  </section>
+
+  <section class="mid">
+    <div class="pile" id="stockPile">
+      <button id="btnStock" aria-label="Draw two from the stock"><div class="back"></div></button>
+      <div class="label" id="stockLabel">Stock</div>
+    </div>
+    <div class="pile" id="discardPile">
+      <button id="btnDiscard" aria-label="The discard pile"></button>
+      <div class="label" id="discardLabel">Pile</div>
+    </div>
+    <div class="status">
+      <div class="turn" id="turnLine"></div>
+      <div class="say" id="sayLine"></div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="sidehead"><span class="who">Your melds</span><span class="stat" id="youStat"></span></div>
+    <div class="rail" id="youMelds"></div>
+  </section>
+
+  <section class="hand">
+    <div class="sidehead"><span class="who" id="handTitle">Your hand</span><span class="stat" id="handStat"></span></div>
+    <div class="fanwrap"><div class="fan-hand" id="hand"></div></div>
+  </section>
+
+  <footer class="actions" id="actions"></footer>
+</div>
+
+<div class="veil" id="veilMenu" hidden></div>
+<div class="veil" id="veilRules" hidden></div>
+<div class="veil" id="veilRound" hidden></div>
+<script>
+// The rules of Hand and Foot. Structurally identical to the Swift engine in
+// ../HandAndFoot, so the same simulation harness verifies both.
+
+const Rules = {
+  deckCount: 3, handSize: 11, footSize: 11, bookSize: 7, minimumMeldSize: 3,
+  maximumWildsPerMeld: 2, roundMinimums: [50, 90, 120, 150], roundCount: 4,
+  cleanBookValue: 500, dirtyBookValue: 300, goingOutBonus: 100,
+  cleanBooksToGoOut: 1, dirtyBooksToGoOut: 1,
+  drawCount: 2, pileTakeCount: 7, pileTakeNaturals: 2,
+  minimum(round) { const i = Math.max(0, Math.min(3, round - 1)); return Rules.roundMinimums[i]; },
+  isLegalMeld(n, w) {
+    const t = n + w;
+    if (t < Rules.minimumMeldSize || t > Rules.bookSize) return false;
+    if (w > Rules.maximumWildsPerMeld) return false;
+    return n > w;
+  },
+  isLegalPartialMeld(n, w) {
+    const t = n + w;
+    if (t > Rules.bookSize) return false;
+    if (w > Rules.maximumWildsPerMeld) return false;
+    return n > w;
+  },
+};
+
+const SUITS = ['clubs', 'diamonds', 'hearts', 'spades'];
+const isRedSuit = (s) => s === 'diamonds' || s === 'hearts';
+const STANDARD_RANKS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const JOKER = 15;
+
+function makeCard(id, rank, suit) {
+  const isWild = rank === JOKER || rank === 2;
+  const isThree = rank === 3;
+  const red = isRedSuit(suit);
+  let meldValue = 0;
+  if (rank === JOKER) meldValue = 50;
+  else if (rank === 2 || rank === 14) meldValue = 20;
+  else if (rank >= 8 && rank <= 13) meldValue = 10;
+  else if (rank >= 4 && rank <= 7) meldValue = 5;
+  else meldValue = 0; // three
+  const penaltyValue = isThree ? (red ? 300 : 5) : meldValue;
+  let sortKey;
+  if (isWild) sortKey = 3000 + rank;
+  else if (isThree) sortKey = 2000;
+  else sortKey = 1000 + rank;
+  return { id, rank, suit, isWild, isThree, isRedThree: isThree && red,
+           isNatural: !isWild && !isThree, meldValue, penaltyValue, sortKey };
+}
+
+function shoe(deckCount) {
+  const cards = []; let id = 0;
+  for (let d = 0; d < deckCount; d++) {
+    for (const s of SUITS) for (const r of STANDARD_RANKS) cards.push(makeCard(id++, r, s));
+    cards.push(makeCard(id++, JOKER, 'hearts'));
+    cards.push(makeCard(id++, JOKER, 'spades'));
+  }
+  return cards;
+}
+
+// SplitMix64 over BigInt, matching SeededRandom.
+const M64 = (1n << 64n) - 1n;
+function makeRng(seed) {
+  let state = seed === 0n ? 0x9E3779B97F4A7C15n : seed;
+  return function next() {
+    state = (state + 0x9E3779B97F4A7C15n) & M64;
+    let z = state;
+    z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M64;
+    z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M64;
+    return (z ^ (z >> 31n)) & M64;
+  };
+}
+// Swift's Array.shuffle(using:) — Fisher-Yates from the end.
+function shuffle(arr, next) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Number(next() % BigInt(i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+}
+
+// ---- Meld helpers -------------------------------------------------------
+function makeMeld(id, rank, cards) { return { id, rank, cards: cards.slice() }; }
+const naturalCount = (m) => m.cards.filter((c) => !c.isWild).length;
+const wildCount = (m) => m.cards.filter((c) => c.isWild).length;
+const isComplete = (m) => m.cards.length >= Rules.bookSize;
+const isClean = (m) => wildCount(m) === 0;
+const isCleanBook = (m) => isComplete(m) && isClean(m);
+const isDirtyBook = (m) => isComplete(m) && !isClean(m);
+const bookBonus = (m) => (!isComplete(m) ? 0 : (isClean(m) ? Rules.cleanBookValue : Rules.dirtyBookValue));
+const cardValue = (m) => m.cards.reduce((a, c) => a + c.meldValue, 0);
+const remainingCapacity = (m) => Math.max(0, Rules.bookSize - m.cards.length);
+function wildHeadroom(m, extraNaturals = 0) {
+  const n = naturalCount(m) + extraNaturals;
+  let w = wildCount(m); let h = 0;
+  while (Rules.isLegalPartialMeld(n, w + 1)) { w++; h++; }
+  return h;
+}
+function canAccept(m, incoming) {
+  if (!incoming.length) return false;
+  if (isComplete(m)) return false;
+  let n = naturalCount(m), w = wildCount(m);
+  for (const c of incoming) {
+    if (c.isThree) return false;
+    if (c.isWild) w++;
+    else if (c.rank === m.rank) n++;
+    else return false;
+  }
+  return Rules.isLegalPartialMeld(n, w);
+}
+function meldAdd(m, incoming) {
+  m.cards = m.cards.concat(incoming);
+  m.cards.sort((a, b) => (a.isWild !== b.isWild ? (a.isWild ? 1 : -1) : a.id - b.id));
+}
+
+// ---- Player -------------------------------------------------------------
+function newPlayer(seat) {
+  return { seat, hand: [], foot: [], inFoot: false, melds: [], hasOpened: false, roundScores: [] };
+}
+const cleanBooks = (p) => p.melds.filter(isCleanBook).length;
+const dirtyBooks = (p) => p.melds.filter(isDirtyBook).length;
+const meetsBookRequirement = (p) =>
+  cleanBooks(p) >= Rules.cleanBooksToGoOut && dirtyBooks(p) >= Rules.dirtyBooksToGoOut;
+const openMeld = (p, rank) => p.melds.find((m) => m.rank === rank && !isComplete(m));
+const penaltyValue = (p) =>
+  p.hand.reduce((a, c) => a + c.penaltyValue, 0) + p.foot.reduce((a, c) => a + c.penaltyValue, 0);
+
+class MoveError extends Error {
+  constructor(kind, detail) { super(kind + (detail ? ` (${detail})` : '')); this.kind = kind; }
+}
+
+// ---- Engine -------------------------------------------------------------
+class Engine {
+  constructor(difficulty = 'standard', seed = 1n, minimums = Rules.roundMinimums) {
+    this.state = {
+      round: 1, stock: [], discardPile: [], players: [newPlayer(0), newPlayer(1)],
+      turn: 0, phase: 'draw', hasDrawnThisTurn: false, enteredFootThisTurn: false,
+      difficulty, results: [], seed, nextMeldID: 0, minimums: minimums.slice(),
+    };
+    this.beginRound();
+  }
+  clone() {
+    const e = Object.create(Engine.prototype);
+    e.state = structuredCloneState(this.state);
+    return e;
+  }
+  get minimumToOpen() {
+    const m = this.state.minimums;
+    return m[Math.max(0, Math.min(m.length - 1, this.state.round - 1))];
+  }
+  get roundCount() { return this.state.minimums.length; }
+  player(seat) { return this.state.players[seat]; }
+  get topDiscard() { return this.state.discardPile[this.state.discardPile.length - 1]; }
+
+  beginRound() {
+    const s = this.state;
+    const next = makeRng((s.seed + BigInt(s.round * 7919)) & M64);
+    const deck = shoe(Rules.deckCount);
+    shuffle(deck, next);
+    let i = 0;
+    for (const p of s.players) {
+      p.hand = deck.slice(i, i + Rules.handSize); i += Rules.handSize;
+      p.foot = deck.slice(i, i + Rules.footSize); i += Rules.footSize;
+      p.hand.sort((a, b) => a.sortKey - b.sortKey);
+      p.inFoot = false; p.melds = []; p.hasOpened = false;
+    }
+    s.discardPile = [];
+    while (i < deck.length) {
+      const c = deck[i++];
+      s.discardPile.push(c);
+      if (c.isNatural) break;
+    }
+    s.stock = deck.slice(i);
+    s.turn = s.round % 2 === 1 ? 0 : 1;
+    s.phase = 'draw'; s.hasDrawnThisTurn = false; s.enteredFootThisTurn = false;
+  }
+
+  advanceRound() {
+    if (this.state.phase !== 'roundOver') return;
+    if (this.state.round >= this.roundCount) { this.state.phase = 'gameOver'; return; }
+    this.state.round += 1;
+    this.beginRound();
+  }
+
+  apply(move) {
+    switch (move.kind) {
+      case 'draw': return this.drawFromStock();
+      case 'takePile': return this.takeDiscardPile(move.naturals);
+      case 'play': return this.play(move.cards, move.targetMeldID ?? null);
+      case 'discard': return this.discard(move.card);
+    }
+    throw new MoveError('unknownMove');
+  }
+
+  drawFromStock() {
+    const s = this.state;
+    if (s.phase !== 'draw') throw new MoveError(s.hasDrawnThisTurn ? 'alreadyDrew' : 'roundNotInPlay');
+    if (s.stock.length < Rules.drawCount) throw new MoveError('stockExhausted');
+    const drawn = s.stock.splice(0, Rules.drawCount);
+    const p = s.players[s.turn];
+    p.hand = p.hand.concat(drawn);
+    p.hand.sort((a, b) => a.sortKey - b.sortKey);
+    s.hasDrawnThisTurn = true;
+    s.phase = 'play';
+  }
+
+  pileTakeNaturals(seat) {
+    const s = this.state;
+    if (s.turn !== seat || s.phase !== 'draw' || s.hasDrawnThisTurn) return null;
+    if (s.stock.length < Rules.drawCount) return null;
+    const p = this.player(seat);
+    if (!p.hasOpened) return null;
+    const top = this.topDiscard;
+    if (!top || !top.isNatural) return null;
+    const matches = p.hand.filter((c) => !c.isWild && c.rank === top.rank);
+    if (matches.length < Rules.pileTakeNaturals) return null;
+    const chosen = matches.slice(0, Rules.pileTakeNaturals);
+    const open = openMeld(p, top.rank);
+    if (open && !canAccept(open, [top].concat(chosen))) return null;
+    return chosen;
+  }
+
+  takeDiscardPile(naturals) {
+    const s = this.state;
+    if (s.phase !== 'draw') throw new MoveError(s.hasDrawnThisTurn ? 'alreadyDrew' : 'roundNotInPlay');
+    if (s.stock.length < Rules.drawCount) throw new MoveError('stockExhausted');
+    const seat = s.turn;
+    const p = this.player(seat);
+    if (!p.hasOpened) throw new MoveError('pileUnavailable', 'not opened');
+    const top = this.topDiscard;
+    if (!top) throw new MoveError('pileUnavailable', 'empty');
+    if (!top.isNatural) throw new MoveError('pileUnavailable', 'not natural');
+    if (naturals.length !== Rules.pileTakeNaturals) throw new MoveError('pileUnavailable', 'count');
+    for (const c of naturals) {
+      if (c.isWild || c.rank !== top.rank) throw new MoveError('pileUnavailable', 'rank');
+      if (!p.hand.some((h) => h.id === c.id)) throw new MoveError('cardNotInHand');
+    }
+    const open = openMeld(p, top.rank);
+    if (open && !canAccept(open, [top].concat(naturals))) throw new MoveError('meldFull');
+
+    const takeCount = Math.min(Rules.pileTakeCount, s.discardPile.length);
+    const taken = s.discardPile.splice(s.discardPile.length - takeCount, takeCount);
+    p.hand = p.hand.concat(taken);
+    p.hand.sort((a, b) => a.sortKey - b.sortKey);
+    s.hasDrawnThisTurn = true;
+    s.phase = 'play';
+    try {
+      this.play([top].concat(naturals), null);
+    } catch (err) {
+      for (const c of taken) {
+        const idx = p.hand.findIndex((h) => h.id === c.id);
+        if (idx >= 0) p.hand.splice(idx, 1);
+      }
+      s.discardPile = s.discardPile.concat(taken);
+      s.hasDrawnThisTurn = false;
+      s.phase = 'draw';
+      throw err;
+    }
+  }
+
+  buildSlots(cards, targetMeldID, seat) {
+    if (!cards.length) throw new MoveError('emptySelection');
+    const p = this.player(seat);
+    const seen = new Set();
+    for (const c of cards) {
+      if (seen.has(c.id)) throw new MoveError('cardNotInHand');
+      seen.add(c.id);
+      if (!p.hand.some((h) => h.id === c.id)) throw new MoveError('cardNotInHand');
+      if (c.isThree) throw new MoveError('threesCannotBeMelded');
+    }
+    const wildCards = cards.filter((c) => c.isWild);
+    const naturalCards = cards.filter((c) => !c.isWild);
+    const grouped = new Map();
+    for (const c of naturalCards) {
+      if (!grouped.has(c.rank)) grouped.set(c.rank, []);
+      grouped.get(c.rank).push(c);
+    }
+    const slots = [];
+    for (const rank of Array.from(grouped.keys()).sort((a, b) => a - b)) {
+      const group = grouped.get(rank);
+      const index = p.melds.findIndex((m) => m.rank === rank && !isComplete(m));
+      if (index >= 0) {
+        const m = p.melds[index];
+        if (m.cards.length + group.length > Rules.bookSize) throw new MoveError('meldFull');
+        slots.push({ meldIndex: index, rank, baseNaturals: naturalCount(m), baseWilds: wildCount(m), naturals: group, wilds: [] });
+      } else {
+        slots.push({ meldIndex: null, rank, baseNaturals: 0, baseWilds: 0, naturals: group, wilds: [] });
+      }
+    }
+    const extraSlots = [];
+    p.melds.forEach((m, index) => {
+      if (isComplete(m)) return;
+      if (slots.some((s) => s.meldIndex === index)) return;
+      extraSlots.push({ meldIndex: index, rank: m.rank, baseNaturals: naturalCount(m), baseWilds: wildCount(m), naturals: [], wilds: [] });
+    });
+
+    const totalNaturals = (s) => s.baseNaturals + s.naturals.length;
+    const totalWilds = (s) => s.baseWilds + s.wilds.length;
+    const total = (s) => totalNaturals(s) + totalWilds(s);
+    const canTakeWild = (s) => Rules.isLegalPartialMeld(totalNaturals(s), totalWilds(s) + 1);
+
+    const pending = wildCards.slice();
+    for (const slot of slots) {
+      if (slot.meldIndex !== null) continue;
+      const needed = Math.max(0, Rules.minimumMeldSize - totalNaturals(slot));
+      if (totalNaturals(slot) < 2) throw new MoveError('meldTooSmall');
+      for (let k = 0; k < needed; k++) {
+        if (!pending.length || !canTakeWild(slot)) throw new MoveError('meldTooSmall');
+        slot.wilds.push(pending.shift());
+      }
+    }
+    while (pending.length) {
+      const wild = pending[0];
+      let chosen = null;
+      if (targetMeldID) {
+        const targetIndex = p.melds.findIndex((m) => m.id === targetMeldID);
+        if (targetIndex >= 0) {
+          const existing = slots.findIndex((s) => s.meldIndex === targetIndex);
+          if (existing >= 0 && canTakeWild(slots[existing])) chosen = existing;
+          else {
+            const spare = extraSlots.findIndex((s) => s.meldIndex === targetIndex);
+            if (spare >= 0 && canTakeWild(extraSlots[spare])) {
+              slots.push(extraSlots.splice(spare, 1)[0]);
+              chosen = slots.length - 1;
+            }
+          }
+        }
+      }
+      if (chosen === null) {
+        let best = null;
+        for (let i = 0; i < slots.length; i++) {
+          if (!canTakeWild(slots[i])) continue;
+          if (best !== null && total(slots[best]) >= total(slots[i])) continue;
+          best = i;
+        }
+        if (best === null) {
+          let bestSpare = null;
+          for (let i = 0; i < extraSlots.length; i++) {
+            if (!canTakeWild(extraSlots[i])) continue;
+            if (bestSpare !== null && total(extraSlots[bestSpare]) >= total(extraSlots[i])) continue;
+            bestSpare = i;
+          }
+          if (bestSpare !== null) { slots.push(extraSlots.splice(bestSpare, 1)[0]); best = slots.length - 1; }
+        }
+        chosen = best;
+      }
+      if (chosen === null) throw new MoveError('wildHasNowhereToGo');
+      slots[chosen].wilds.push(wild);
+      pending.shift();
+    }
+    return slots.filter((s) => s.naturals.length + s.wilds.length > 0);
+  }
+
+  validatedSlots(cards, targetMeldID, seat) {
+    const slots = this.buildSlots(cards, targetMeldID, seat);
+    if (!slots.length) throw new MoveError('emptySelection');
+    for (const s of slots) {
+      const n = s.baseNaturals + s.naturals.length;
+      const w = s.baseWilds + s.wilds.length;
+      if (n + w > Rules.bookSize) throw new MoveError('meldFull');
+      if (w > Rules.maximumWildsPerMeld) throw new MoveError('tooManyWilds');
+      if (!(n > w)) throw new MoveError('tooManyWilds');
+      if (s.meldIndex === null && n + w < Rules.minimumMeldSize) throw new MoveError('meldTooSmall');
+    }
+    const p = this.player(seat);
+    if (!p.hasOpened) {
+      let value = 0;
+      for (const s of slots) {
+        for (const c of s.naturals) value += c.meldValue;
+        for (const c of s.wilds) value += c.meldValue;
+      }
+      if (value < this.minimumToOpen) throw new MoveError('openingRequirement', `${value}/${this.minimumToOpen}`);
+    }
+    return slots;
+  }
+
+  canPlay(cards, targetMeldID, seat) {
+    if (this.state.turn !== seat || this.state.phase !== 'play') return false;
+    const trial = this.clone();
+    try { trial.play(cards, targetMeldID ?? null); return true; } catch { return false; }
+  }
+
+  play(cards, targetMeldID = null) {
+    const s = this.state;
+    if (s.phase !== 'play') throw new MoveError('mustDrawFirst');
+    const seat = s.turn;
+    const slots = this.validatedSlots(cards, targetMeldID, seat);
+    // Work on a copy so a rejection leaves the table untouched, as in Swift.
+    const p = structuredClonePlayer(s.players[seat]);
+    let nextMeldID = s.nextMeldID;
+    for (const slot of slots) {
+      const toAdd = slot.naturals.concat(slot.wilds);
+      if (slot.meldIndex !== null) meldAdd(p.melds[slot.meldIndex], toAdd);
+      else {
+        const sorted = toAdd.slice().sort((a, b) => (a.isWild !== b.isWild ? (a.isWild ? 1 : -1) : a.id - b.id));
+        p.melds.push(makeMeld(nextMeldID++, slot.rank, sorted));
+      }
+      for (const c of toAdd) {
+        const idx = p.hand.findIndex((h) => h.id === c.id);
+        if (idx >= 0) p.hand.splice(idx, 1);
+      }
+    }
+    p.hasOpened = true;
+    p.melds.sort((a, b) => a.rank - b.rank);
+    let pickedUpFoot = false;
+    if (!p.hand.length && !p.inFoot) {
+      p.inFoot = true; p.hand = p.foot; p.foot = [];
+      p.hand.sort((a, b) => a.sortKey - b.sortKey);
+      pickedUpFoot = true;
+    }
+    if (p.inFoot && !p.hand.length) throw new MoveError('cannotEmptyHand');
+    if (p.inFoot && p.hand.length === 1 && !meetsBookRequirement(p)) throw new MoveError('wouldStrandLastCard');
+    s.players[seat] = p;
+    s.nextMeldID = nextMeldID;
+    s.enteredFootThisTurn = s.enteredFootThisTurn || pickedUpFoot;
+  }
+
+  canDiscard(card, seat) {
+    const s = this.state;
+    if (s.phase !== 'play' || s.turn !== seat) return false;
+    const p = this.player(seat);
+    if (!p.hand.some((h) => h.id === card.id)) return false;
+    if (p.hand.length === 1 && p.inFoot) return meetsBookRequirement(p);
+    return true;
+  }
+
+  discard(card) {
+    const s = this.state;
+    if (s.phase !== 'play') throw new MoveError('mustDrawFirst');
+    const seat = s.turn;
+    const p = s.players[seat];
+    const idx = p.hand.findIndex((h) => h.id === card.id);
+    if (idx < 0) throw new MoveError('cardNotInHand');
+    if (p.hand.length === 1 && p.inFoot && !meetsBookRequirement(p)) throw new MoveError('cannotGoOutYet');
+    p.hand.splice(idx, 1);
+    s.discardPile.push(card);
+    let wentOut = false;
+    if (!p.hand.length) {
+      if (p.inFoot) wentOut = true;
+      else {
+        p.inFoot = true; p.hand = p.foot; p.foot = [];
+        p.hand.sort((a, b) => a.sortKey - b.sortKey);
+      }
+    }
+    if (wentOut) this.finishRound(seat, false);
+    else this.endTurn();
+  }
+
+  endTurn() {
+    const s = this.state;
+    s.turn = s.turn === 0 ? 1 : 0;
+    s.phase = 'draw';
+    s.hasDrawnThisTurn = false;
+    s.enteredFootThisTurn = false;
+    if (s.stock.length < Rules.drawCount) this.finishRound(null, true);
+  }
+
+  finishRound(wentOut, stockExhausted) {
+    const s = this.state;
+    const lines = {};
+    for (const seat of [0, 1]) {
+      const p = this.player(seat);
+      const line = {
+        cleanBooks: cleanBooks(p), dirtyBooks: dirtyBooks(p),
+        bookPoints: p.melds.reduce((a, m) => a + bookBonus(m), 0),
+        cardPoints: p.melds.reduce((a, m) => a + cardValue(m), 0),
+        goingOutBonus: wentOut === seat ? Rules.goingOutBonus : 0,
+        penaltyPoints: penaltyValue(p),
+      };
+      line.total = line.bookPoints + line.cardPoints + line.goingOutBonus - line.penaltyPoints;
+      lines[seat] = line;
+    }
+    for (const seat of [0, 1]) this.player(seat).roundScores.push(lines[seat].total);
+    s.results.push({ round: s.round, wentOut, stockExhausted, lines });
+    s.phase = 'roundOver';
+  }
+}
+
+function structuredClonePlayer(p) {
+  return {
+    seat: p.seat, hand: p.hand.slice(), foot: p.foot.slice(), inFoot: p.inFoot,
+    melds: p.melds.map((m) => ({ id: m.id, rank: m.rank, cards: m.cards.slice() })),
+    hasOpened: p.hasOpened, roundScores: p.roundScores.slice(),
+  };
+}
+function structuredCloneState(s) {
+  return {
+    round: s.round, stock: s.stock.slice(), discardPile: s.discardPile.slice(),
+    players: s.players.map(structuredClonePlayer), turn: s.turn, phase: s.phase,
+    hasDrawnThisTurn: s.hasDrawnThisTurn, enteredFootThisTurn: s.enteredFootThisTurn,
+    difficulty: s.difficulty, results: s.results.slice(), seed: s.seed,
+    nextMeldID: s.nextMeldID, minimums: s.minimums.slice(),
+  };
+}
+
+// Mirrors Difficulty.swift exactly.
+const PROFILES = {
+  casual:   { pile: false, pileBar: 99, reserve: 2, reads: false, wildMelds: true },
+  standard: { pile: true,  pileBar: 5,  reserve: 1, reads: false, wildMelds: true },
+  sharp:    { pile: true,  pileBar: 3,  reserve: 0, reads: false, wildMelds: true },
+};
+function profile(d) {
+  if (typeof d === 'object') return d;
+  return PROFILES[d] || PROFILES.standard;
+}
+
+function planTurn(engine, d) {
+  const difficulty = profile(d);
+  const sim = engine.clone();
+  const seat = sim.state.turn;
+  const moves = [];
+  if (sim.state.phase !== 'draw') return moves;
+
+  let took = false;
+  if (difficulty.pile) {
+    const naturals = sim.pileTakeNaturals(seat);
+    if (naturals && wantsPile(sim, seat, naturals, difficulty)) {
+      try { sim.takeDiscardPile(naturals); moves.push({ kind: 'takePile', naturals }); took = true; } catch { took = false; }
+    }
+  }
+  if (!took) {
+    try { sim.drawFromStock(); moves.push({ kind: 'draw' }); } catch { return moves; }
+  }
+
+  let steps = 0;
+  while (steps < 40 && sim.state.phase === 'play') {
+    steps++;
+    const move = nextPlay(sim, seat, difficulty);
+    if (!move) break;
+    try { sim.apply(move); } catch { break; }
+    moves.push(move);
+  }
+
+  if (sim.state.phase === 'play') {
+    const card = chooseDiscard(sim, seat, difficulty);
+    if (card) { try { sim.discard(card); moves.push({ kind: 'discard', card }); } catch { /* ignore */ } }
+  }
+  return moves;
+}
+
+function wantsPile(engine, seat, naturals, difficulty) {
+  const top = engine.topDiscard;
+  if (!top) return false;
+  const p = engine.player(seat);
+  // Racing to go out, or too late to use the cards: seven more cards is a
+  // liability, not a prize.
+  if (p.inFoot && meetsBookRequirement(p)) return false;
+  if (p.inFoot && p.hand.length <= 6) return false;
+  if (engine.state.stock.length < 12) return false;
+  if (engine.state.discardPile.length >= difficulty.pileBar) return true;
+  const open = openMeld(p, top.rank);
+  return !!(open && open.cards.length + 3 >= Rules.bookSize);
+}
+
+function nextPlay(engine, seat, difficulty) {
+  const p = engine.player(seat);
+  return p.hasOpened ? followUpPlay(engine, seat, difficulty) : openingPlay(engine, seat, difficulty);
+}
+
+function naturalGroups(hand) {
+  const grouped = new Map();
+  for (const c of hand) if (c.isNatural) {
+    if (!grouped.has(c.rank)) grouped.set(c.rank, []);
+    grouped.get(c.rank).push(c);
+  }
+  return Array.from(grouped.entries())
+    .map(([rank, cards]) => ({ rank, cards }))
+    .sort((a, b) => (a.cards.length !== b.cards.length ? b.cards.length - a.cards.length : b.rank - a.rank));
+}
+const wildsOf = (hand) => hand.filter((c) => c.isWild).sort((a, b) => a.meldValue - b.meldValue);
+const sum = (cards) => cards.reduce((a, c) => a + c.meldValue, 0);
+
+function openingPlay(engine, seat, difficulty) {
+  const p = engine.player(seat);
+  const target = engine.minimumToOpen;
+  const groups = naturalGroups(p.hand);
+  const spare = wildsOf(p.hand);
+  let chosen = [];
+  let value = 0;
+
+  const naturalCandidates = groups.filter((g) => g.cards.length >= Rules.minimumMeldSize)
+    .sort((a, b) => {
+      const lv = sum(a.cards.slice(0, Rules.bookSize));
+      const rv = sum(b.cards.slice(0, Rules.bookSize));
+      return lv !== rv ? rv - lv : b.rank - a.rank;
+    });
+  for (const c of naturalCandidates) {
+    if (value >= target) break;
+    const cards = c.cards.slice(0, Rules.bookSize);
+    chosen = chosen.concat(cards);
+    value += sum(cards);
+  }
+
+  if (value < target && difficulty.wildMelds) {
+    const pairs = groups.filter((g) => g.cards.length === 2).sort((a, b) => b.rank - a.rank);
+    for (const pair of pairs) {
+      if (value >= target) break;
+      if (!spare.length) break;
+      const wild = spare.shift();
+      chosen = chosen.concat(pair.cards, [wild]);
+      value += sum(pair.cards) + wild.meldValue;
+    }
+    while (value < target && spare.length && chosen.length) {
+      const wild = spare.shift();
+      const trial = chosen.concat([wild]);
+      if (!engine.canPlay(trial, null, seat)) break;
+      chosen = trial;
+      value += wild.meldValue;
+    }
+  }
+  if (value < target || !chosen.length) return null;
+  if (!engine.canPlay(chosen, null, seat)) return null;
+  return { kind: 'play', cards: chosen, targetMeldID: null };
+}
+
+function followUpPlay(engine, seat, difficulty) {
+  const p = engine.player(seat);
+  const hand = p.hand;
+  const groups = naturalGroups(hand);
+  const spareWilds = wildsOf(hand);
+  // Wilds are worth hoarding early and worth spending once the round is closing
+  // or the foot is in play — a wild left in hand at the end scores nothing.
+  let reserve = difficulty.reserve;
+  if (p.inFoot && p.hand.length <= 10) reserve = 0;
+  if (engine.state.stock.length < 25) reserve = 0;
+  const needsDirty = dirtyBooks(p) < Rules.dirtyBooksToGoOut;
+  const needsClean = cleanBooks(p) < Rules.cleanBooksToGoOut;
+  const candidates = [];
+
+  for (const meld of p.melds) {
+    if (isComplete(meld)) continue;
+    const matching = hand.filter((c) => !c.isWild && c.rank === meld.rank);
+    if (matching.length) {
+      const room = remainingCapacity(meld);
+      const take = matching.slice(0, room);
+      const completes = meld.cards.length + take.length >= Rules.bookSize;
+      let score = sum(take) + (completes ? (isClean(meld) ? 900 : 700) : 60);
+      candidates.push({ cards: take, target: meld.id, score });
+      if (take.length > 1 && !completes) candidates.push({ cards: take.slice(0, 1), target: meld.id, score: score - 30 });
+    }
+    const usableWilds = Math.max(0, spareWilds.length - reserve);
+    if (usableWilds > 0) {
+      const needed = remainingCapacity(meld);
+      const head = wildHeadroom(meld);
+      const wildsToClose = Math.min(needed, head);
+      const naturalsAvailable = matching.length;
+      if (wildsToClose > 0 && wildsToClose <= usableWilds && wildsToClose === needed) {
+        const wasteful = isClean(meld) && (naturalsAvailable >= needed || !needsDirty);
+        if (!wasteful) {
+          const pick = spareWilds.slice(0, wildsToClose);
+          candidates.push({ cards: pick, target: meld.id, score: 650 + sum(pick) });
+        }
+      } else if (needsDirty && !isClean(meld) && meld.cards.length >= 4 && head > 0) {
+        const pick = spareWilds.slice(0, 1);
+        if (pick.length) candidates.push({ cards: pick, target: meld.id, score: 120 });
+      }
+    }
+  }
+
+  for (const g of groups) {
+    if (openMeld(p, g.rank)) continue;
+    if (g.cards.length >= Rules.minimumMeldSize) {
+      const cards = g.cards.slice(0, Rules.bookSize);
+      let score = sum(cards) + 80;
+      if (cards.length >= Rules.bookSize) score += needsClean ? 900 : 500;
+      candidates.push({ cards, target: null, score });
+    } else if (g.cards.length === 2 && difficulty.wildMelds && spareWilds.length > reserve) {
+      const cards = g.cards.concat([spareWilds[0]]);
+      candidates.push({ cards, target: null, score: sum(cards) - 40 });
+    }
+  }
+
+  candidates.sort((a, b) => (a.score !== b.score ? b.score - a.score : b.cards.length - a.cards.length));
+  for (const c of candidates) {
+    if (!c.cards.length) continue;
+    if (engine.canPlay(c.cards, c.target, seat)) return { kind: 'play', cards: c.cards, targetMeldID: c.target };
+  }
+  return null;
+}
+
+function chooseDiscard(engine, seat, difficulty) {
+  const p = engine.player(seat);
+  const opp = engine.player(seat === 0 ? 1 : 0);
+  const legal = p.hand.filter((c) => engine.canDiscard(c, seat));
+  if (!legal.length) return null;
+  const counts = new Map();
+  for (const c of p.hand) if (!c.isWild) counts.set(c.rank, (counts.get(c.rank) || 0) + 1);
+  const endgame = engine.state.stock.length < 20;
+  let best = null; let bestScore = -Infinity;
+  for (const card of legal) {
+    let score = 0;
+    if (card.isRedThree) score = 100000;
+    else if (card.isThree) score = 50000;
+    else if (card.isWild) score = -100000;
+    else {
+      const count = counts.get(card.rank) || 0;
+      if (count <= 1) score += 400; else if (count === 2) score += 120; else score -= 400;
+      if (openMeld(p, card.rank)) score -= 600;
+      if (difficulty.wildMelds) {
+        if (p.melds.some((m) => m.rank === card.rank && isComplete(m))) score += 150;
+        if (openMeld(opp, card.rank)) score -= 250;
+      }
+      if (difficulty.reads && opp.melds.some((m) => m.rank === card.rank)) score -= 120;
+      score += endgame ? card.penaltyValue : -card.meldValue;
+    }
+    if (score > bestScore || (score === bestScore && card.id < (best ? best.id : Infinity))) {
+      bestScore = score; best = card;
+    }
+  }
+  return best || legal[0];
+}
+
+/* ==================================================================== table
+   Everything below is presentation. The rules above never learn that a screen
+   exists, and the screen never decides what is legal: it asks. */
+
+/* The suits are drawn, not typed. Typed as characters they fall back to the
+   colour-emoji font on many systems, which paints a tile behind the pip. */
+const SUIT_PATH = {
+  spades:   '<path d="M50 5C50 5 9 36 9 58c0 13 10 22 22 22 8 0 14-4 17-10 0 13-5 21-14 27h32c-9-6-14-14-14-27 3 6 9 10 17 10 12 0 22-9 22-22C91 36 50 5 50 5Z"/>',
+  hearts:   '<path d="M50 95S8 63 8 36C8 20 20 7 35 7c8 0 13 4 15 10 2-6 7-10 15-10 15 0 27 13 27 29 0 27-42 59-42 59Z"/>',
+  diamonds: '<path d="M50 3 87 50 50 97 13 50Z"/>',
+  clubs:    '<circle cx="50" cy="27" r="20"/><circle cx="24" cy="59" r="20"/><circle cx="76" cy="59" r="20"/><path d="M44 60c0 19-4 29-12 37h36c-8-8-12-18-12-37Z"/>',
+};
+const STAR_PATH = '<path d="M50 6 61 38h34L67 58l11 32-28-20-28 20 11-32L5 38h34Z"/>';
+const suitMark = (suit, cls) => `<svg class="m ${cls}" viewBox="0 0 100 100" aria-hidden="true">${SUIT_PATH[suit]}</svg>`;
+const LABEL = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A', 15: 'JK' };
+const SPOKEN = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight',
+                 9: 'nine', 10: 'ten', 11: 'jack', 12: 'queen', 13: 'king', 14: 'ace', 15: 'joker' };
+
+/* Pip positions as percentages of the card face, with the lower half turned
+   through 180 degrees the way a printed card does it. */
+const PIPS = {
+  2:  [[50, 21], [50, 79, 1]],
+  3:  [[50, 21], [50, 50], [50, 79, 1]],
+  4:  [[36, 21], [64, 21], [36, 79, 1], [64, 79, 1]],
+  5:  [[36, 21], [64, 21], [50, 50], [36, 79, 1], [64, 79, 1]],
+  6:  [[36, 21], [64, 21], [36, 50], [64, 50], [36, 79, 1], [64, 79, 1]],
+  7:  [[36, 21], [64, 21], [50, 35], [36, 50], [64, 50], [36, 79, 1], [64, 79, 1]],
+  8:  [[36, 21], [64, 21], [50, 35], [36, 50], [64, 50], [50, 65, 1], [36, 79, 1], [64, 79, 1]],
+  9:  [[36, 21], [64, 21], [36, 40], [64, 40], [50, 50], [36, 60, 1], [64, 60, 1], [36, 79, 1], [64, 79, 1]],
+  10: [[36, 21], [64, 21], [50, 30], [36, 40], [64, 40], [36, 60, 1], [64, 60, 1], [50, 70, 1], [36, 79, 1], [64, 79, 1]],
+};
+
+const rankLabel = (r) => LABEL[r] || String(r);
+const cardName = (c) => (c.rank === 15
+  ? (c.suit === 'hearts' ? 'red joker' : 'black joker')
+  : `${SPOKEN[c.rank]} of ${c.suit}`);
+
+function cardFace(card) {
+  const star = `<svg class="m s" viewBox="0 0 100 100" aria-hidden="true">${STAR_PATH}</svg>`;
+  const mark = card.rank === 15 ? star : suitMark(card.suit, 's');
+  const idx = (cls) => `<span class="idx ${cls}"><span class="r">${rankLabel(card.rank)}</span>${mark}</span>`;
+  let middle = '';
+  if (card.rank === 15) {
+    middle = `<span class="jok"><svg class="m star" viewBox="0 0 100 100" aria-hidden="true">${STAR_PATH}</svg><span class="w">JOKER</span></span>`;
+  } else if (card.rank >= 11 && card.rank <= 13) {
+    middle = `<span class="court"><span class="l">${rankLabel(card.rank)}</span>${suitMark(card.suit, 's')}</span>`;
+  } else if (card.rank === 14) {
+    middle = `<span class="pips"><span class="pip centre" style="left:50%;top:50%">${suitMark(card.suit, 'p')}</span></span>`;
+  } else {
+    const spots = (PIPS[card.rank] || []).map(([x, y, f]) =>
+      `<span class="pip${f ? ' flip' : ''}" style="left:${x}%;top:${y}%">${suitMark(card.suit, 'p')}</span>`).join('');
+    middle = `<span class="pips">${spots}</span>`;
+  }
+  return idx('tl') + idx('br') + middle;
+}
+
+function cardNode(card, { mini = false, pile = false, button = false } = {}) {
+  const el = document.createElement(button ? 'button' : 'div');
+  if (button) el.type = 'button';
+  el.className = 'card'
+    + (isRedSuitCard(card) ? ' red' : '')
+    + (card.isWild ? ' wild' : '')
+    + (mini ? ' mini' : '')
+    + (pile ? ' pile' : '');
+  el.innerHTML = cardFace(card);
+  el.setAttribute('aria-label', cardName(card));
+  return el;
+}
+const isRedSuitCard = (c) => c.suit === 'hearts' || c.suit === 'diamonds';
+
+/* ------------------------------------------------------------------ state */
+const SAVE_KEY = 'handfoot.save.v1';
+let PACE = 780;   /* how long the table pauses between the opponent's moves */
+
+let engine = null;
+let picked = new Set();
+let thinking = false;
+let note = '';
+let noteIsWarning = false;
+let dealing = false;
+
+const $ = (id) => document.getElementById(id);
+const S = () => engine.state;
+const me = () => engine.player(0);
+const them = () => engine.player(1);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function engineFromState(state) {
+  const e = Object.create(Engine.prototype);
+  e.state = state;
+  return e;
+}
+
+function save() {
+  try {
+    const s = S();
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ ...s, seed: s.seed.toString() }));
+  } catch (err) { /* a game that will not save is not worth interrupting play over */ }
+}
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !s.players || s.phase === 'gameOver' || !Array.isArray(s.minimums)) return null;
+    s.seed = BigInt(s.seed);
+    return s;
+  } catch (err) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (err) { /* nothing to clear */ }
+}
+
+function say(text, warn = false) { note = text; noteIsWarning = !!warn; }
+
+/* ------------------------------------------------------------------ moves */
+function attempt(fn) {
+  const wasInFoot = me().inFoot;
+  try {
+    fn();
+  } catch (err) {
+    say(explain(err), true);
+    render();
+    return false;
+  }
+  picked.clear();
+  say(!wasInFoot && me().inFoot ? 'Your hand is clear — you have picked up your foot.' : '');
+  save();
+  render();
+  if (S().phase === 'roundOver') { showRound(); return true; }
+  runOpponent();
+  return true;
+}
+
+function explain(err) {
+  const min = engine.minimumToOpen;
+  switch (err && err.kind) {
+    case 'openingRequirement': return `Your first meld this round must be worth ${min}. That selection is worth ${valueOfPicked() ?? 0}.`;
+    case 'meldTooSmall':       return 'A meld needs three cards, and at least two of them natural.';
+    case 'tooManyWilds':       return 'A meld holds at most two wilds, and never more wilds than naturals.';
+    case 'wildHasNowhereToGo': return 'There is no meld that wild card can join.';
+    case 'meldFull':           return 'That rank is already a finished book.';
+    case 'threesCannotBeMelded': return 'Threes can never be melded.';
+    case 'cannotEmptyHand':    return 'Keep a card back to discard — you cannot play your hand empty.';
+    case 'wouldStrandLastCard': return 'Play one fewer card. You would be left holding a card you cannot yet discard.';
+    case 'cannotGoOutYet':     return 'You need a clean book and a dirty book before you can go out.';
+    case 'stockExhausted':     return 'The stock is empty.';
+    case 'emptySelection':     return 'Select some cards first.';
+    default:                   return 'That is not a legal play.';
+  }
+}
+
+function pickedCards() { return me().hand.filter((c) => picked.has(c.id)); }
+
+function valueOfPicked() {
+  const cards = pickedCards();
+  if (!cards.length) return null;
+  try {
+    const slots = engine.buildSlots(cards, null, 0);
+    let v = 0;
+    for (const s of slots) { for (const c of s.naturals) v += c.meldValue; for (const c of s.wilds) v += c.meldValue; }
+    return v;
+  } catch (err) { return null; }
+}
+
+const canLayDown = (target = null) => pickedCards().length > 0 && engine.canPlay(pickedCards(), target, 0);
+function canDiscardPicked() {
+  const cards = pickedCards();
+  return cards.length === 1 && engine.canDiscard(cards[0], 0);
+}
+function isGoingOut() {
+  const cards = pickedCards();
+  const p = me();
+  return cards.length === 1 && p.inFoot && p.hand.length === 1 && meetsBookRequirement(p);
+}
+
+/* --------------------------------------------------------------- opponent */
+function narrate(move) {
+  switch (move.kind) {
+    case 'draw': return 'The opponent drew two.';
+    case 'takePile': return `The opponent claimed the pile on the ${SPOKEN[move.naturals[0].rank]}s.`;
+    case 'discard': return `The opponent discarded the ${cardName(move.card)}.`;
+    case 'play': {
+      const ranks = [...new Set(move.cards.filter((c) => !c.isWild).map((c) => SPOKEN[c.rank] + 's'))];
+      if (!ranks.length) return 'The opponent added a wild card.';
+      return `The opponent laid down ${ranks.join(' and ')}.`;
+    }
+    default: return '';
+  }
+}
+
+async function runOpponent() {
+  if (thinking || S().turn !== 1) return;
+  if (S().phase !== 'draw' && S().phase !== 'play') return;
+  thinking = true;
+  render();
+  await sleep(PACE);
+  for (const move of planTurn(engine, S().difficulty)) {
+    try { engine.apply(move); } catch (err) { break; }
+    say(narrate(move));
+    save();
+    render();
+    if (S().phase === 'roundOver') break;
+    await sleep(PACE);
+  }
+  /* A planner that stopped short would leave the table waiting on a player who
+     is not going to move, so the turn is always closed here. */
+  if (S().phase === 'play') {
+    const out = them().hand.find((c) => engine.canDiscard(c, 1));
+    if (out) { try { engine.discard(out); say(narrate({ kind: 'discard', card: out })); } catch (err) { /* nothing legal left */ } }
+  }
+  thinking = false;
+  save();
+  render();
+  if (S().phase === 'roundOver') { await sleep(PACE); showRound(); }
+}
+
+/* ----------------------------------------------------------------- render */
+function meldNode(meld, owner) {
+  const wrap = document.createElement('div');
+  const clean = isClean(meld);
+  wrap.className = 'meld' + (isComplete(meld) ? ' book' : '') + (isComplete(meld) && clean ? ' clean' : '');
+  const fan = document.createElement('div');
+  fan.className = 'fan';
+  for (const card of meld.cards) fan.appendChild(cardNode(card, { mini: true }));
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  tag.textContent = isComplete(meld)
+    ? (clean ? 'Clean book · 500' : 'Dirty book · 300')
+    : `${meld.cards.length} of ${Rules.bookSize}${clean ? ' · clean' : ''}`;
+  wrap.append(fan, tag);
+  wrap.setAttribute('aria-label',
+    `${SPOKEN[meld.rank]}s, ${meld.cards.length} cards, ${tag.textContent}`);
+
+  if (owner === 0 && picked.size && myTurn() && canLayDown(meld.id)) {
+    wrap.classList.add('droppable');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'button');
+    const drop = () => attempt(() => engine.play(pickedCards(), meld.id));
+    wrap.addEventListener('click', drop);
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop(); } });
+  }
+  return wrap;
+}
+
+function fillRail(el, melds, owner, emptyText) {
+  el.textContent = '';
+  if (!melds.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = emptyText;
+    el.appendChild(p);
+    return;
+  }
+  for (const meld of melds) el.appendChild(meldNode(meld, owner));
+}
+
+const myTurn = () => S().turn === 0 && !thinking && (S().phase === 'draw' || S().phase === 'play');
+
+function actionButton(label, sub, kind, enabled, onClick) {
+  const b = document.createElement('button');
+  b.className = 'act' + (kind === 'primary' ? ' primary' : '');
+  b.type = 'button';
+  b.disabled = !enabled;
+  b.innerHTML = sub ? `${label} <span class="sub">${sub}</span>` : label;
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function renderActions() {
+  const bar = $('actions');
+  bar.textContent = '';
+  if (!myTurn()) {
+    bar.innerHTML = '<div class="waiting"><span class="dot"></span><span class="dot"></span><span class="dot"></span>The opponent is playing</div>';
+    return;
+  }
+  if (S().phase === 'draw') {
+    bar.appendChild(actionButton('Draw two', '', 'primary', S().stock.length >= Rules.drawCount,
+      () => attempt(() => engine.drawFromStock())));
+    const claim = engine.pileTakeNaturals(0);
+    if (claim) {
+      bar.appendChild(actionButton('Take the pile', String(S().discardPile.length), 'ghost', true,
+        () => attempt(() => engine.takeDiscardPile(claim))));
+    }
+    return;
+  }
+  const worth = valueOfPicked();
+  const layable = canLayDown();
+  bar.appendChild(actionButton('Lay down', layable && worth !== null ? String(worth) : '', 'primary', layable,
+    () => attempt(() => engine.play(pickedCards(), null))));
+  const out = isGoingOut();
+  bar.appendChild(actionButton(out ? 'Go out' : 'Discard', '', out ? 'primary' : 'ghost', canDiscardPicked(),
+    () => attempt(() => engine.discard(pickedCards()[0]))));
+}
+
+function renderHand() {
+  const hand = $('hand');
+  hand.textContent = '';
+  const p = me();
+  $('handTitle').textContent = p.inFoot ? 'Your foot' : 'Your hand';
+  $('handStat').textContent = `${p.hand.length} cards`;
+  p.hand.forEach((card, i) => {
+    const el = cardNode(card, { button: true });
+    el.classList.add('pickable');
+    if (picked.has(card.id)) el.classList.add('chosen');
+    el.style.animationDelay = `${Math.min(i, 22) * 26}ms`;
+    el.setAttribute('aria-pressed', picked.has(card.id) ? 'true' : 'false');
+    el.addEventListener('click', () => {
+      if (picked.has(card.id)) picked.delete(card.id); else picked.add(card.id);
+      say('');
+      render();
+    });
+    hand.appendChild(el);
+  });
+  hand.parentElement.classList.toggle('deal', dealing);
+}
+
+function render() {
+  const s = S();
+  const p = me();
+  const o = them();
+
+  $('chip').innerHTML =
+    `<span class="long">Round <b>${s.round}</b> of ${engine.roundCount} &nbsp;·&nbsp; open at <b>${engine.minimumToOpen}</b></span>`
+    + `<span class="short">R<b>${s.round}</b>/${engine.roundCount} · <b>${engine.minimumToOpen}</b></span>`;
+  const mine = p.roundScores.reduce((a, b) => a + b, 0);
+  const theirs = o.roundScores.reduce((a, b) => a + b, 0);
+  $('scoreYou').innerHTML = `<span>You</span><b>${mine}</b>`;
+  $('scoreThem').innerHTML = `<span>Them</span><b>${theirs}</b>`;
+  $('scoreYou').classList.toggle('ahead', mine >= theirs);
+  $('scoreThem').classList.toggle('ahead', theirs >= mine);
+
+  $('themStat').textContent =
+    `${o.hand.length} in ${o.inFoot ? 'the foot' : 'hand'} · ${cleanBooks(o)} clean, ${dirtyBooks(o)} dirty`;
+  $('themThink').textContent = thinking ? 'thinking…' : '';
+  $('youStat').textContent =
+    `${cleanBooks(p)} clean, ${dirtyBooks(p)} dirty · ${p.inFoot ? 'in your foot' : `foot of ${p.foot.length} face down`}`;
+
+  fillRail($('themMelds'), o.melds, 1, 'Nothing down yet.');
+  fillRail($('youMelds'), p.melds, 0,
+    `Nothing down yet. Your opening meld this round must be worth ${engine.minimumToOpen}, laid down in one go.`);
+
+  $('stockLabel').textContent = `Stock ${s.stock.length}`;
+  $('discardLabel').textContent = `Pile ${s.discardPile.length}`;
+  const stockBtn = $('btnStock');
+  stockBtn.disabled = !(myTurn() && s.phase === 'draw' && s.stock.length >= Rules.drawCount);
+  $('stockPile').classList.toggle('live', myTurn() && s.phase === 'draw');
+
+  const claim = myTurn() ? engine.pileTakeNaturals(0) : null;
+  const discardBtn = $('btnDiscard');
+  discardBtn.textContent = '';
+  const top = engine.topDiscard;
+  if (top) {
+    const node = cardNode(top, { pile: true });
+    node.classList.add('fresh');
+    discardBtn.appendChild(node);
+    discardBtn.setAttribute('aria-label', claim
+      ? `Claim the pile on the ${SPOKEN[top.rank]}s`
+      : `Discard pile, top card the ${cardName(top)}`);
+  } else {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    discardBtn.appendChild(slot);
+    discardBtn.setAttribute('aria-label', 'The discard pile is empty');
+  }
+  discardBtn.disabled = !claim;
+  $('discardPile').classList.toggle('live', !!claim);
+
+  const turn = $('turnLine');
+  turn.textContent = myTurn()
+    ? (s.phase === 'draw' ? 'Your turn — draw' : 'Your turn — play')
+    : 'The opponent’s turn';
+  turn.className = 'turn ' + (myTurn() ? 'mine' : 'theirs');
+
+  const sayEl = $('sayLine');
+  sayEl.className = 'say' + (noteIsWarning ? ' warn' : '');
+  if (note) {
+    sayEl.textContent = note;
+  } else if (!myTurn()) {
+    sayEl.textContent = 'Watching.';
+  } else if (s.phase === 'draw') {
+    sayEl.textContent = claim
+      ? `You can claim the pile with your two ${SPOKEN[engine.topDiscard.rank]}s, or draw two from the stock.`
+      : 'Draw two cards from the stock to begin your turn.';
+  } else if (!picked.size) {
+    sayEl.textContent = p.hasOpened
+      ? 'Pick cards to lay down, or one card to discard.'
+      : `Pick every card of your opening meld at once — it must total ${engine.minimumToOpen}.`;
+  } else {
+    const worth = valueOfPicked();
+    sayEl.textContent = worth === null
+      ? 'Those cards do not form a meld.'
+      : `${pickedCards().length} selected, worth ${worth}.` + (canLayDown() ? '' : ' Not a legal lay-down yet.');
+  }
+
+  renderHand();
+  renderActions();
+}
+
+/* --------------------------------------------------------------- overlays */
+function sheet(veil, html) {
+  veil.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  veil.hidden = false;
+  const focusable = veil.querySelector('button');
+  if (focusable) focusable.focus();
+}
+function closeVeil(veil) { veil.hidden = true; }
+
+let choiceDifficulty = 'standard';
+let choiceLength = 'full';
+
+const DIFFICULTY_COPY = {
+  casual:   ['Casual', 'Hoards its wild cards and never claims the discard pile.'],
+  standard: ['Standard', 'Claims a worthwhile pile and spends wilds to finish books.'],
+  sharp:    ['Sharp', 'Spends every wild where it scores and claims the pile on the slightest excuse.'],
+};
+const LENGTH_COPY = {
+  full:  ['Full match', 'Four rounds, opening at 50, 90, 120 then 150.'],
+  quick: ['Quick match', 'Two rounds, opening at 50 then 120.'],
+};
+
+function showMenu(firstRun) {
+  const opts = (name, copy, current) => Object.entries(copy).map(([key, [t, d]]) => `
+    <button class="opt" role="radio" aria-checked="${key === current}" data-group="${name}" data-key="${key}">
+      <span class="mark"></span><span><span class="t">${t}</span><span class="d">${d}</span></span>
+    </button>`).join('');
+  const resumable = !firstRun && S().phase !== 'gameOver';
+  sheet($('veilMenu'), `
+    <p class="kicker">A canasta cousin, head to head</p>
+    <h2>Hand and Foot</h2>
+    <p>Eleven cards in your hand and eleven more face down in your foot. Build melds of
+       matching cards into books of seven, empty both, and be first out.</p>
+    <h3>Opponent</h3>
+    <div class="opts" role="radiogroup" aria-label="Opponent">${opts('difficulty', DIFFICULTY_COPY, choiceDifficulty)}</div>
+    <h3>Match</h3>
+    <div class="opts" role="radiogroup" aria-label="Match length">${opts('length', LENGTH_COPY, choiceLength)}</div>
+    <button class="cta" data-act="new">Deal a new game</button>
+    ${resumable ? '<button class="ghost" data-act="resume">Back to the game in progress</button>' : ''}
+    <button class="ghost" data-act="rules">How to play</button>
+  `);
+}
+
+function showRules() {
+  const mins = S() ? S().minimums.join(', ') : Rules.roundMinimums.join(', ');
+  const item = (b, rest) => `<li><span><b>${b}</b> ${rest}</span></li>`;
+  sheet($('veilRules'), `
+    <p class="kicker">The rules this game plays by</p>
+    <h2>How to play</h2>
+    <p>House rules for Hand and Foot vary enormously. These are the ones enforced here.</p>
+    <div class="rules">
+      <h3>The deal</h3>
+      <ul>
+        ${item('Three decks', 'shuffled together, jokers included.')}
+        ${item('Eleven cards', 'to your hand and eleven face down to your foot. Play the hand first; when it empties, the foot becomes your hand.')}
+      </ul>
+      <h3>Your turn</h3>
+      <ul>
+        ${item('Draw two', 'from the stock.')}
+        ${item('Or claim the pile', `once you are on the board: take the top ${Rules.pileTakeCount} cards and immediately meld the top one with two matching naturals from your hand.`)}
+        ${item('Lay down', 'as much as you like, then discard one card to end the turn.')}
+      </ul>
+      <h3>Melds and books</h3>
+      <ul>
+        ${item('Three or more', 'cards of one rank. Suits are irrelevant.')}
+        ${item('Jokers and twos are wild.', 'A meld holds at most two of them, and never more wilds than natural cards.')}
+        ${item('At seven cards', 'a meld becomes a book and closes. No wilds in it is a clean book, worth 500; with wilds it is dirty, worth 300.')}
+        ${item('Threes never meld.', 'A red three left in your hand costs 300, a black three 5.')}
+      </ul>
+      <h3>Getting on the board</h3>
+      <ul>
+        ${item('Your first lay-down', `of a round must clear the round minimum in a single action — so select every card of it at once. Minimums: ${mins}.`)}
+      </ul>
+      <h3>Going out</h3>
+      <ul>
+        ${item('You need', 'to be in your foot, to hold at least one clean book and one dirty book, and to play down to a single card and discard it. Worth 100.')}
+        ${item('If the stock runs out first', 'the round ends there and nobody takes the bonus.')}
+      </ul>
+      <h3>Scoring</h3>
+      <ul>
+        ${item('Melded cards count for you', 'joker 50, two 20, ace 20, king down to eight 10, seven down to four 5.')}
+        ${item('Cards left behind count against you', 'at the same values, and a red three at 300.')}
+      </ul>
+    </div>
+    <button class="cta" data-act="close">Back to the table</button>
+  `);
+}
+
+function scoreBlock(title, line, wentOut) {
+  const row = (label, hint, value) => `
+    <div class="ln"><span>${label}</span>${hint ? `<span class="g">${hint}</span>` : ''}
+      <span class="n${value < 0 ? ' neg' : ''}">${value > 0 ? '+' : ''}${value}</span></div>`;
+  return `<div class="card-score">
+    <div class="top">
+      <span class="n">${title}</span>
+      ${wentOut ? '<span class="out">went out</span>' : ''}
+      <span class="v ${line.total >= 0 ? 'pos' : 'neg'}">${line.total}</span>
+    </div>
+    ${row('Books', `${line.cleanBooks} clean, ${line.dirtyBooks} dirty`, line.bookPoints)}
+    ${row('Cards melded', '', line.cardPoints)}
+    ${line.goingOutBonus ? row('Going out', '', line.goingOutBonus) : ''}
+    ${row('Left in hand and foot', '', -line.penaltyPoints)}
+  </div>`;
+}
+
+function showRound() {
+  const result = S().results[S().results.length - 1];
+  if (!result) return;
+  const last = S().round >= engine.roundCount;
+  const headline = result.stockExhausted ? 'The stock ran out'
+    : result.wentOut === 0 ? 'You went out' : 'The opponent went out';
+  sheet($('veilRound'), `
+    <p class="kicker">Round ${result.round} of ${engine.roundCount}</p>
+    <h2>${headline}</h2>
+    <div class="tally">
+      ${scoreBlock('You', result.lines[0], result.wentOut === 0)}
+      ${scoreBlock('Opponent', result.lines[1], result.wentOut === 1)}
+    </div>
+    <button class="cta" data-act="next">${last ? 'See the final result' : 'Deal the next round'}</button>
+  `);
+}
+
+function showResult() {
+  const mine = me().roundScores;
+  const theirs = them().roundScores;
+  const a = mine.reduce((x, y) => x + y, 0);
+  const b = theirs.reduce((x, y) => x + y, 0);
+  const headline = a === b ? 'A dead heat' : a > b ? 'You win' : 'The machine wins';
+  const rows = mine.map((v, i) =>
+    `<tr><td>Round ${i + 1}</td><td>${v}</td><td>${theirs[i] ?? 0}</td></tr>`).join('');
+  sheet($('veilRound'), `
+    <p class="kicker">Final score</p>
+    <h2>${headline}</h2>
+    <table class="rounds">
+      <thead><tr><th></th><th>You</th><th>Them</th></tr></thead>
+      <tbody>${rows}<tr class="sum"><td>Match</td><td>${a}</td><td>${b}</td></tr></tbody>
+    </table>
+    <button class="cta" data-act="again">Play again</button>
+    <button class="ghost" data-act="menu">Change the settings</button>
+  `);
+}
+
+/* ------------------------------------------------------------------ start */
+function newGame(difficulty, length) {
+  const mins = length === 'quick' ? [Rules.roundMinimums[0], Rules.roundMinimums[2]] : Rules.roundMinimums;
+  const seed = BigInt(Date.now()) * 1000003n + BigInt(Math.floor(Math.random() * 1000003));
+  engine = new Engine(difficulty, seed, mins);
+  picked.clear();
+  thinking = false;
+  say('');
+  flashDeal();
+  save();
+  render();
+  runOpponent();
+}
+
+function flashDeal() {
+  dealing = true;
+  setTimeout(() => { dealing = false; const h = $('hand'); if (h) h.parentElement.classList.remove('deal'); }, 700);
+}
+
+document.addEventListener('click', (event) => {
+  const opt = event.target.closest('.opt');
+  if (opt) {
+    if (opt.dataset.group === 'difficulty') choiceDifficulty = opt.dataset.key;
+    else choiceLength = opt.dataset.key;
+    showMenu(!engine || S().phase === 'gameOver');
+    return;
+  }
+  const act = event.target.closest('[data-act]');
+  if (!act) return;
+  switch (act.dataset.act) {
+    case 'new':
+      closeVeil($('veilMenu')); closeVeil($('veilRound'));
+      newGame(choiceDifficulty, choiceLength);
+      break;
+    case 'resume': closeVeil($('veilMenu')); break;
+    case 'rules': showRules(); break;
+    case 'close': closeVeil($('veilRules')); break;
+    case 'next': {
+      engine.advanceRound();
+      picked.clear();
+      say('');
+      if (S().phase === 'gameOver') { clearSaved(); showResult(); }
+      else { closeVeil($('veilRound')); flashDeal(); save(); render(); runOpponent(); }
+      break;
+    }
+    case 'again':
+      closeVeil($('veilRound'));
+      newGame(choiceDifficulty, choiceLength);
+      break;
+    case 'menu': closeVeil($('veilRound')); showMenu(true); break;
+    default: break;
+  }
+});
+
+$('btnStock').addEventListener('click', () => attempt(() => engine.drawFromStock()));
+$('btnDiscard').addEventListener('click', () => {
+  const claim = engine.pileTakeNaturals(0);
+  if (claim) attempt(() => engine.takeDiscardPile(claim));
+});
+$('btnRules').addEventListener('click', showRules);
+$('btnMenu').addEventListener('click', () => showMenu(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  for (const id of ['veilRules', 'veilMenu']) if (!$(id).hidden) { closeVeil($(id)); return; }
+});
+
+const saved = loadSaved();
+if (saved) {
+  engine = engineFromState(saved);
+  choiceDifficulty = saved.difficulty;
+  choiceLength = saved.minimums.length === 2 ? 'quick' : 'full';
+  render();
+  runOpponent();
+} else {
+  engine = new Engine('standard', 1n);
+  render();
+  showMenu(true);
+}
+</script>
