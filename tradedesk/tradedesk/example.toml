@@ -1,0 +1,84 @@
+# Tradedesk configuration. Copy to ./tradedesk.toml (`tradedesk init`) and edit.
+# Profile edits made in the dashboard are saved to <state_dir>/profile.json and
+# layered on top of the [profile] table below.
+
+state_dir = "state"
+
+[data]
+# yahoo     - free daily bars via yfinance (pip install "tradedesk[yahoo]")
+# alpaca    - Alpaca market data (needs ALPACA_KEY_ID / ALPACA_SECRET_KEY)
+# csv       - one file per symbol in csv_dir: Date,Open,High,Low,Close,Volume
+# synthetic - generated prices for offline demos. NEVER trade real money on these.
+provider = "yahoo"
+benchmark = "SPY"
+lookback_years = 6
+csv_dir = "data"
+cost_bps = 5          # assumed round-trip-ish cost per unit of turnover, in basis points
+oos_fraction = 0.3    # last 30% of history is held out for out-of-sample scoring
+
+# ---------------------------------------------------------------------------
+# Your bias and objectives. These shape which strategies are trusted, how
+# scores are tilted, and how positions are sized.
+# ---------------------------------------------------------------------------
+[profile]
+risk_tolerance = "moderate"   # conservative | moderate | aggressive
+objective = "growth"          # growth | income | preservation | balanced
+horizon = "swing"             # day | swing | position | long
+market_bias = 0.2             # -1 (very bearish) .. 0 (neutral) .. +1 (very bullish)
+allow_short = false           # never applies to cash accounts
+favorite_symbols = ["NVDA", "MSFT"]
+avoid_symbols = []
+# Optional overrides; otherwise derived from risk_tolerance:
+# max_position_pct = 0.10
+# target_portfolio_vol = 0.15
+# min_confidence = 0.55
+
+[profile.sector_tilts]        # -1 (avoid) .. +1 (overweight)
+Technology = 0.4
+Energy = -0.3
+
+# Map extra symbols to sectors (a built-in map covers common tickers).
+[sectors]
+# PLTR = "Technology"
+
+# ---------------------------------------------------------------------------
+# Accounts. Each runs its own strategy set over its own universe.
+#   mode = "paper": simulated money. broker "sim" (local ledger) or "alpaca" (Alpaca paper).
+#   mode = "cash" : REAL money, cash account rules (no shorting, no margin).
+#                   broker must be "alpaca"; orders also need TRADEDESK_ALLOW_LIVE=yes
+#                   and --confirm (or auto_execute = true).
+# Strategies: sma_cross, macd_trend, momentum, rsi_reversion,
+#             bollinger_reversion, donchian_breakout
+# ---------------------------------------------------------------------------
+[[accounts]]
+name = "paper-trend"
+mode = "paper"
+broker = "sim"
+starting_cash = 100000
+strategies = ["sma_cross", "momentum", "donchian_breakout", "macd_trend"]
+universe = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN", "JPM", "XOM", "UNH", "GLD"]
+auto_execute = true
+max_positions = 8
+
+[[accounts]]
+name = "paper-reversion"
+mode = "paper"
+broker = "sim"
+starting_cash = 50000
+strategies = ["rsi_reversion", "bollinger_reversion"]
+universe = ["SPY", "QQQ", "IWM", "XLF", "XLE", "XLV", "XLK", "TLT"]
+auto_execute = true
+max_positions = 5
+
+[[accounts]]
+name = "cash-core"
+mode = "cash"
+broker = "alpaca"
+key_env = "ALPACA_LIVE_KEY_ID"
+secret_env = "ALPACA_LIVE_SECRET_KEY"
+strategies = ["sma_cross", "momentum"]
+universe = ["SPY", "QQQ", "MSFT", "NVDA", "GLD"]
+auto_execute = false          # every live order needs --confirm
+max_positions = 4
+max_order_value = 2000        # hard cap per order, in dollars
+max_daily_loss_pct = 0.02     # block new buys after a 2% down day
