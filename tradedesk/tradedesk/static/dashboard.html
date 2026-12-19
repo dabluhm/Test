@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tradedesk</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --line: #e2e2de; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #666666;
+  --series-1: #257de0; --reference: #8a8a86;
+  --good: #0b7a24; --bad: #c62f30; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+  --accent: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --line: #2e2e2e; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --reference: #8c8c8c;
+    --good: #3cc35a; --bad: #eb6263; --warn-bg: #3a2e0a; --warn-ink: #f5d27a;
+    --accent: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--surface-0); color: var(--text-primary); }
+header { padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--surface-1); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 18px; }
+main { padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+section { min-width: 0; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+h2 { margin: 0 0 12px; font-size: 15px; }
+h3 { margin: 16px 0 8px; font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--text-secondary); }
+.banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 6px; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+label { display: block; margin: 8px 0 2px; font-size: 12px; color: var(--text-secondary); }
+input, select, button, textarea { font: inherit; color: inherit; }
+input[type=text], select, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-0); }
+input[type=range] { width: 100%; }
+button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-0); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button[aria-selected=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tabs button[aria-selected=true] .muted { color: inherit; opacity: .85; }
+.kpis { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 8px; }
+.kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .k { font-size: 12px; color: var(--text-secondary); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+td.num, th.num { text-align: right; }
+.scroll { overflow-x: auto; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 650; border: 1px solid currentColor; }
+.a-BUY, .a-ADD, .a-COVER { color: var(--good); }
+.a-SELL, .a-TRIM, .a-SHORT { color: var(--bad); }
+.a-HOLD, .a-WATCH, .a-AVOID { color: var(--text-secondary); }
+tr.rec { cursor: pointer; }
+tr.detail td { white-space: normal; background: var(--surface-0); }
+tr.detail ul { margin: 4px 0; padding-left: 18px; }
+.row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.row > * { flex: 0 0 auto; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 240px; }
+.chart .axis text { fill: var(--text-secondary); font-size: 11px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 4px 0; }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; }
+.status { min-height: 20px; font-size: 13px; }
+.err { color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tradedesk</h1>
+  <span id="provider" class="muted"></span>
+  <span id="regime"></span>
+</header>
+<main>
+  <div id="synthetic" class="banner" hidden>Synthetic data: prices are generated for demonstration. Do not act on these recommendations.</div>
+
+  <div class="grid2">
+    <section aria-labelledby="h-profile">
+      <h2 id="h-profile">Your bias &amp; objectives</h2>
+      <form id="profile">
+        <label for="p-risk">Risk tolerance</label>
+        <select id="p-risk" name="risk_tolerance"><option>conservative</option><option>moderate</option><option>aggressive</option></select>
+        <label for="p-obj">Objective</label>
+        <select id="p-obj" name="objective"><option>growth</option><option>income</option><option>preservation</option><option>balanced</option></select>
+        <label for="p-hor">Horizon</label>
+        <select id="p-hor" name="horizon"><option>day</option><option>swing</option><option>position</option><option>long</option></select>
+        <label for="p-bias">Market bias: <b id="p-bias-v"></b></label>
+        <input id="p-bias" name="market_bias" type="range" min="-1" max="1" step="0.1">
+        <label for="p-fav">Favourite symbols (comma separated)</label>
+        <input id="p-fav" name="favorite_symbols" type="text">
+        <label for="p-avoid">Avoid symbols</label>
+        <input id="p-avoid" name="avoid_symbols" type="text">
+        <label for="p-tilts">Sector tilts, -1..1 (e.g. Technology=0.4, Energy=-0.3)</label>
+        <input id="p-tilts" name="sector_tilts" type="text">
+        <label><input id="p-short" name="allow_short" type="checkbox"> Allow short signals (paper only; never in cash accounts)</label>
+        <p class="muted" id="p-derived"></p>
+        <button class="primary" type="submit">Save &amp; re-score</button>
+        <span id="p-status" class="status"></span>
+      </form>
+    </section>
+
+    <section aria-labelledby="h-acct">
+      <h2 id="h-acct">Accounts</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="acct"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-recs">
+    <h2 id="h-recs">Recommended trades <span id="recs-acct" class="muted"></span></h2>
+    <div class="row">
+      <button id="btn-refresh">Refresh</button>
+      <button id="btn-run" class="primary">Execute paper trades</button>
+      <label id="confirm-wrap" hidden style="margin:0"><input type="checkbox" id="confirm-live"> I reviewed these real-money orders</label>
+      <span id="run-status" class="status"></span>
+    </div>
+    <p class="muted" id="regime-long"></p>
+    <div class="scroll"><table id="recs"></table></div>
+    <div id="orders"></div>
+  </section>
+
+  <section aria-labelledby="h-bt">
+    <h2 id="h-bt">Back-trend lab</h2>
+    <form class="row" id="bt-form">
+      <div><label for="bt-sym">Symbol</label><input id="bt-sym" type="text" value="SPY" size="8"></div>
+      <div><label for="bt-strat">Strategy</label><select id="bt-strat"></select></div>
+      <button class="primary" type="submit">Backtest</button>
+      <span id="bt-status" class="status"></span>
+    </form>
+    <div class="legend" id="bt-legend" hidden><span><i style="background:var(--series-1)"></i>Strategy</span><span><i style="background:var(--reference)"></i>Buy &amp; hold</span><span class="muted">shaded = out-of-sample period</span></div>
+    <div class="chart" id="bt-chart"></div>
+    <div class="scroll"><table id="bt-table"></table></div>
+  </section>
+
+  <section aria-labelledby="h-journal">
+    <h2 id="h-journal">Journal</h2>
+    <div class="scroll"><table id="journal"></table></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k instanceof Node ? k : String(k));
+  return n;
+};
+const fmt$ = (x) => x == null ? "" : x.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+const pct = (x, sign = true) => x == null ? "" : (sign && x > 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
+const sgn = (x, d = 2) => x == null ? "" : (x > 0 ? "+" : "") + Number(x).toFixed(d);
+const cls = (x) => x > 0 ? "pos" : x < 0 ? "neg" : "";
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+let state = { overview: null, account: null };
+
+// ---------------------------------------------------------------- chart
+function lineChart(host, series, opts = {}) {
+  // series: [{name, color, dash, points:[{date,value}]}]; opts.shadeFrom: date string; opts.fmt
+  host.replaceChildren();
+  const W = Math.max(320, host.clientWidth || 900), H = 240, m = { t: 10, r: 120, b: 24, l: 64 };
+  const all = series.flatMap((s) => s.points);
+  if (!all.length) return;
+  const dates = series[0].points.map((p) => +new Date(p.date));
+  const x0 = Math.min(...dates), x1 = Math.max(...dates);
+  let y0 = Math.min(...all.map((p) => p.value)), y1 = Math.max(...all.map((p) => p.value));
+  const pad = (y1 - y0) * 0.06 || 1; y0 -= pad; y1 += pad;
+  const X = (d) => m.l + ((d - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
+  const Y = (v) => H - m.b - ((v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "line chart" });
+  const f = opts.fmt || ((v) => v.toFixed(2));
+  if (opts.shadeFrom) {
+    const xs = X(+new Date(opts.shadeFrom));
+    svg.append(s("rect", { x: xs, y: m.t, width: W - m.r - xs, height: H - m.t - m.b, fill: "var(--grid)", opacity: 0.6 }));
+  }
+  const ax = s("g", { class: "axis" });
+  for (let i = 0; i <= 4; i++) {
+    const v = y0 + (i / 4) * (y1 - y0), y = Y(v);
+    ax.append(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: "gridline" }));
+    const t = s("text", { x: m.l - 8, y: y + 4, "text-anchor": "end" }); t.textContent = f(v); ax.append(t);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const d = x0 + (i / 4) * (x1 - x0);
+    const t = s("text", { x: X(d), y: H - 6, "text-anchor": i === 0 ? "start" : i === 4 ? "end" : "middle" });
+    t.textContent = new Date(d).toISOString().slice(0, 7); ax.append(t);
+  }
+  svg.append(ax);
+  for (const se of series) {
+    const d = se.points.map((p, i) => `${i ? "L" : "M"}${X(+new Date(p.date)).toFixed(1)},${Y(p.value).toFixed(1)}`).join("");
+    svg.append(s("path", { d, fill: "none", stroke: se.color, "stroke-width": 2, "stroke-dasharray": se.dash || "", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+    const last = se.points[se.points.length - 1];
+    const lab = s("text", { x: W - m.r + 6, y: Y(last.value) + 4, fill: "var(--text-primary)", "font-size": 11 });
+    lab.textContent = se.name; svg.append(lab);
+  }
+  const cross = s("line", { y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", "stroke-width": 1, visibility: "hidden" });
+  svg.append(cross);
+  const dots = series.map((se) => { const c = s("circle", { r: 4, fill: se.color, stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }); svg.append(c); return c; });
+  const tip = el("div", { class: "tip" });
+  host.append(svg, tip);
+  svg.addEventListener("mousemove", (ev) => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.clientX - r.left) / r.width) * W;
+    const t = x0 + ((px - m.l) / (W - m.l - m.r)) * (x1 - x0);
+    let i = 0, best = Infinity;
+    dates.forEach((d, j) => { const dd = Math.abs(d - t); if (dd < best) { best = dd; i = j; } });
+    const xx = X(dates[i]);
+    cross.setAttribute("x1", xx); cross.setAttribute("x2", xx); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", { class: "muted" }, series[0].points[i].date));
+    series.forEach((se, k) => {
+      const p = se.points[i]; if (!p) return;
+      dots[k].setAttribute("cx", xx); dots[k].setAttribute("cy", Y(p.value)); dots[k].setAttribute("visibility", "visible");
+      tip.append(el("div", {}, `${se.name}: `, el("b", {}, f(p.value))));
+    });
+    tip.style.display = "block";
+    const left = (xx / W) * r.width;
+    tip.style.left = Math.min(left + 12, r.width - 160) + "px"; tip.style.top = "8px";
+  });
+  svg.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); });
+}
+
+// ---------------------------------------------------------------- overview
+async function loadOverview() {
+  const o = await api("/api/overview");
+  state.overview = o;
+  $("#provider").textContent = `data: ${o.provider}`;
+  $("#synthetic").hidden = !o.synthetic_data;
+  $("#regime").replaceChildren(el("b", {}, o.regime.label), " ", el("span", { class: "muted" }, o.regime.summary));
+  fillProfile(o.profile);
+  const tabs = $("#tabs"); tabs.replaceChildren();
+  for (const a of o.accounts) {
+    tabs.append(el("button", { role: "tab", "aria-selected": String(a.name === state.account), onclick: () => selectAccount(a.name) },
+      `${a.name} `, el("span", { class: "muted" }, a.mode === "cash" ? "· CASH" : "· paper")));
+  }
+  const sel = $("#bt-strat");
+  if (!sel.options.length) {
+    sel.append(el("option", { value: "" }, "all strategies"));
+    for (const [k, v] of Object.entries(o.strategies)) sel.append(el("option", { value: k }, `${k} (${v.style})`));
+  }
+  if (!state.account && o.accounts.length) selectAccount(o.accounts[0].name);
+  else renderAccount();
+}
+
+function fillProfile(p) {
+  $("#p-risk").value = p.risk_tolerance; $("#p-obj").value = p.objective; $("#p-hor").value = p.horizon;
+  $("#p-bias").value = p.market_bias; $("#p-bias-v").textContent = sgn(p.market_bias, 1);
+  $("#p-fav").value = p.favorite_symbols.join(", "); $("#p-avoid").value = p.avoid_symbols.join(", ");
+  $("#p-tilts").value = Object.entries(p.sector_tilts).map(([k, v]) => `${k}=${v}`).join(", ");
+  $("#p-short").checked = p.allow_short;
+  $("#p-derived").textContent = `Derived: max position ${pct(p.max_position_pct, false)}, portfolio vol target ${pct(p.target_portfolio_vol, false)}, min confidence ${pct(p.min_confidence, false)}`;
+}
+
+$("#p-bias").addEventListener("input", (e) => { $("#p-bias-v").textContent = sgn(+e.target.value, 1); });
+$("#profile").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const list = (s) => s.split(",").map((x) => x.trim().toUpperCase()).filter(Boolean);
+  const tilts = {};
+  for (const part of $("#p-tilts").value.split(",")) {
+    const [k, v] = part.split("=").map((x) => x && x.trim());
+    if (k && v && !isNaN(+v)) tilts[k] = +v;
+  }
+  try {
+    $("#p-status").textContent = "saving...";
+    const p = await api("/api/profile", {
+      risk_tolerance: $("#p-risk").value, objective: $("#p-obj").value, horizon: $("#p-hor").value,
+      market_bias: +$("#p-bias").value, favorite_symbols: list($("#p-fav").value), avoid_symbols: list($("#p-avoid").value),
+      sector_tilts: tilts, allow_short: $("#p-short").checked,
+    });
+    fillProfile(p);
+    $("#p-status").textContent = "saved";
+    loadRecs();
+  } catch (err) { $("#p-status").replaceChildren(el("span", { class: "err" }, err.message)); }
+});
+
+function currentAccount() { return state.overview.accounts.find((a) => a.name === state.account); }
+
+function selectAccount(name) {
+  state.account = name;
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.textContent.startsWith(name + " "))));
+  renderAccount(); loadRecs(); loadJournal();
+}
+
+function renderAccount() {
+  const a = currentAccount(), host = $("#acct");
+  if (!a) return;
+  host.replaceChildren();
+  const live = a.mode === "cash";
+  $("#btn-run").textContent = live ? "Send LIVE orders" : "Execute paper trades";
+  $("#btn-run").className = live ? "danger" : "primary";
+  $("#confirm-wrap").hidden = !live;
+  if (a.error) { host.append(el("p", { class: "err" }, a.error), el("p", { class: "muted" }, `Strategies: ${a.strategies.join(", ")}`)); return; }
+  const chg = a.start_of_day_equity ? a.equity / a.start_of_day_equity - 1 : 0;
+  host.append(el("div", { class: "kpis" },
+    el("div", { class: "kpi" }, el("div", { class: "v" }, fmt$(a.equity)), el("div", { class: "k" }, "equity")),
+    el("div", { class: "kpi" }, el("div", { class: "v " + cls(chg) }, pct(chg)), el("div", { class: "k" }, "today")),
+    el("div", { class: "kpi" }, el("div", { class: "v" }, fmt$(a.cash)), el("div", { class: "k" }, "cash")),
+    el("div", { class: "kpi" }, el("div", { class: "v" }, a.positions.length), el("div", { class: "k" }, "positions"))));
+  host.append(el("p", { class: "muted" }, `${a.mode.toUpperCase()} via ${a.broker} · strategies: ${a.strategies.join(", ")}`));
+  if (a.equity_curve && a.equity_curve.length > 1) {
+    const c = el("div", { class: "chart" }); host.append(c);
+    lineChart(c, [{ name: "Equity", color: "var(--series-1)", points: a.equity_curve.map((p) => ({ date: p.date, value: p.equity })) }],
+      { fmt: (v) => "$" + Math.round(v).toLocaleString(), label: "account equity over time" });
+  }
+  if (a.positions.length) {
+    host.append(el("h3", {}, "Positions"));
+    const t = el("table", {}, el("tr", {}, ["Symbol", "Qty", "Avg", "Last", "Value", "Unrealized"].map((h, i) => el("th", { class: i ? "num" : "" }, h))));
+    for (const p of a.positions) t.append(el("tr", {}, el("td", {}, p.symbol), el("td", { class: "num" }, p.qty),
+      el("td", { class: "num" }, fmt$(p.avg_price)), el("td", { class: "num" }, fmt$(p.market_price)),
+      el("td", { class: "num" }, fmt$(p.market_value)), el("td", { class: "num " + cls(p.unrealized_pnl) }, fmt$(p.unrealized_pnl))));
+    host.append(el("div", { class: "scroll" }, t));
+  }
+}
+
+// ---------------------------------------------------------------- recommendations
+function renderRecs(rs, orders) {
+  $("#recs-acct").textContent = `· ${rs.account}`;
+  $("#regime-long").textContent = rs.regime.summary;
+  const t = $("#recs"); t.replaceChildren();
+  t.append(el("tr", {}, ["Symbol", "Action", "Score", "Confidence", "Price", "Order", "Weight", "Stop", "Target", "Trend", "Sector"]
+    .map((h, i) => el("th", { class: i >= 2 && i <= 8 ? "num" : "" }, h))));
+  for (const r of rs.recommendations) {
+    const row = el("tr", { class: "rec", tabindex: "0", title: "click for the reasoning" },
+      el("td", {}, el("b", {}, r.symbol)), el("td", {}, el("span", { class: "pill a-" + r.action }, r.action)),
+      el("td", { class: "num " + cls(r.score) }, sgn(r.score)), el("td", { class: "num" }, pct(r.confidence, false)),
+      el("td", { class: "num" }, fmt$(r.price)), el("td", { class: "num" }, r.trades ? sgn(r.order_qty, 0) : ""),
+      el("td", { class: "num" }, r.target_weight ? pct(r.target_weight, false) : ""),
+      el("td", { class: "num" }, r.stop ? fmt$(r.stop) : ""), el("td", { class: "num" }, r.take_profit ? fmt$(r.take_profit) : ""),
+      el("td", {}, r.trend.label), el("td", { class: "muted" }, r.sector));
+    const votes = el("table", {}, el("tr", {}, ["Strategy", "Signal", "Weight", "OOS Sharpe", "Regime Sharpe", "Win rate", "Why"].map((h) => el("th", {}, h))),
+      r.votes.map((v) => el("tr", {}, el("td", {}, v.strategy + (v.fresh ? " ●" : "")), el("td", { class: cls(v.signal) }, sgn(v.signal, 0)),
+        el("td", {}, v.weight.toFixed(2)), el("td", {}, sgn(v.oos_sharpe)), el("td", {}, v.regime_sharpe == null ? "n/a" : sgn(v.regime_sharpe)),
+        el("td", {}, v.win_rate == null ? "" : pct(v.win_rate, false)), el("td", { class: "muted" }, v.explanation))));
+    const detail = el("tr", { class: "detail", hidden: "" }, el("td", { colspan: 11 },
+      el("ul", {}, r.rationale.map((x) => el("li", {}, x))), el("div", { class: "scroll" }, votes)));
+    const toggle = () => { detail.hidden = !detail.hidden; };
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", (e) => { if (e.key === "Enter") toggle(); });
+    t.append(row, detail);
+  }
+  for (const [s, e] of Object.entries(rs.errors || {})) t.append(el("tr", {}, el("td", {}, s), el("td", { colspan: 10, class: "err" }, e)));
+  const oh = $("#orders"); oh.replaceChildren();
+  if (orders) {
+    oh.append(el("h3", {}, orders.executed ? "Orders sent" : "Order plan (not sent)"));
+    const ot = el("table", {}, el("tr", {}, ["Symbol", "Action", "Qty", "Ref", "Status", "Fill", "Note"].map((h) => el("th", {}, h))));
+    for (const o of orders.orders) ot.append(el("tr", {}, el("td", {}, o.symbol), el("td", {}, el("span", { class: "pill a-" + o.action }, o.action)),
+      el("td", {}, sgn(o.qty, 0)), el("td", {}, fmt$(o.ref_price)), el("td", {}, o.status),
+      el("td", {}, o.result && o.result.fill_price ? fmt$(o.result.fill_price) : ""), el("td", { class: "muted" }, o.reason)));
+    oh.append(orders.orders.length ? el("div", { class: "scroll" }, ot) : el("p", { class: "muted" }, "No trades: current holdings already match the recommendations."),
+      el("ul", {}, orders.notes.map((n) => el("li", {}, n))));
+  }
+}
+
+async function loadRecs() {
+  if (!state.account) return;
+  $("#run-status").textContent = "scoring...";
+  try { renderRecs(await api(`/api/recommendations?account=${encodeURIComponent(state.account)}`)); $("#run-status").textContent = ""; }
+  catch (e) {
+    $("#run-status").replaceChildren(el("span", { class: "err" }, e.message));
+    $("#recs").replaceChildren(); $("#orders").replaceChildren(); $("#recs-acct").textContent = `· ${state.account}`;
+  }
+}
+
+$("#btn-refresh").addEventListener("click", loadRecs);
+$("#btn-run").addEventListener("click", async () => {
+  const a = currentAccount(); const live = a.mode === "cash";
+  const confirm = live && $("#confirm-live").checked;
+  if (live && confirm && !window.confirm(`Send REAL-MONEY orders for ${a.name}?`)) return;
+  $("#btn-run").disabled = true; $("#run-status").textContent = live && !confirm ? "building plan (tick the box to send)..." : "running...";
+  try {
+    const rep = await api("/api/run", { account: a.name, execute: true, confirm });
+    renderRecs(rep.recommendations, rep);
+    $("#run-status").textContent = rep.executed ? "done" : "plan only";
+    $("#confirm-live").checked = false;
+    await loadOverview(); loadJournal();
+  } catch (e) { $("#run-status").replaceChildren(el("span", { class: "err" }, e.message)); }
+  finally { $("#btn-run").disabled = false; }
+});
+
+// ---------------------------------------------------------------- backtest lab
+$("#bt-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const sym = $("#bt-sym").value.trim().toUpperCase(), strat = $("#bt-strat").value;
+  $("#bt-status").textContent = "running...";
+  try {
+    const r = await api(`/api/backtest?symbol=${encodeURIComponent(sym)}${strat ? "&strategy=" + strat : ""}`);
+    const best = r.results.slice().sort((a, b) => b.out_of_sample.sharpe - a.out_of_sample.sharpe)[0];
+    $("#bt-legend").hidden = false;
+    lineChart($("#bt-chart"), [
+      { name: best.strategy, color: "var(--series-1)", points: best.equity },
+      { name: "Buy & hold", color: "var(--reference)", dash: "5 4", points: best.benchmark },
+    ], { shadeFrom: best.oos_start, fmt: (v) => "×" + v.toFixed(2), label: `${best.strategy} vs buy and hold on ${sym}` });
+    $("#bt-status").textContent = `${r.synthetic_data ? "SYNTHETIC data · " : ""}chart shows ${best.strategy} (best out-of-sample)`;
+    const t = $("#bt-table"); t.replaceChildren();
+    t.append(el("tr", {}, ["Strategy", "CAGR", "Sharpe", "In-sample Sh", "Out-of-sample Sh", "Max DD", "Trades", "Win", "Exposure", "Now", "Sharpe by regime"].map((h) => el("th", {}, h))));
+    for (const x of r.results) t.append(el("tr", {}, el("td", {}, x.strategy), el("td", { class: cls(x.full.cagr) }, pct(x.full.cagr)),
+      el("td", {}, sgn(x.full.sharpe)), el("td", {}, sgn(x.in_sample.sharpe)), el("td", { class: cls(x.out_of_sample.sharpe) }, sgn(x.out_of_sample.sharpe)),
+      el("td", { class: "neg" }, pct(x.full.max_drawdown)), el("td", {}, x.full.trades), el("td", {}, x.full.win_rate == null ? "" : pct(x.full.win_rate, false)),
+      el("td", {}, pct(x.full.exposure, false)), el("td", {}, sgn(x.current, 0)),
+      el("td", { class: "muted" }, Object.entries(x.by_regime).filter(([, v]) => v.days >= 60).map(([k, v]) => `${k} ${sgn(v.sharpe)}`).join(" · "))));
+  } catch (err) { $("#bt-status").replaceChildren(el("span", { class: "err" }, err.message)); }
+});
+
+// ---------------------------------------------------------------- journal
+async function loadJournal() {
+  const rows = await api(`/api/journal?account=${encodeURIComponent(state.account || "")}`);
+  const t = $("#journal"); t.replaceChildren(el("tr", {}, ["Time", "Account", "Regime", "Executed", "Orders", "Notes"].map((h) => el("th", {}, h))));
+  for (const r of rows.slice(0, 30)) t.append(el("tr", {}, el("td", {}, r.time), el("td", {}, r.account), el("td", {}, r.regime),
+    el("td", {}, r.executed ? "yes" : "no"),
+    el("td", {}, r.orders.map((o) => `${o.action} ${sgn(o.qty, 0)} ${o.symbol} (${o.status})`).join(", ")),
+    el("td", { class: "muted" }, r.notes.join("; "))));
+  if (!rows.length) t.append(el("tr", {}, el("td", { colspan: 6, class: "muted" }, "No runs yet.")));
+}
+
+loadOverview().catch((e) => document.body.prepend(el("p", { class: "err" }, "Failed to load: " + e.message)));
+</script>
+</body>
+</html>

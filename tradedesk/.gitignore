@@ -1,0 +1,5 @@
+state/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+tradedesk.toml
