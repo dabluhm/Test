@@ -72,6 +72,16 @@ def test_sma_cross_long_in_uptrend():
     assert pos.iloc[-1] == 1 and pos.iloc[:199].eq(0).all()
 
 
+def test_synthetic_prices_stable_across_days():
+    """Running on a later day must not rewrite earlier prices (held positions would be revalued wrongly)."""
+    from datetime import date
+    a = SyntheticProvider(end=date(2026, 12, 19)).history("JPM", 5)
+    b = SyntheticProvider(end=date(2026, 12, 22)).history("JPM", 5)
+    common = a.index.intersection(b.index)
+    assert len(common) > 1000
+    pd.testing.assert_frame_equal(a.loc[common], b.loc[common])
+
+
 def test_unknown_strategy_and_params():
     with pytest.raises(KeyError):
         get_strategy("nope")

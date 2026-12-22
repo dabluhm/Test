@@ -68,9 +68,12 @@ class SyntheticProvider(DataProvider):
         self.seed = seed
         self.end = end
 
+    # Always generate the same fixed span, then slice: a given date's price never depends on when you ask.
+    EPOCH, ANCHOR, HORIZON = date(2000, 1, 3), date(2023, 1, 3), date(2040, 12, 31)
+
     def _fetch(self, symbol: str, start: date, end: date) -> pd.DataFrame:
         end = self.end or end
-        idx = pd.bdate_range(start, end)
+        idx = pd.bdate_range(self.EPOCH, self.HORIZON)
         n = len(idx)
         rng = np.random.default_rng(zlib.crc32(symbol.encode()) ^ self.seed)
         base_vol = rng.uniform(0.14, 0.45) / np.sqrt(252)
@@ -82,13 +85,16 @@ class SyntheticProvider(DataProvider):
             vol_mult[i : i + length] = rng.choice([0.7, 1.0, 1.6], p=[0.35, 0.45, 0.20])
             i += length
         rets = drift + base_vol * vol_mult * rng.standard_t(5, n) / np.sqrt(5 / 3)
-        close = float(rng.uniform(20, 400)) * np.exp(np.cumsum(rets))
+        path = np.exp(np.cumsum(rets))
+        anchor = idx.searchsorted(pd.Timestamp(self.ANCHOR))  # scale so the price there is a plausible level
+        close = float(rng.uniform(20, 400)) * path / path[anchor]
         spread = np.abs(rng.normal(0, base_vol, n)) * close
         open_ = close * np.exp(rng.normal(0, base_vol / 2, n))
         high = np.maximum(open_, close) + spread
         low = np.minimum(open_, close) - spread
         vol = rng.lognormal(15, 0.4, n)
-        return pd.DataFrame({"open": open_, "high": high, "low": low, "close": close, "volume": vol}, index=idx)
+        df = pd.DataFrame({"open": open_, "high": high, "low": low, "close": close, "volume": vol}, index=idx)
+        return df[(df.index >= pd.Timestamp(start)) & (df.index <= pd.Timestamp(end))]
 
 
 class CSVProvider(DataProvider):
